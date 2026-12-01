@@ -17,6 +17,20 @@ Web app miễn phí để làm video affiliate dọc 9:16 cho **TikTok Shop, Sho
 3. **Prompt Kling**: prompt tiếng Anh cho từng cảnh + negative prompt, để dán vào Kling AI (Image to Video, 9:16). Clip tải về thì thả lại vào app.
 4. **Dựng video**: gán ảnh/clip cho từng cảnh, hiệu ứng chuyển động, kiểu chữ, khung giá có gạch giá gốc và % giảm, mũi tên kêu gọi mua, tên kênh, nhạc nền có sẵn (tự tổng hợp, không dính bản quyền) hoặc nhạc của mình, thu giọng từng cảnh bằng micro. Bấm **Xuất video**: ra file MP4 (Chrome/Edge bản mới) hoặc WEBM.
 
+## 🔴 Live TikTok tự động (bản 1.4)
+
+Màn hình bán hàng cho TikTok LIVE, chạy trên máy tính, miễn phí, không cần API.
+
+- **Màn hình live dọc 9:16**: ảnh sản phẩm tự đổi, tên, giá, giá gốc gạch, % giảm, mã giảm, **Giỏ số N**, điểm nổi bật xoay vòng, chữ chạy, logo + tên kênh.
+- **Tự đọc kịch bản** giới thiệu từng sản phẩm bằng giọng máy tiếng Việt (Microsoft Edge có giọng HoaiMy, NamMinh, An), hiện phụ đề câu đang đọc. Đọc giá thành chữ ("199 nghìn đồng").
+- **Tự đổi sản phẩm** sau N phút, hoặc bấm ◀ / ▶ / Lên sóng.
+- **Trả lời bình luận**: chép bình luận vào ô → app tìm câu mẫu theo từ khoá (giá, ship, mã, size, chính hãng, bảo hành, chào), hiện khung hỏi–đáp trên màn hình và đọc to "Lan ơi, dạ…". Câu mẫu sửa được.
+- **Đếm ngược giá sốc** 3–15 phút. **Nhạc nền** lặp tự tổng hợp.
+
+Đưa lên TikTok: bấm **🖥 Mở màn hình live** → trong TikTok LIVE Studio thêm nguồn **Chụp cửa sổ** chọn cửa sổ đó, bật âm thanh máy tính → thêm sản phẩm vào giỏ đúng thứ tự số giỏ → phát trực tiếp → bấm **▶ Bắt đầu** trong app. Giữ cửa sổ màn hình live luôn hiện (không thu nhỏ, không bị che).
+
+⚠ TikTok hạn chế live phát lặp nội dung dựng sẵn mà không có người tương tác — nên có người trực trả lời bình luận hoặc lên camera.
+
 ## Làm nhiều sản phẩm một lần (bản 1.3)
 
 1. Bước 1 → **📦 Làm nhiều sản phẩm một lần**.

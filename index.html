@@ -142,6 +142,35 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .hop-xuat video{width:100%;max-height:52vh;border-radius:12px;background:#000;margin-top:10px}
 .trangthai{font-size:12px;color:var(--mo)}
 .chan{display:flex;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}
+.buoc button[data-b=live]{color:#ff6b8a;border-color:rgba(255,59,107,.5)}
+.buoc button[data-b=live].on{color:#fff}
+.lv{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:16px;align-items:start}
+.lv>*{min-width:0}
+.lv-xem{position:sticky;top:70px}
+.lv-canh{color:var(--vang);background:rgba(255,216,77,.07);border:1px solid rgba(255,216,77,.3);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.lv-sp{display:grid;grid-template-columns:auto 44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--the2);border:1px solid var(--vien);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.lv-sp.tat{opacity:.55}
+.lv-sp.song{border-color:var(--nhan);box-shadow:inset 0 0 0 1px var(--nhan)}
+.lv-sp .m{width:44px;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#000}
+.lv-sp .m img,.lv-sp .m video{width:100%;height:100%;object-fit:cover;display:block}
+.lv-sp b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-sp small{color:var(--mo);font-size:12px}
+.lv-sp .phai{display:flex;gap:6px;align-items:center}
+.lv-sp input[type=number]{width:56px;padding:5px 7px}
+.lv-sp input[type=checkbox]{width:18px;height:18px;accent-color:var(--nhan)}
+.lv-bat.dang{background:#c62828;border-color:#c62828}
+.lv-hoi{display:grid;grid-template-columns:140px 1fr;gap:8px}
+#lv-tt{text-align:center;margin:8px 0 0;min-height:18px}
+body.manhinh{background:#000;overflow:hidden}
+body.manhinh>*:not(#mh){display:none!important}
+#mh{display:block;width:100vw;height:100vh;object-fit:contain;background:#000}
+@media (max-width:820px){
+  .lv{grid-template-columns:minmax(0,1fr)}
+  .lv-xem{position:static}
+  .lv-sp{grid-template-columns:auto 44px minmax(0,1fr)}
+  .lv-sp .phai{grid-column:1/-1;justify-content:flex-end}
+  .lv-hoi{grid-template-columns:1fr}
+}
 @media (max-width:820px){
   .dung4{grid-template-columns:minmax(0,1fr)}
   .chan-co .giua{display:none}
@@ -170,6 +199,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <button data-b="2">2. Kịch bản</button>
   <button data-b="3">3. Prompt Kling</button>
   <button data-b="4">4. Dựng video</button>
+  <button data-b="live">🔴 Live TikTok</button>
 </nav>
 
 <main>
@@ -335,7 +365,87 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div id="hl-ds"></div>
   <div class="hang" style="justify-content:flex-end;margin-top:6px"><button class="nut chinh lon" id="hl-chay">▶ Làm video</button></div>
 </section>
+
+<!-- LIVE TIKTOK -->
+<section data-b="live">
+  <div class="hang gian"><h2>🔴 Live TikTok tự động</h2><button class="nut nho" data-di="1">← Về làm video</button></div>
+  <p class="phu">App dựng sẵn <b>màn hình bán hàng</b> (ảnh sản phẩm, giá, giỏ hàng số mấy, đếm ngược giá sốc, chữ chạy), <b>tự đọc kịch bản</b> bằng giọng máy, <b>tự đổi sản phẩm</b> theo giờ và <b>trả lời bình luận</b> bằng câu mẫu. Màn hình này đưa lên TikTok LIVE Studio trên máy tính.</p>
+  <div class="lv-canh">⚠ TikTok hạn chế hoặc cấm live khi phát lặp nội dung dựng sẵn mà không có người tương tác. Nên có người ngồi trực (lên camera hoặc trả lời bình luận) — app lo phần lặp lại: đọc giới thiệu, đổi sản phẩm, hiện giá.</div>
+  <div class="lv">
+    <div class="lv-xem">
+      <div class="khung"><canvas id="lv-cv" width="540" height="960"></canvas></div>
+      <div class="hang" style="justify-content:center;margin-top:10px">
+        <button class="nut chinh lon lv-bat" id="lv-bat">▶ Bắt đầu</button>
+        <button class="nut lon" id="lv-mo" title="Mở cửa sổ riêng để TikTok LIVE Studio chụp">🖥 Mở màn hình live</button>
+      </div>
+      <p class="trangthai" id="lv-tt"></p>
+    </div>
+    <div>
+      <div class="khoi">
+        <div class="hang gian"><h3 style="margin:0">Sản phẩm trong phiên live</h3><div class="hang"><button class="nut nho" id="lv-truoc">◀ Trước</button><button class="nut nho" id="lv-sau">Sau ▶</button></div></div>
+        <p class="phu" style="margin:6px 0 10px">Lấy từ các dự án đã làm. Tích chọn sản phẩm bán trong live; <b>số giỏ</b> phải khớp thứ tự anh thêm sản phẩm vào giỏ hàng trên TikTok.</p>
+        <div id="lv-ds"></div>
+      </div>
+      <div class="khoi">
+        <h3>Trả lời bình luận</h3>
+        <div class="lv-hoi">
+          <input type="text" id="lv-ten" placeholder="Tên khách (VD: Lan)">
+          <input type="text" id="lv-hoi" placeholder="Chép bình luận vào đây, VD: giá bao nhiêu vậy shop">
+        </div>
+        <div class="hang" style="margin-top:8px;flex-wrap:nowrap">
+          <input type="text" id="lv-dap" placeholder="Câu trả lời — để trống thì app tự chọn câu mẫu hợp">
+          <button class="nut chinh" id="lv-tra">💬 Trả lời</button>
+        </div>
+        <p class="nhan-o" style="margin-top:10px">Bấm nhanh câu mẫu:</p>
+        <div class="hang" id="lv-nhanh"></div>
+      </div>
+      <div class="khoi">
+        <h3>Đếm ngược giá sốc</h3>
+        <div class="hang" id="lv-dem">
+          <button class="nut nho" data-lvdem="3">3 phút</button><button class="nut nho" data-lvdem="5">5 phút</button>
+          <button class="nut nho" data-lvdem="10">10 phút</button><button class="nut nho" data-lvdem="15">15 phút</button>
+          <button class="nut nho do" data-lvdem="0">Tắt</button>
+        </div>
+      </div>
+      <details class="gap" open>
+        <summary>⚙ Tự động <small id="lv-tom"></small></summary><div class="noi">
+        <label class="hang" style="gap:6px"><input type="checkbox" id="lv-tudoc"> Tự đọc kịch bản giới thiệu, nghỉ <input type="number" id="lv-nghi" min="0" max="600" style="width:70px;padding:5px 7px"> giây giữa các lượt</label>
+        <label class="hang" style="gap:6px;margin-top:8px"><input type="checkbox" id="lv-tuxoay"> Tự đổi sang sản phẩm tiếp theo sau <input type="number" id="lv-phut" min="1" max="120" style="width:70px;padding:5px 7px"> phút</label>
+        <label class="hang" style="gap:6px;margin-top:8px"><input type="checkbox" id="lv-doctl"> Đọc to câu trả lời bình luận</label>
+        <div class="luoi2" style="margin-top:12px">
+          <label class="o"><span>Giọng đọc</span><select id="lv-giong"></select></label>
+          <label class="o"><span>Tốc độ đọc: <b id="lv-toc-so"></b></span><input type="range" id="lv-toc" min="0.7" max="1.5" step="0.05" style="width:100%;accent-color:var(--nhan)"></label>
+          <label class="o"><span>Nhạc nền</span><select id="lv-nhac"><option value="nhe">Nhẹ nhàng</option><option value="soi">Sôi động</option><option value="gap">Gấp gáp (sale)</option><option value="tat">Không nhạc</option></select></label>
+          <label class="o"><span>Âm lượng nhạc: <b id="lv-am-so"></b></span><input type="range" id="lv-am" min="0" max="100" style="width:100%;accent-color:var(--nhan)"></label>
+        </div>
+        <p class="nhan-o" style="margin-top:12px">Bộ màu</p><div class="hang" id="lv-mau"></div>
+        <label class="o" style="margin-top:12px"><span>Chữ chạy dưới màn hình</span><input type="text" id="lv-chay" maxlength="160"></label>
+        <p class="trangthai" id="lv-giong-tt" style="margin:8px 0 0"></p>
+      </div></details>
+      <details class="gap">
+        <summary>💬 Câu trả lời mẫu <small>sửa cho đúng chính sách shop</small></summary><div class="noi">
+        <p class="phu" style="margin:0 0 8px">Mỗi dòng: <b>từ khoá, từ khoá | câu trả lời</b>. Chữ thay tự động: {ten} tên sản phẩm, {gia} giá, {giagoc} giá gốc, {ma} mã giảm, {so} số giỏ.</p>
+        <textarea id="lv-hd" rows="9" style="font-size:13px"></textarea>
+        <div class="hang" style="margin-top:8px"><button class="nut nho" id="lv-hd-goc">↺ Về câu mẫu ban đầu</button></div>
+      </div></details>
+      <details class="gap">
+        <summary>📖 Cách đưa lên TikTok</summary><div class="noi" style="font-size:14px">
+        <ol style="margin:0;padding-left:20px;display:grid;gap:6px">
+          <li>Mở trang này bằng <b>Microsoft Edge</b> trên máy tính (có giọng đọc tiếng Việt tự nhiên HoaiMy, NamMinh).</li>
+          <li>Chọn sản phẩm ở trên, bấm <b>🖥 Mở màn hình live</b> — một cửa sổ dọc 9:16 bật lên. Nhấp đúp vào nó để phóng toàn màn hình (máy 2 màn hình thì kéo sang màn hình phụ).</li>
+          <li>Mở <b>TikTok LIVE Studio</b> → thêm nguồn <b>Chụp cửa sổ</b> (Window capture) → chọn cửa sổ "Màn hình live". Thêm <b>camera</b> nếu có người lên hình.</li>
+          <li>Trong phần âm thanh của LIVE Studio bật <b>âm thanh máy tính</b> để khách nghe giọng đọc và nhạc.</li>
+          <li>Thêm sản phẩm vào <b>giỏ hàng</b> của phiên live theo đúng thứ tự số giỏ trong app.</li>
+          <li>Bấm <b>Phát trực tiếp</b> trên LIVE Studio, rồi bấm <b>▶ Bắt đầu</b> ở đây.</li>
+        </ol>
+        <p class="canhbao" style="margin:10px 0 0">⚠ Giữ cửa sổ màn hình live luôn hiện, không thu nhỏ, không để cửa sổ khác che — trình duyệt ngừng vẽ khi cửa sổ bị ẩn, khách sẽ thấy hình đứng.</p>
+        <p class="trangthai" style="margin:6px 0 0">Live bằng điện thoại: TikTok trên điện thoại không chụp được cửa sổ khác, nên chỉ dùng trang này làm bảng nhắc (đọc kịch bản, câu trả lời) cho người live.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
 </main>
+<canvas id="mh" width="1080" height="1920" hidden></canvas>
 
 <div class="chan-co" id="chan-co">
   <button class="nut" id="b-lui">← Quay lại</button>
@@ -354,7 +464,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
 <script>
 'use strict';
-const PHIEN = '1.3.1';
+const PHIEN = '1.4.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
@@ -434,6 +544,7 @@ function veDsDuAn() {
 }
 function moDuAn(p) {
   dung();
+  if (henLuu && P) { clearTimeout(henLuu); henLuu = null; DB.luu(P).catch(e => console.warn(e)); }
   P = p;
   P.media.forEach(chuanBi);
   veTatCa();
@@ -533,6 +644,7 @@ function sangBuoc(b) {
   if (BUOC === '3') ve3();
   if (BUOC === '4') ve4();
   if (BUOC === 'hl') { if (!HL.length) hlMoi(''); veHL(); }
+  if (BUOC === 'live') lvMoTrang();
   veNav();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1455,8 +1567,8 @@ function veNav() {
   if (!P) return;
   const xong = { 1: !!P.ten.trim(), 2: P.canh.length > 0 };
   $$('#nav button').forEach(b => b.classList.toggle('xong', !!xong[b.dataset.b]));
-  $('#chan-co').hidden = BUOC === 'hl';
-  if (BUOC === 'hl') return;
+  $('#chan-co').hidden = BUOC === 'hl' || BUOC === 'live';
+  if (BUOC === 'hl' || BUOC === 'live') return;
   const b = +BUOC;
   $('#b-lui').style.visibility = b > 1 ? '' : 'hidden';
   $('#chan-giua').textContent = `Bước ${b}/4 · ${TEN_BUOC[b]}`;
@@ -1745,8 +1857,433 @@ $('#b-xoa').onclick = async () => {
 $('#ds-duan').onchange = e => { const p = DS.find(d => d.id === e.target.value); if (p) { moDuAn(p); sangBuoc(1); } };
 document.addEventListener('visibilitychange', () => { if (document.hidden && PL.chay && !PL.capNhat) { dung(); capNhatThoiGian(); } });
 
+/* ---------- LIVE TIKTOK ---------- */
+const MH = new URLSearchParams(location.search).has('manhinh');
+const KENH_LV = 'BroadcastChannel' in window ? new BroadcastChannel('xva-live') : null;
+const HD_GOC = [
+  'giá, bao nhiêu, bn, nhiêu, giá sao | Dạ {ten} live hôm nay chỉ {gia} thôi ạ, bấm giỏ hàng số {so} để đặt nhé',
+  'ship, giao, bao lâu, cod, phí | Dạ đặt qua giỏ hàng TikTok Shop là giao tận nơi, phí ship và ngày nhận hiện ngay lúc đặt ạ',
+  'mã, voucher, giảm, khuyến mãi, sale | Dạ nhập mã {ma} lúc thanh toán để được giảm thêm ạ',
+  'size, cỡ, màu, loại, phân loại, mẫu | Dạ bấm giỏ hàng số {so}, chọn màu và cỡ ngay trong đó ạ',
+  'chính hãng, thật, fake, auth, chất lượng, tốt không | Dạ hàng shop bán qua TikTok Shop, nhận hàng không đúng mô tả thì được trả hàng theo chính sách sàn ạ',
+  'bảo hành, đổi, trả, lỗi, hỏng | Dạ sản phẩm lỗi được đổi trả theo chính sách TikTok Shop, cả nhà yên tâm ạ',
+  'chào, hello, hi, alo, xin chào | Chào bạn nhé, cảm ơn đã vào live, thả tim ủng hộ shop nha'
+].join('\n');
+const LVGOC = { mau: 'do', chay: '🔥 Bấm giỏ hàng góc trái màn hình để đặt  ·  Thả tim, chia sẻ live ủng hộ shop nhé ❤', ds: [], so: {}, tuDoc: true, nghi: 20, tuXoay: true, phut: 5, docTl: true, giong: '', toc: 1, nhac: 'nhe', am: 15, hd: HD_GOC };
+let LVC = (() => { try { return { ...LVGOC, ...JSON.parse(nho.lay('xva-live') || '{}') }; } catch { return { ...LVGOC }; } })();
+const lvLuu = () => nho.dat('xva-live', JSON.stringify(LVC));
+// LS = những gì màn hình live cần để vẽ (gửi sang cửa sổ màn hình qua BroadcastChannel)
+const LS = { sp: null, mau: LVC.mau, chay: LVC.chay, kenh: '', logo: null, logoId: '', loi: '', hoi: null, dem: 0, tBat: 0 };
+const LV = { i: 0, bat: false, noi: false, phien: 0, henDoc: 0, lan: 0, nguon: null, khoa: null };
+function lvGui(phan) { Object.assign(LS, phan); if (KENH_LV && !MH) try { KENH_LV.postMessage(phan); } catch (e) { console.warn(e); } }
+
+const docGia = n => {
+  if (!n) return '';
+  const tr = Math.floor(n / 1e6), ng = Math.floor((n % 1e6) / 1000), le = n % 1000;
+  const s = [tr && tr + ' triệu', ng && ng + ' nghìn', le && le].filter(Boolean).join(' ');
+  return s + ' đồng';
+};
+function lvDs() { return LVC.ds.map(id => DS.find(d => d.id === id)).filter(p => p && p.ten.trim()); }
+function lvSo(p, k) { return +LVC.so[p.id] || k + 1; }
+function lvSp(p, k) {
+  return {
+    id: p.id, ten: p.ten.trim(), gia: soTien(p.gia), giaGoc: soTien(p.giaGoc), ma: (p.ma || '').trim().toUpperCase(),
+    diem: (p.diem || []).map(d => d.trim()).filter(Boolean), so: lvSo(p, k),
+    anh: (p.media || []).slice(0, 8).map(m => ({ id: m.id, loai: m.loai, blob: m.blob }))
+  };
+}
+function lvChon(i, docNgay) {
+  const ds = lvDs(); if (!ds.length) { lvGui({ sp: null, tBat: Date.now() }); return veLvDs(); }
+  LV.i = ((i % ds.length) + ds.length) % ds.length;
+  lvImLang();
+  lvGui({ sp: lvSp(ds[LV.i], LV.i), tBat: Date.now(), hoi: null });
+  LV.lan = 0; LV.henDoc = Date.now() + (docNgay ? 800 : 0);
+  veLvDs();
+}
+
+/* Giọng đọc (Web Speech, miễn phí, chạy trên máy) */
+const lvGiong = () => { try { return speechSynthesis.getVoices().filter(v => /^vi/i.test(v.lang)); } catch { return []; } };
+function lvImLang() { LV.phien++; LV.noi = false; try { speechSynthesis.cancel(); } catch {} if (LS.loi) lvGui({ loi: '' }); }
+function lvNoi(dsCau, xong) {
+  const cau = dsCau.flatMap(c => String(c).split(/(?<=[.!?…])\s+/)).map(s => s.trim()).filter(Boolean);
+  lvImLang();
+  const phien = LV.phien, gs = lvGiong(), v = gs.find(g => g.name === LVC.giong) || gs[0];
+  LV.noi = true; let k = 0;
+  const tiep = () => {
+    if (phien !== LV.phien) return;
+    if (k >= cau.length) { LV.noi = false; lvGui({ loi: '' }); xong && xong(); return; }
+    const c = cau[k++]; lvGui({ loi: c });
+    const du = 1500 + c.length * 110 / LVC.toc;          // phòng khi trình duyệt không báo đọc xong
+    if (!v) { setTimeout(tiep, 900 + c.length * 60); return; }
+    let xongCau = false; const het = () => { if (xongCau) return; xongCau = true; tiep(); };
+    const u = new SpeechSynthesisUtterance(c); u.voice = v; u.lang = v.lang; u.rate = LVC.toc;
+    u.onend = het; u.onerror = het; setTimeout(het, du + 4000);
+    speechSynthesis.speak(u);
+  };
+  tiep();
+}
+function lvKichBan(sp, lan) {
+  const r = a => a[Math.floor(Math.random() * a.length)], so = sp.so, g = docGia(sp.gia), gg = sp.giaGoc > sp.gia ? docGia(sp.giaGoc) : '';
+  const out = [];
+  out.push(lan <= 1 ? r([`Cả nhà ơi, sản phẩm đang lên sóng là ${sp.ten}.`, `Tiếp theo mời cả nhà xem ${sp.ten} nha.`])
+    : r([`Ai mới vào live thì đây là ${sp.ten}, đang ở giỏ hàng số ${so}.`, `Vẫn là ${sp.ten} đây cả nhà ơi.`, `Cả nhà nhìn kỹ ${sp.ten} nha.`]));
+  const diem = lan <= 1 ? sp.diem : sp.diem.slice().sort(() => Math.random() - 0.5).slice(0, 2);
+  diem.forEach(d => out.push(hoa(d).replace(/[.!…,;]*$/, '.')));
+  if (g) out.push(gg ? r([`Giá gốc ${gg}, live hôm nay chỉ còn ${g}.`, `Ngoài kia ${gg}, vào live chỉ ${g} thôi.`]) : r([`Giá live hôm nay chỉ ${g}.`, `Giá chỉ ${g} thôi cả nhà.`]));
+  if (sp.ma) out.push(`Nhập mã ${sp.ma.split('').join(' ')} khi thanh toán để được giảm thêm.`);
+  if (LS.dem > Date.now()) out.push(`Giá sốc chỉ còn ${Math.max(1, Math.round((LS.dem - Date.now()) / 60000))} phút nữa thôi.`);
+  out.push(r([`Bấm vào giỏ hàng số ${so} góc trái màn hình để đặt nhé.`, `Cả nhà bấm giỏ hàng, chọn số ${so} là đặt được liền.`, `Muốn mua thì bấm giỏ hàng số ${so} nha.`]));
+  out.push(r(['Thả tim và chia sẻ live giúp shop nha.', 'Có câu hỏi gì cứ bình luận, shop trả lời liền.', 'Ai chưa theo dõi thì bấm theo dõi để không bỏ lỡ giá tốt nhé.']));
+  return out;
+}
+
+/* Trả lời bình luận bằng câu mẫu */
+function lvMau() {
+  return LVC.hd.split('\n').map(l => l.split('|')).filter(a => a.length >= 2 && a[1].trim())
+    .map(a => ({ nhan: a[0].split(',')[0].trim(), tu: a[0].split(',').map(s => boDau(s).toLowerCase().trim()).filter(Boolean), dap: a.slice(1).join('|').trim() }));
+}
+function lvThay(s, sp, noi) {
+  if (/\{ma\}/.test(s) && !sp.ma) s = 'Dạ giá live hôm nay đã giảm sẵn rồi ạ, bấm giỏ hàng số {so} để đặt nhé';
+  return s.replace(/\{ten\}/g, ngan(sp.ten || 'sản phẩm', 40).replace(/…$/, ''))
+    .replace(/\{gia\}/g, sp.gia ? (noi ? docGia(sp.gia) : fmt(sp.gia)) : 'giá tốt')
+    .replace(/\{giagoc\}/g, sp.giaGoc ? (noi ? docGia(sp.giaGoc) : fmt(sp.giaGoc)) : '')
+    .replace(/\{ma\}/g, noi ? (sp.ma || '').split('').join(' ') : sp.ma || '')
+    .replace(/\{so\}/g, sp.so || 1);
+}
+function lvTimMau(hoi) {
+  const t = ' ' + boDau(hoi).toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
+  return lvMau().find(m => m.tu.some(k => t.includes(' ' + k.replace(/[^a-z0-9]+/g, ' ').trim() + ' ')));
+}
+function lvTraLoi(ten, hoi, dap) {
+  const sp = LS.sp || {};
+  if (!dap) {
+    if (!hoi) return bao('Chép bình luận của khách vào ô trước nhé');
+    const m = lvTimMau(hoi);
+    if (!m) return bao('Không có câu mẫu hợp — gõ câu trả lời vào ô, hoặc thêm từ khoá ở "Câu trả lời mẫu"', 3800);
+    dap = m.dap;
+  }
+  lvGui({ hoi: { ten, hoi, dap: lvThay(dap, sp, false), t: Date.now() } });
+  const noi = lvThay(dap, sp, true);
+  if (LVC.docTl) lvNoi([ten ? ten + ' ơi, ' + thuong(noi) : noi], () => { LV.henDoc = Date.now() + 4000; });
+}
+
+/* Nhạc nền lặp (tự tổng hợp, không bản quyền) */
+async function lvNhac(bat) {
+  try { LV.nguon && LV.nguon.stop(); } catch {}
+  LV.nguon = null;
+  if (!bat || LVC.nhac === 'tat' || !LVC.am) return;
+  const buf = await taoNhac(LVC.nhac, 32);
+  if (!LV.bat || LV.nguon) return;
+  const b = 60 / ({ soi: 116, nhe: 84, gap: 134 }[LVC.nhac] || 116), vong = 16 * b;
+  const s = ac().createBufferSource(), g = ac().createGain();
+  s.buffer = buf; s.loop = true; s.loopStart = 0; s.loopEnd = Math.floor(30.5 / vong) * vong;
+  g.gain.value = LVC.am / 100; s.connect(g).connect(ac().destination); s.start();
+  LV.nguon = s; LV.gain = g;
+}
+
+/* Vẽ màn hình live (dùng chung cho khung xem trước và cửa sổ màn hình live) */
+const LM = new Map(), LMO = new Map();
+const lvKt = el => el.videoWidth ? [el.videoWidth, el.videoHeight] : [el.naturalWidth, el.naturalHeight];
+function lvEl(m) {
+  let o = LM.get(m.id);
+  if (!o) {
+    const u = URL.createObjectURL(m.blob);
+    if (m.loai === 'clip') { const v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.src = u; o = { el: v, v: true }; }
+    else { const im = new Image(); im.src = u; o = { el: im }; }
+    LM.set(m.id, o);
+  }
+  const el = o.el;
+  if (o.v) { if (el.paused) el.play().catch(() => {}); return el.readyState >= 2 && el.videoWidth ? el : null; }
+  return el.complete && el.naturalWidth ? el : null;
+}
+function lvMo(id, el) {
+  if (LMO.has(id)) return LMO.get(id);
+  const c = document.createElement('canvas'); c.width = 18; c.height = 32;
+  const x = c.getContext('2d'), [w, h] = lvKt(el), s = Math.max(18 / w, 32 / h);
+  x.drawImage(el, (18 - w * s) / 2, (32 - h * s) / 2, w * s, h * s);
+  if (!(el instanceof HTMLVideoElement)) LMO.set(id, c);
+  return c;
+}
+function lvPhu(ctx, el, x, y, w, h, z) { const [ew, eh] = lvKt(el), s = Math.max(w / ew, h / eh) * z; ctx.drawImage(el, x + (w - ew * s) / 2, y + (h - eh * s) / 2, ew * s, eh * s); }
+let LVLOGO = null;
+function lvLogo() {
+  if (!LS.logo) return null;
+  if (!LVLOGO || LVLOGO.id !== LS.logoId) { const im = new Image(); im.src = URL.createObjectURL(LS.logo); LVLOGO = { id: LS.logoId, im }; }
+  return LVLOGO.im.complete && LVLOGO.im.naturalWidth ? LVLOGO.im : null;
+}
+function lvVe(ctx, W, H, now) {
+  const M = BOMAU[LS.mau] || BOMAU.do, sp = LS.sp, u = W / 100, F = FONT;
+  ctx.save(); ctx.textBaseline = 'middle'; ctx.imageSmoothingEnabled = true;
+  const tg = Math.max(0, (now - (LS.tBat || now)) / 1000), CHU = 5;
+  const ds = sp ? sp.anh : [], k = ds.length ? Math.floor(tg / CHU) % ds.length : -1;
+  const el = k >= 0 ? lvEl(ds[k]) : null;
+  // nền
+  if (el) { ctx.drawImage(lvMo(ds[k].id, el), 0, 0, W, H); ctx.fillStyle = 'rgba(0,0,0,.42)'; ctx.fillRect(0, 0, W, H); }
+  else { const [a, b] = M.nen, g = ctx.createLinearGradient(0, 0, W * 0.6, H); g.addColorStop(0, `hsl(${a},60%,30%)`); g.addColorStop(1, `hsl(${b},65%,9%)`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  // khung ảnh sản phẩm
+  const bx = 6 * u, by = H * 0.105, bw = W - 12 * u, bh = Math.min(bw, H * 0.45), br = 4 * u;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 4 * u; ctx.fillStyle = '#fff'; rr(ctx, bx, by, bw, bh, br); ctx.fill(); ctx.restore();
+  ctx.save(); rr(ctx, bx, by, bw, bh, br); ctx.clip();
+  if (el) {
+    const p = (tg % CHU) / CHU, elTr = ds.length > 1 && tg >= CHU ? lvEl(ds[(k - 1 + ds.length) % ds.length]) : null;
+    if (elTr && p < 0.12) lvPhu(ctx, elTr, bx, by, bw, bh, 1.06);
+    ctx.globalAlpha = elTr ? Math.min(1, p / 0.12) : 1;
+    lvPhu(ctx, el, bx, by, bw, bh, 1 + 0.06 * p);
+    ctx.globalAlpha = 1;
+  } else {
+    ctx.fillStyle = '#f1f1f4'; ctx.fillRect(bx, by, bw, bh);
+    ctx.textAlign = 'center'; ctx.font = `${20 * u}px ${F}`; ctx.fillText(sp ? '🛍️' : '📺', W / 2, by + bh * 0.42);
+    ctx.fillStyle = '#555'; ctx.font = `700 ${4.2 * u}px ${F}`;
+    ctx.fillText(sp ? 'Thêm ảnh sản phẩm ở bước 1' : 'Chọn sản phẩm để lên sóng', W / 2, by + bh * 0.42 + 16 * u, bw - 8 * u);
+  }
+  if (LS.dem > now) {
+    const con = Math.ceil((LS.dem - now) / 1000), hh = 9 * u;
+    const t = `⚡ GIÁ SỐC CÒN ${String(Math.floor(con / 60)).padStart(2, '0')}:${String(con % 60).padStart(2, '0')}`;
+    ctx.fillStyle = M.nhan; ctx.fillRect(bx, by + bh - hh, bw, hh);
+    ctx.fillStyle = M.chuNhan; ctx.font = `800 ${5.4 * u}px ${F}`; ctx.textAlign = 'center'; ctx.fillText(t, W / 2, by + bh - hh / 2 + 0.3 * u);
+  }
+  if (LS.hoi && now - LS.hoi.t < 15000) {
+    const h = LS.hoi, d = now - h.t, a = Math.min(1, d / 350, (15000 - d) / 400), pad = 3.4 * u, cw = bw - 6 * u, mw = cw - pad * 2;
+    ctx.font = `600 ${3.8 * u}px ${F}`; const l1 = h.hoi ? ngat(ctx, `💬 ${h.ten ? h.ten + ': ' : ''}${h.hoi}`, mw).slice(0, 2) : [];
+    ctx.font = `800 ${4.5 * u}px ${F}`; const l2 = ngat(ctx, '👉 ' + h.dap, mw).slice(0, 4);
+    const lh1 = 5.4 * u, lh2 = 6.2 * u, ch = pad * 2 + l1.length * lh1 + l2.length * lh2 + (l1.length ? 1.2 * u : 0);
+    const cx = bx + 3 * u, cy = by + 3 * u - (1 - a) * 5 * u;
+    ctx.globalAlpha = Math.max(0, a);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 3 * u; ctx.fillStyle = 'rgba(255,255,255,.97)'; rr(ctx, cx, cy, cw, ch, 3 * u); ctx.fill(); ctx.restore();
+    ctx.fillStyle = M.nhan; ctx.fillRect(cx, cy + 2 * u, 1 * u, ch - 4 * u);
+    ctx.textAlign = 'left'; let y = cy + pad;
+    ctx.font = `600 ${3.8 * u}px ${F}`; ctx.fillStyle = '#666'; l1.forEach(s => { ctx.fillText(s, cx + pad, y + lh1 / 2); y += lh1; });
+    if (l1.length) y += 1.2 * u;
+    ctx.font = `800 ${4.5 * u}px ${F}`; ctx.fillStyle = '#111'; l2.forEach(s => { ctx.fillText(s, cx + pad, y + lh2 / 2); y += lh2; });
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  // đầu: LIVE · logo · kênh · giỏ số
+  const hy = H * 0.05, hh = 7.4 * u;
+  ctx.textAlign = 'left'; ctx.font = `800 ${3.9 * u}px ${F}`;
+  const lw = ctx.measureText('LIVE').width + 9.5 * u;
+  ctx.fillStyle = '#ff1f4b'; rr(ctx, 5 * u, hy - hh / 2, lw, hh, hh / 2); ctx.fill();
+  ctx.fillStyle = `rgba(255,255,255,${0.45 + 0.55 * Math.abs(Math.sin(now / 420))})`; ctx.beginPath(); ctx.arc(5 * u + 3.8 * u, hy, 1.3 * u, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText('LIVE', 5 * u + 6.4 * u, hy + 0.2 * u);
+  let gioW = 0;
+  if (sp && sp.so) {
+    const t = `🛒 Giỏ số ${sp.so}`; ctx.font = `800 ${4.2 * u}px ${F}`; gioW = ctx.measureText(t).width + 6 * u;
+    ctx.fillStyle = M.phu; rr(ctx, W - 5 * u - gioW, hy - hh / 2, gioW, hh, hh / 2); ctx.fill();
+    ctx.fillStyle = M.chuPhu; ctx.textAlign = 'center'; ctx.fillText(t, W - 5 * u - gioW / 2, hy + 0.2 * u);
+  }
+  let x = 5 * u + lw + 2.4 * u; const lg = lvLogo();
+  if (lg) {
+    ctx.save(); rr(ctx, x, hy - hh / 2, hh, hh, hh * 0.25); ctx.clip();
+    const s = Math.max(hh / lg.naturalWidth, hh / lg.naturalHeight); ctx.drawImage(lg, x + (hh - lg.naturalWidth * s) / 2, hy - hh / 2 + (hh - lg.naturalHeight * s) / 2, lg.naturalWidth * s, lg.naturalHeight * s);
+    ctx.restore(); x += hh + 2 * u;
+  }
+  if (LS.kenh) {
+    ctx.font = `700 ${3.8 * u}px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 1.5 * u;
+    ctx.fillText(LS.kenh, x, hy + 0.2 * u, Math.max(10 * u, W - 5 * u - gioW - 3 * u - x)); ctx.shadowBlur = 0;
+  }
+  // thẻ tên + giá
+  let yDuoi = by + bh;
+  if (sp) {
+    const cy0 = by + bh + 3.2 * u, pad = 4 * u;
+    ctx.font = `800 ${5.1 * u}px ${F}`; let tl = ngat(ctx, sp.ten, bw - pad * 2);
+    if (tl.length > 2) { tl = tl.slice(0, 2); tl[1] = tl[1].replace(/\s+\S*$/, '') + '…'; }
+    const lhT = 6.5 * u, giaH = sp.gia ? 13 * u : 0, maH = sp.ma ? 9.5 * u : 0, ch = pad * 2 + tl.length * lhT + giaH + maH;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 3 * u; ctx.fillStyle = M.the; rr(ctx, bx, cy0, bw, ch, 4 * u); ctx.fill(); ctx.restore();
+    if (LS.mau === 'sang') { ctx.strokeStyle = M.nhan; ctx.lineWidth = 0.5 * u; rr(ctx, bx, cy0, bw, ch, 4 * u); ctx.stroke(); }
+    let y = cy0 + pad; ctx.textAlign = 'left'; ctx.fillStyle = LS.mau === 'sang' ? '#f3f3f3' : '#151515';
+    tl.forEach(s => { ctx.fillText(s, bx + pad, y + lhT / 2); y += lhT; });
+    if (sp.gia) {
+      ctx.font = `800 ${11 * u}px ${F}`; ctx.fillStyle = M.nhan; const gs = fmt(sp.gia); ctx.fillText(gs, bx + pad, y + giaH / 2 + 0.5 * u);
+      const gx = bx + pad + ctx.measureText(gs).width + 3.5 * u;
+      if (sp.giaGoc > sp.gia) {
+        ctx.font = `600 ${4.4 * u}px ${F}`; ctx.fillStyle = M.mo; const go = fmt(sp.giaGoc), gy = y + giaH / 2 - 2.6 * u; ctx.fillText(go, gx, gy);
+        const w = ctx.measureText(go).width; ctx.strokeStyle = M.mo; ctx.lineWidth = 0.4 * u; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + w, gy); ctx.stroke();
+        const pt = `-${Math.round((1 - sp.gia / sp.giaGoc) * 100)}%`; ctx.font = `800 ${4 * u}px ${F}`; const pw = ctx.measureText(pt).width + 3.4 * u;
+        ctx.fillStyle = M.phu; rr(ctx, gx, y + giaH / 2 + 0.2 * u, pw, 6 * u, 3 * u); ctx.fill(); ctx.fillStyle = M.pt; ctx.fillText(pt, gx + 1.7 * u, y + giaH / 2 + 3.3 * u);
+      }
+      y += giaH;
+    }
+    if (sp.ma) {
+      ctx.font = `800 ${4 * u}px ${F}`; const t = '🎟 MÃ: ' + sp.ma, w = ctx.measureText(t).width + 6 * u;
+      ctx.fillStyle = M.ma[0]; rr(ctx, bx + pad, y + 1 * u, w, 7 * u, 3.5 * u); ctx.fill(); ctx.fillStyle = M.ma[1]; ctx.fillText(t, bx + pad + 3 * u, y + 4.6 * u);
+    }
+    yDuoi = cy0 + ch;
+    if (sp.diem.length) {
+      const kd = Math.floor(tg / 4) % sp.diem.length, pd = (tg % 4) / 4, yd = yDuoi + 3 * u;
+      ctx.globalAlpha = Math.max(0, Math.min(1, pd * 8, (1 - pd) * 8));
+      ctx.font = `700 ${4.3 * u}px ${F}`; const t = '✓ ' + sp.diem[kd], w = Math.min(bw, ctx.measureText(t).width + 7 * u);
+      ctx.fillStyle = 'rgba(0,0,0,.62)'; rr(ctx, W / 2 - w / 2, yd, w, 8.4 * u, 4.2 * u); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(t, W / 2, yd + 4.4 * u, w - 6 * u);
+      ctx.globalAlpha = 1; yDuoi = yd + 8.4 * u;
+    }
+  }
+  // chữ chạy
+  const th = 7 * u, ty = H - th;
+  ctx.fillStyle = M.nhan; ctx.fillRect(0, ty, W, th);
+  if (LS.chay) {
+    ctx.font = `700 ${3.9 * u}px ${F}`; ctx.fillStyle = M.chuNhan; ctx.textAlign = 'left';
+    const t = LS.chay + '      •      ', tw = ctx.measureText(t).width, off = (now / 1000 * 13 * u) % tw;
+    for (let xx = -off; xx < W; xx += tw) ctx.fillText(t, xx, ty + th / 2 + 0.3 * u);
+  }
+  // phụ đề câu đang đọc
+  if (LS.loi) {
+    ctx.textAlign = 'center'; ctx.font = `800 ${4.9 * u}px ${F}`;
+    let ls = ngat(ctx, LS.loi, W - 12 * u), lh = 6.4 * u;
+    if (ls.length > 3) { ctx.font = `800 ${4 * u}px ${F}`; ls = ngat(ctx, LS.loi, W - 10 * u).slice(0, 4); lh = 5.3 * u; }
+    let y = Math.max(yDuoi + 2 * u + lh / 2, ty - 3 * u - lh * (ls.length - 0.5));
+    ctx.lineJoin = 'round'; ctx.lineWidth = 1.3 * u; ctx.strokeStyle = 'rgba(0,0,0,.9)';
+    ls.forEach(s => { ctx.strokeText(s, W / 2, y); ctx.fillStyle = '#fff'; ctx.fillText(s, W / 2, y); y += lh; });
+  }
+  ctx.restore();
+}
+
+/* Cửa sổ màn hình live (?manhinh) */
+function lvManHinh() {
+  document.body.className = 'manhinh'; document.title = 'Màn hình live';
+  const cv = $('#mh'), x = cv.getContext('2d'); cv.hidden = false;
+  if (KENH_LV) { KENH_LV.onmessage = e => { const d = e.data; if (d && !d.xin) Object.assign(LS, d); }; KENH_LV.postMessage({ xin: 1 }); }
+  let truoc = 0;
+  const vong = ts => { requestAnimationFrame(vong); if (ts - truoc < 30) return; truoc = ts; lvVe(x, cv.width, cv.height, Date.now()); };
+  requestAnimationFrame(vong);
+  cv.ondblclick = () => document.fullscreenElement ? document.exitFullscreen() : cv.requestFullscreen?.().catch(() => {});
+}
+if (KENH_LV && !MH) KENH_LV.onmessage = e => { if (e.data && e.data.xin) KENH_LV.postMessage({ ...LS }); };
+
+/* Bảng điều khiển */
+let lvRaf = 0;
+function lvXemTruoc() {
+  cancelAnimationFrame(lvRaf);
+  const cv = $('#lv-cv'), x = cv.getContext('2d'); let tr = 0;
+  const f = ts => { if (BUOC !== 'live') return; lvRaf = requestAnimationFrame(f); if (ts - tr < 45) return; tr = ts; lvVe(x, cv.width, cv.height, Date.now()); };
+  lvRaf = requestAnimationFrame(f);
+}
+function lvMoTrang() {
+  LVC.ds = LVC.ds.filter(id => DS.some(d => d.id === id));
+  if (!LVC.ds.length) LVC.ds = DS.filter(d => d.ten.trim()).slice(0, 5).map(d => d.id);
+  lvGui({ mau: LVC.mau, chay: LVC.chay, kenh: (P.kenh || '').trim(), logo: P.logo || null, logoId: P.logoId || '' });
+  if (!LV.bat) lvChon(LV.i, false); else veLvDs();
+  $('#lv-tudoc').checked = LVC.tuDoc; $('#lv-nghi').value = LVC.nghi; $('#lv-tuxoay').checked = LVC.tuXoay; $('#lv-phut').value = LVC.phut;
+  $('#lv-doctl').checked = LVC.docTl; $('#lv-toc').value = LVC.toc; $('#lv-toc-so').textContent = LVC.toc + '×';
+  $('#lv-nhac').value = LVC.nhac; $('#lv-am').value = LVC.am; $('#lv-am-so').textContent = LVC.am + '%';
+  $('#lv-chay').value = LVC.chay; $('#lv-hd').value = LVC.hd;
+  chips($('#lv-mau'), Object.fromEntries(Object.entries(BOMAU).map(([k, v]) => [k, v.ten])), LVC.mau, v => { LVC.mau = v; lvLuu(); lvGui({ mau: v }); lvMoTrang(); });
+  veLvGiong(); veLvNhanh(); lvTrangThai(); lvXemTruoc();
+}
+function veLvDs() {
+  const ds = DS.filter(d => d.ten.trim()), dang = LS.sp && LS.sp.id;
+  if (!ds.length) { $('#lv-ds').innerHTML = `<p class="trangthai">Chưa có sản phẩm nào. Làm ít nhất một sản phẩm ở bước 1 (tên, giá, ảnh) rồi quay lại đây.</p><button class="nut" data-di="1">← Sang bước 1</button>`; return; }
+  const chon = lvDs();
+  const xep = [...chon, ...ds.filter(d => !LVC.ds.includes(d.id))];
+  $('#lv-ds').innerHTML = xep.map(p => {
+    const k = chon.indexOf(p), on = k >= 0, m = (p.media || [])[0];
+    return `<div class="lv-sp ${on ? '' : 'tat'} ${p.id === dang ? 'song' : ''}" data-lvsp="${p.id}">
+      <input type="checkbox" data-lvcb ${on ? 'checked' : ''} title="Bán trong live">
+      <div class="m">${m ? anhNho(m, false) : ''}</div>
+      <div><b>${p.id === dang ? '🔴 ' : ''}${esc(p.ten)}</b><small>${esc(fmt(soTien(p.gia)) || 'chưa có giá')} · ${(p.media || []).length} ảnh/clip${p.ma ? ' · mã ' + esc(p.ma) : ''}</small></div>
+      <div class="phai">${on ? `<label class="trangthai">Giỏ số <input type="number" min="1" max="99" data-lvso value="${lvSo(p, k)}"></label><button class="nut nho ${p.id === dang ? '' : 'chinh'}" data-lvlen ${p.id === dang ? 'disabled' : ''}>${p.id === dang ? 'Đang lên' : 'Lên sóng'}</button>` : ''}</div>
+    </div>`;
+  }).join('');
+}
+function veLvGiong() {
+  const gs = lvGiong(), sel = $('#lv-giong');
+  sel.innerHTML = gs.length ? gs.map(g => `<option value="${esc(g.name)}" ${g.name === LVC.giong ? 'selected' : ''}>${esc(g.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Vietnamese.*$/, ''))}</option>`).join('') : '<option value="">Máy chưa có giọng tiếng Việt</option>';
+  $('#lv-giong-tt').innerHTML = gs.length ? `Có ${gs.length} giọng tiếng Việt. Bấm ▶ thử: <button class="nut nho" id="lv-thu">🔊 Nghe thử</button>`
+    : '<span class="canhbao">Trình duyệt này không có giọng tiếng Việt — mở trang bằng Microsoft Edge. Không có giọng thì app vẫn hiện chữ phụ đề, không đọc.</span>';
+}
+function veLvNhanh() {
+  $('#lv-nhanh').innerHTML = lvMau().map((m, i) => `<button class="nut nho" data-lvmau="${i}" title="${esc(m.dap)}">${esc(hoa(m.nhan || 'câu ' + (i + 1)))}</button>`).join('');
+}
+function lvTrangThai() {
+  const el = $('#lv-tt'); if (!el) return;
+  const ds = lvDs();
+  let t = LV.bat ? `🔴 Đang chạy · sản phẩm ${LV.i + 1}/${ds.length}` : 'Chưa bắt đầu — khung trên là hình khách sẽ thấy';
+  if (LV.bat && LVC.tuXoay && ds.length > 1) { const con = Math.max(0, LVC.phut * 60 - (Date.now() - LS.tBat) / 1000); t += ` · đổi sau ${Math.floor(con / 60)}:${String(Math.floor(con % 60)).padStart(2, '0')}`; }
+  if (LV.noi) t += ' · 🔊 đang đọc';
+  el.textContent = t;
+  $('#lv-tom').textContent = [LVC.tuDoc && 'tự đọc', LVC.tuXoay && `đổi SP ${LVC.phut} phút`, LVC.nhac !== 'tat' && 'nhạc'].filter(Boolean).join(' · ');
+}
+async function lvBat() {
+  if (LV.bat) {
+    LV.bat = false; lvImLang(); lvNhac(false);
+    try { LV.khoa && LV.khoa.release(); } catch {}
+    $('#lv-bat').textContent = '▶ Bắt đầu'; $('#lv-bat').classList.remove('dang'); lvTrangThai(); return;
+  }
+  if (!lvDs().length) return bao('Tích chọn ít nhất 1 sản phẩm để bán trong live');
+  ac(); LV.bat = true;
+  lvGui({ kenh: (P.kenh || '').trim(), logo: P.logo || null, logoId: P.logoId || '' });
+  lvChon(LS.sp ? LV.i : 0, true);
+  lvNhac(true); LV.khoa = await giuSang();
+  $('#lv-bat').textContent = '⏹ Dừng'; $('#lv-bat').classList.add('dang');
+  if (!lvGiong().length && LVC.tuDoc) bao('Máy này chưa có giọng tiếng Việt — app chỉ hiện chữ. Dùng Microsoft Edge để có giọng đọc.', 5000);
+  lvTrangThai();
+}
+function lvTick() {
+  if (MH) return;
+  const now = Date.now();
+  if (LV.bat) {
+    const n = lvDs().length;
+    if (!n) lvBat();
+    else if (LVC.tuXoay && n > 1 && !LV.noi && now - LS.tBat >= LVC.phut * 60000) lvChon(LV.i + 1, true);
+    else if (LVC.tuDoc && !LV.noi && !LV.henDoc) LV.henDoc = now + LVC.nghi * 1000;
+    else if (LVC.tuDoc && !LV.noi && now >= LV.henDoc && LS.sp) { LV.lan++; LV.henDoc = 0; lvNoi(lvKichBan(LS.sp, LV.lan), () => { LV.henDoc = Date.now() + LVC.nghi * 1000; }); }
+  }
+  if (BUOC === 'live') lvTrangThai();
+}
+setInterval(lvTick, 1000);
+try { speechSynthesis.onvoiceschanged = () => { if (BUOC === 'live') veLvGiong(); }; } catch {}
+
+$('#lv-bat').onclick = lvBat;
+$('#lv-mo').onclick = () => {
+  if (!KENH_LV) return bao('Trình duyệt này quá cũ — dùng Chrome hoặc Edge bản mới');
+  const w = window.open(location.pathname + '?manhinh', 'xva-manhinh', 'popup,width=420,height=780');
+  if (!w) return bao('Trình duyệt chặn cửa sổ bật lên — cho phép popup cho trang này rồi bấm lại', 4500);
+  bao('Đã mở màn hình live — nhấp đúp vào nó để phóng toàn màn hình', 4000);
+};
+$('#lv-truoc').onclick = () => lvChon(LV.i - 1, LV.bat);
+$('#lv-sau').onclick = () => lvChon(LV.i + 1, LV.bat);
+$('#lv-ds').onclick = e => {
+  const d = e.target.closest('[data-lvsp]'); if (!d) return;
+  if (e.target.closest('[data-lvlen]')) { const k = lvDs().findIndex(p => p.id === d.dataset.lvsp); if (k >= 0) lvChon(k, LV.bat); }
+};
+$('#lv-ds').onchange = e => {
+  const d = e.target.closest('[data-lvsp]'); if (!d) return; const id = d.dataset.lvsp;
+  if (e.target.matches('[data-lvcb]')) {
+    const dang = LS.sp && LS.sp.id;
+    LVC.ds = e.target.checked ? [...LVC.ds.filter(x => x !== id), id] : LVC.ds.filter(x => x !== id);
+    lvLuu();
+    const k = lvDs().findIndex(p => p.id === dang);
+    if (k >= 0) { LV.i = k; LS.sp.so = lvSo(lvDs()[k], k); lvGui({ sp: LS.sp }); veLvDs(); } else lvChon(0, LV.bat);
+  }
+  if (e.target.matches('[data-lvso]')) {
+    LVC.so[id] = Math.max(1, Math.round(+e.target.value) || 1); lvLuu();
+    if (LS.sp && LS.sp.id === id) { LS.sp.so = LVC.so[id]; lvGui({ sp: LS.sp }); }
+  }
+};
+$('#lv-tra').onclick = () => { lvTraLoi($('#lv-ten').value.trim(), $('#lv-hoi').value.trim(), $('#lv-dap').value.trim()); $('#lv-hoi').value = ''; $('#lv-dap').value = ''; $('#lv-ten').value = ''; };
+$('#lv-hoi').onkeydown = e => { if (e.key === 'Enter') $('#lv-tra').click(); };
+$('#lv-dap').onkeydown = e => { if (e.key === 'Enter') $('#lv-tra').click(); };
+$('#lv-nhanh').onclick = e => { const b = e.target.closest('[data-lvmau]'); if (!b) return; const m = lvMau()[+b.dataset.lvmau]; if (m) lvTraLoi($('#lv-ten').value.trim(), $('#lv-hoi').value.trim(), m.dap); };
+$('#lv-dem').onclick = e => {
+  const b = e.target.closest('[data-lvdem]'); if (!b) return; const p = +b.dataset.lvdem;
+  lvGui({ dem: p ? Date.now() + p * 60000 : 0 }); bao(p ? `Đếm ngược giá sốc ${p} phút` : 'Đã tắt đếm ngược');
+};
+$('#lv-tudoc').onchange = e => { LVC.tuDoc = e.target.checked; lvLuu(); if (LVC.tuDoc && !LV.henDoc) LV.henDoc = Date.now() + 500; if (!LVC.tuDoc) lvImLang(); lvTrangThai(); };
+$('#lv-nghi').onchange = e => { LVC.nghi = Math.max(0, Math.min(600, Math.round(+e.target.value) || 0)); e.target.value = LVC.nghi; lvLuu(); };
+$('#lv-tuxoay').onchange = e => { LVC.tuXoay = e.target.checked; lvLuu(); lvTrangThai(); };
+$('#lv-phut').onchange = e => { LVC.phut = Math.max(1, Math.min(120, Math.round(+e.target.value) || 5)); e.target.value = LVC.phut; lvLuu(); };
+$('#lv-doctl').onchange = e => { LVC.docTl = e.target.checked; lvLuu(); };
+$('#lv-giong').onchange = e => { LVC.giong = e.target.value; lvLuu(); };
+$('#lv-toc').oninput = e => { LVC.toc = +e.target.value; $('#lv-toc-so').textContent = LVC.toc + '×'; lvLuu(); };
+$('#lv-nhac').onchange = e => { LVC.nhac = e.target.value; lvLuu(); if (LV.bat) lvNhac(true); lvTrangThai(); };
+$('#lv-am').oninput = e => { LVC.am = +e.target.value; $('#lv-am-so').textContent = LVC.am + '%'; lvLuu(); if (LV.gain) LV.gain.gain.value = LVC.am / 100; if (LV.bat && !LV.nguon && LVC.am) lvNhac(true); };
+$('#lv-chay').oninput = e => { LVC.chay = e.target.value; lvLuu(); lvGui({ chay: LVC.chay }); };
+$('#lv-hd').oninput = e => { LVC.hd = e.target.value; lvLuu(); veLvNhanh(); };
+$('#lv-hd-goc').onclick = () => { if (!confirm('Thay các câu đang sửa bằng câu mẫu ban đầu?')) return; LVC.hd = HD_GOC; $('#lv-hd').value = HD_GOC; lvLuu(); veLvNhanh(); };
+$('#lv-giong-tt').onclick = e => { if (e.target.id === 'lv-thu') lvNoi(['Chào cả nhà, cảm ơn cả nhà đã vào live ủng hộ shop nha.']); };
+
 /* ---------- Khởi động ---------- */
 (async function () {
+  if (MH) { lvManHinh(); return; }
   await napDs();
   const cuoi = nho.lay('duan-cuoi');
   moDuAn(DS.find(d => d.id === cuoi) || DS[0] || duAnMoi());
