@@ -250,6 +250,17 @@ body.manhinh>*:not(#mh){display:none!important}
 .vp-veo{margin-top:8px;border:1px solid rgba(124,92,255,.45);border-radius:12px;padding:8px 10px;background:rgba(124,92,255,.07)}
 .vp-veo summary{cursor:pointer;font-weight:700;color:#c4b5fd}
 .vp-veo summary small{color:var(--mo);font-weight:400}
+.vp-win{display:inline-block;font-size:12px;font-weight:800;padding:1px 7px;border-radius:7px;background:linear-gradient(90deg,#f59e0b,#f97316);color:#1a1033;vertical-align:2px}
+.vp-tc{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.vp-tc span{font-size:12.5px;background:var(--the2);border:1px solid var(--vien);border-radius:8px;padding:3px 8px}
+.vp-ng{margin:0 0 8px;border:1px solid rgba(74,222,128,.4);border-radius:12px;padding:7px 10px;background:rgba(74,222,128,.06)}
+.vp-ng summary{cursor:pointer;font-weight:700;color:#86efac}
+.vp-ng summary small{color:var(--mo);font-weight:400}
+.vp-shop{padding:6px 0;border-top:1px solid var(--vien);font-size:13.5px}
+.vp-shop:first-of-type{border-top:0}
+.vp-shop small{display:block;color:var(--mo);font-size:12px}
+.vp-shop em{font-style:normal;font-size:11px;background:#dc2626;color:#fff;border-radius:5px;padding:0 5px}
+.vp-shop.tot b a,.vp-shop.tot b{color:#86efac}
 @media (max-width:820px){
   .lv{grid-template-columns:minmax(0,1fr)}
   .lv-xem{position:static}
@@ -554,7 +565,7 @@ body.manhinh>*:not(#mh){display:none!important}
 
 <script>
 'use strict';
-const PHIEN = '1.6.2';
+const PHIEN = '1.7.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
@@ -2375,7 +2386,9 @@ $('#lv-giong-tt').onclick = e => { if (e.target.id === 'lv-thu') lvNoi(['Chào c
 /* ---------- VĂN PHÒNG AI AFFILIATE ---------- */
 const VP_URL = 'https://script.google.com/macros/s/AKfycbxQaQ2M1jrJoZD-nTiAVHT3ojsBohSNS2hb5tbt3MYzbG5_eVJxJT19ppDZqswFApTX/exec';
 const VPN = {
-  san: { ten: 'Minh', vai: 'Săn sản phẩm', bt: '🔎', mau: '#25e2d4' },
+  san: { ten: 'Minh', vai: 'Săn xu hướng', bt: '🔎', mau: '#25e2d4' },
+  win: { ten: 'Lan', vai: 'Sản phẩm win', bt: '🏆', mau: '#fb923c' },
+  nh: { ten: 'Hùng', vai: 'Nguồn hàng', bt: '📦', mau: '#4ade80' },
   bk: { ten: 'Thảo', vai: 'Biên kịch & Prompt', bt: '✍️', mau: '#ff6b8a' },
   lich: { ten: 'Tuấn', vai: 'Lịch đăng & Live', bt: '📅', mau: '#ffd84d' },
   pt: { ten: 'Mai', vai: 'Phân tích & Trợ lý', bt: '📊', mau: '#a78bfa' }
@@ -2529,6 +2542,52 @@ function vpTin() {
   if (bc.length) h += `<details class="gap"><summary>Báo cáo từng người <small>${bc.length} người</small></summary><div class="noi">${bc.map(x => `<div class="vp-the"><div class="hang gian"><h4>${esc(x.tieu)}</h4><small class="vp-meta" style="margin:0">${vpAi(x)} · ${vpGio(x.tg)}</small></div><div class="vp-md" style="margin-top:8px">${vpMd(vpChu(x))}</div></div>`).join('')}</div></details>`;
   return h;
 }
+function vpNguonCua(id) {
+  return VP.ds.filter(o => o.loai === 'ng' && !['cu', 'bo'].includes(o.tt) && String(vpNd(o).sp_id || '') === id).sort(vpMoi)[0] || null;
+}
+function vpShopTot(ng) { if (!ng) return null; const n = vpNd(ng), ds = n.shop || []; return ds[+n.chon || 0] || ds[0] || null; }
+function vpNguonHtml(ng) {
+  if (!ng) return '';
+  const n = vpNd(ng), ds = (n.shop || []).slice(0, 5), k = +n.chon || 0;
+  if (!ds.length) return n.ghi ? `<div class="vp-gy">📦 ${esc(n.ghi)}</div>` : '';
+  return `<details class="vp-ng"><summary>📦 Nguồn hàng · ${ds.length} shop <small>Hùng · ${vpGio(ng.tg)}</small></summary>
+    ${ds.map((o, i) => `<div class="vp-shop ${i === k ? 'tot' : ''}"><span>${i === k ? '⭐ ' : ''}<b>${o.link ? `<a href="${esc(o.link)}" target="_blank" rel="noopener noreferrer">${esc(o.ten || 'Shop')} ↗</a>` : esc(o.ten || 'Shop')}</b>${o.mall ? ' <em>Mall</em>' : ''}
+      <small>${[o.gia ? fmt(soTien(o.gia)) || esc(o.gia) : '', o.sao ? '⭐ ' + esc(o.sao) : '', o.daBan ? 'đã bán ' + esc(o.daBan) : '', NENTANG[o.nentang] || ''].filter(Boolean).join(' · ')}</small>${o.ghi ? `<small>${esc(o.ghi)}</small>` : ''}</span></div>`).join('')}
+    ${n.ghi ? `<p class="phu" style="margin:6px 0 0">${vpLink(n.ghi)}</p>` : ''}</details>`;
+}
+/* Anh bấm OK → app tự viết kịch bản ngay bằng bộ tạo kịch bản của xưởng, lưu thành mục kb (Thảo làm đẹp thêm ở lượt sau) */
+function vpKbNhanh(x) {
+  const n = vpNd(x), cu = P, p = duAnMoi(), tot = vpShopTot(vpNguonCua(x.id));
+  Object.assign(p, {
+    ten: String(n.ten || x.tieu || ''), moTaEN: String(n.moTaEN || ''), gia: String((tot && soTien(tot.gia) ? tot.gia : n.gia) || ''), giaGoc: String(n.giaGoc || ''),
+    khach: String(n.khach || ''), vande: String(n.vande || ''), nentang: NENTANG[n.nentang] ? n.nentang : 'tiktok',
+    mau: MAU[n.mau] ? n.mau : (n.vande ? 'vande' : 'review'), thoiLuong: THOILUONG.includes(+n.thoiLuong) ? +n.thoiLuong : 30
+  });
+  p.diem = (n.noiBat || []).slice(0, 6).map(String); if (!p.diem.length) p.diem = ['', '', ''];
+  let nd;
+  P = p;
+  try {
+    p.canh = taoKichBan();
+    const hooks = [...new Set([p.canh[0].loi, ...dsHook().map(h => h[1])])].slice(0, 3);
+    nd = {
+      sp_id: x.id, ten: p.ten, gia: p.gia, giaGoc: p.giaGoc, ma: '', khach: p.khach, vande: p.vande, noiBat: p.diem.filter(Boolean), moTaEN: p.moTaEN,
+      nentang: p.nentang, thoiLuong: p.thoiLuong, mau: p.mau, hooks,
+      canh: p.canh.map((c, i) => ({ vai: c.vai, chu: c.chu, loi: c.loi, giay: c.giay, prompt: promptKling(c, i) })),
+      caption: taoCaption(), link: n.link || (tot && tot.link) || '', tuDong: 1
+    };
+  } finally { P = cu; }
+  const tieu = 'Kịch bản: ' + p.ten;
+  Object.assign(x, { tt: 'xong', gy: 'Chọn — đã lên kịch bản ngay' });
+  const tam = { id: 'tamkb' + Date.now(), loai: 'kb', nv: 'bk', tt: 'cho', tg: vpNgay() + 'T' + new Date().toLocaleTimeString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }), tieu, nd };
+  VP.ds.push(tam); VP.tab = 'kb'; nho.dat('xva-vp-tab', 'kb'); vpVe();
+  const o = document.querySelector('#vp-dong .vp-the'); if (o) { o.classList.add('nhay-the'); o.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  bao('Đã có kịch bản — bấm ✨ Gemini / Flow hoặc 🎬 Mở trong xưởng', 4500);
+  (async () => {
+    try { await vpPost({ a: 'nop', nv: 'bk', ds: [{ loai: 'kb', tieu, nd }] }); await vpPost({ a: 'sua', id: x.id, tt: 'xong', gy: 'Chọn — đã lên kịch bản ngay' }); }
+    catch (e) { bao('Chưa lưu lên máy chủ: ' + (e.message || 'lỗi mạng') + ' — kịch bản vẫn dùng được trên máy này', 5000); }
+    vpTai(true);
+  })();
+}
 function vpTimLink(ten) {
   const q = encodeURIComponent(String(ten || '').replace(/\s*[\/(].*$/, '').trim()); if (!q) return '';
   const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
@@ -2537,23 +2596,27 @@ function vpTimLink(ten) {
 function vpTheSp(x) {
   const n = vpNd(x), d = +n.diem || 0, cho = x.tt === 'cho';
   const meta = [n.gia ? fmt(soTien(n.gia)) : '', n.hh ? 'Hoa hồng ' + esc(n.hh) : '', NENTANG[n.nentang] || esc(n.nentang || ''), vpAi(x), vpGio(x.tg)].filter(Boolean).join(' · ');
+  const ng = vpNguonCua(x.id), tot = vpShopTot(ng), link = n.link || (tot && tot.link) || '';
   return `<div class="vp-the ${cho ? '' : 'xong'}">
-    <div class="hang gian" style="flex-wrap:nowrap;align-items:flex-start"><h4>${esc(n.ten || x.tieu)}</h4>${d ? `<span class="vp-diem ${d >= 7.5 ? '' : d >= 6 ? 'tb' : 'thap'}">${d}/10</span>` : ''}</div>
+    <div class="hang gian" style="flex-wrap:nowrap;align-items:flex-start"><h4>${x.nv === 'win' || n.win ? '<span class="vp-win">🏆 WIN</span> ' : ''}${esc(n.ten || x.tieu)}</h4>${d ? `<span class="vp-diem ${d >= 7.5 ? '' : d >= 6 ? 'tb' : 'thap'}">${d}/10</span>` : ''}</div>
     <div class="vp-meta">${meta}</div>
     ${n.ly_do ? `<p>${vpLink(n.ly_do)}</p>` : ''}
     ${n.khach || n.vande ? `<p style="font-size:13px;color:var(--mo)">${n.khach ? '👥 ' + esc(n.khach) : ''}${n.khach && n.vande ? ' · ' : ''}${n.vande ? '😩 ' + esc(n.vande) : ''}</p>` : ''}
     ${(n.noiBat || []).length ? `<ul style="margin:0 0 6px;padding-left:20px;font-size:13.5px">${n.noiBat.slice(0, 5).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
-    <div class="hang" style="font-size:13px">${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>` : ''}${vpTimLink(n.tuKhoa || n.ten || x.tieu)}${n.nguon ? `<a href="${esc(n.nguon)}" target="_blank" rel="noopener noreferrer">Nguồn tin ↗</a>` : ''}</div>
+    ${(n.win || []).length ? `<div class="vp-tc">${n.win.slice(0, 7).map(s => `<span>${vpLink(s)}</span>`).join('')}</div>` : ''}
+    ${vpNguonHtml(ng)}
+    <div class="hang" style="font-size:13px">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer"><b>Trang sản phẩm ↗</b></a>` : ''}${vpTimLink(n.tuKhoa || n.ten || x.tieu)}${n.nguon ? `<a href="${esc(n.nguon)}" target="_blank" rel="noopener noreferrer">Nguồn tin ↗</a>` : ''}</div>
     ${x.gy ? `<div class="vp-gy">${cho ? 'Anh góp ý' : 'Đã xử lý'}: ${esc(x.gy)}</div>` : ''}
-    <div class="vp-nut">${cho ? `<button class="nut chinh nho" data-vp-chon="${x.id}">✅ Chọn — nhờ Thảo viết kịch bản</button>` : ''}
+    <div class="vp-nut">${cho ? `<button class="nut chinh nho" data-vp-chon="${x.id}">✅ OK — lên kịch bản ngay</button>` : ''}
       <button class="nut nho" data-vp-dung="${x.id}">🎬 Tự làm video luôn</button>
       ${cho ? `<button class="nut nho" data-vp-gy="${x.id}">✏ Góp ý</button><button class="nut nho do" data-vp-bo="${x.id}">✕ Bỏ</button>` : ''}</div></div>`;
 }
 function vpSp() {
   const ds = VP.ds.filter(x => x.loai === 'sp');
-  const cho = ds.filter(x => x.tt === 'cho').sort((a, b) => (+vpNd(b).diem || 0) - (+vpNd(a).diem || 0));
+  const win = x => (x.nv === 'win' || vpNd(x).win ? 10 : 0) + (+vpNd(x).diem || 0);
+  const cho = ds.filter(x => x.tt === 'cho').sort((a, b) => win(b) - win(a));
   const da = ds.filter(x => x.tt !== 'cho').sort(vpMoi).slice(0, 12);
-  return `<p class="phu">Minh tìm sản phẩm trên web công khai (xu hướng TikTok Shop, Shopee, hoa hồng) và chấm điểm. Giá và hoa hồng có thể đã đổi — anh mở <b>Trang sản phẩm</b> kiểm lại trước khi làm.</p>
+  return `<p class="phu">Minh săn xu hướng, Lan lọc <b>sản phẩm win</b>, Hùng tìm <b>nguồn hàng</b> (shop bán uy tín, giá tốt) — đều từ web công khai. Anh bấm <b>✅ OK</b> là có kịch bản ngay ở tab ✍️ Kịch bản. Giá, hoa hồng có thể đã đổi — kiểm lại trong trang Affiliate trước khi đăng.</p>
     ${cho.length ? cho.map(vpTheSp).join('') : vpRong('Không có sản phẩm nào chờ duyệt.')}
     ${da.length ? `<details class="gap"><summary>Đã xử lý gần đây <small>${da.length}</small></summary><div class="noi">${da.map(vpTheSp).join('')}</div></details>` : ''}`;
 }
@@ -2562,6 +2625,7 @@ function vpTheKb(x) {
   const giay = canh.reduce((a, c) => a + (+c.giay || 0), 0);
   return `<div class="vp-the ${cho ? '' : 'xong'}">
     <div class="hang gian"><h4>${esc(n.ten || x.tieu)}</h4><small class="vp-meta" style="margin:0">${vpAi(x)} · ${vpGio(x.tg)}</small></div>
+    ${n.tuDong ? `<div class="vp-gy" style="margin:0 0 4px">⚡ Bản app viết ngay khi anh bấm OK — Thảo sẽ làm kỹ hơn ở lượt làm tới.</div>` : ''}
     <div class="vp-meta">${[NENTANG[n.nentang] || '', MAU[n.mau] ? MAU[n.mau][0] : '', canh.length ? `${canh.length} cảnh · ${Math.round(giay)} giây` : '', n.gia ? fmt(soTien(n.gia)) : ''].filter(Boolean).join(' · ')}</div>
     ${(n.hooks || []).length ? `<p class="nhan-o">3 câu mở đầu để thử (bản nào nhiều view giữ lại):</p>${n.hooks.slice(0, 3).map((h, i) => `<div class="vp-hook"><span>${esc(h)}</span><button class="nut nho" data-vp-chep="${x.id}" data-vp-i="h${i}">📋</button></div>`).join('')}` : ''}
     ${canh.length ? `<details><summary style="cursor:pointer;color:var(--mo);font-size:13px;margin-top:6px">Xem ${canh.length} cảnh</summary><table class="vp-canh">${canh.map((c, i) => `<tr><td>${i + 1}. ${esc(VAI[c.vai] || c.vai || '')}<br>${+c.giay || ''}s</td><td><b>${esc(c.chu)}</b><br>${esc(c.loi)}</td></tr>`).join('')}</table></details>` : ''}
@@ -2740,7 +2804,7 @@ function vpBam(e) {
     VP.ds.push({ id: 'tam' + Date.now(), loai: 'tn', nv, tt: 'cho', tg: vpNgay() + 'T' + new Date().toLocaleTimeString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }), nd: { hoi: v } }); vpVe();
     return vpLam({ a: 'tn', nv, nd: v }, `Đã gửi ${VPN[nv].ten}`);
   }
-  if (d.vpChon) return vpSua(d.vpChon, { tt: 'xong', gy: 'Chọn — nhờ Thảo viết kịch bản' }, 'Đã chọn — lượt tới Thảo viết kịch bản');
+  if (d.vpChon) { const x = tim(d.vpChon); if (trongHs) $('#vp-hs').close(); if (x) vpKbNhanh(x); return; }
   if (d.vpXong) return vpSua(d.vpXong, { tt: 'xong' }, 'Đã đánh dấu xong');
   if (d.vpDung) { const x = tim(d.vpDung); if (trongHs) $('#vp-hs').close(); if (x) vpDung(x); return; }
   if (d.vpGy) return vpHoi('Góp ý / yêu cầu sửa', 'VD: hoa hồng thấp quá, tìm loại trên 10% · viết lại mở đầu vui hơn', v => { if (v) vpSua(d.vpGy, { gy: v }, 'Đã gửi góp ý — lượt tới đội sửa'); });
@@ -2774,7 +2838,7 @@ $('#vp-o').addEventListener('click', vpBam);
 $('#vp-o').addEventListener('keydown', vpPhim);
 
 /* ---------- Văn phòng hoạt hình (chuyển từ Văn phòng AI VIEGREEN, 02/12/2026) ---------- */
-const VG_MAU_NV = { san: "#0d9488", bk: "#e11d48", lich: "#d97706", pt: "#7c3aed" };
+const VG_MAU_NV = { san: "#0d9488", win: "#ea580c", nh: "#16a34a", bk: "#e11d48", lich: "#d97706", pt: "#7c3aed" };
 const VP_DOI = Object.entries(VPN).map(([k, n]) => ({ k, ten: n.ten, vai: n.vai, mau: VG_MAU_NV[k] || "#7c3aed" }));
 let vpNv = "";
 const VPD = { get ds() { return VP.ds; } };
@@ -2836,7 +2900,7 @@ function amTing() {
 /* ===== Văn phòng AI kiểu tranh minh hoạ: nhân viên AI làm việc, đi lại trong văn phòng (01/12/2026) ===== */
 const VG = {nguoi: null, khoa: "", lan: 0};
 try { window.addEventListener("resize", () => { clearTimeout(VG.hen); VG.hen = setTimeout(() => { if (BUOC === "vp" && document.getElementById("vp-cv")) vpChoi(); }, 250); }); } catch (e) {}
-const VG_VIEC = {san: ["Đang lướt xu hướng TikTok Shop…", "Chấm điểm sản phẩm…"], bk: ["Đang viết câu mở đầu…", "Soạn prompt Kling…"], lich: ["Đang xếp lịch đăng…", "Soạn câu trả lời live…"], pt: ["Đang đọc số liệu…", "Viết bản tin cho anh…"]};
+const VG_VIEC = {san: ["Đang lướt xu hướng TikTok Shop…", "Chấm điểm sản phẩm…"], win: ["Đang soi sản phẩm win…", "Đếm video viral của món này…"], nh: ["Đang so shop bán rẻ, uy tín…", "Xem đánh giá shop…"], bk: ["Đang viết câu mở đầu…", "Soạn prompt Kling…"], lich: ["Đang xếp lịch đăng…", "Soạn câu trả lời live…"], pt: ["Đang đọc số liệu…", "Viết bản tin cho anh…"]};
 const VG_KIEU = [
   {da: "#f2cfae", toc: "#2b1d16", kieu: "dai", quan: "#253147", giay: "#3b2a22"},
   {da: "#e9b98f", toc: "#1d1a18", kieu: "ngan", quan: "#253147", giay: "#222"},
@@ -2859,6 +2923,8 @@ function vgLogo(c, x, y, r) {
 const VG_CHUYEN = {
   theoVai: {
     san: [["{B} ơi, hôm nay săn được món gì hot?", "Đồ giữ ấm đang lên mạnh lắm!", "Mùa rét này chắc nổ đơn!"], ["{B} tìm hàng ở đâu mà nhanh thế?", "Bí quyết là bám theo mùa với dịp lễ!", "Học được chiêu hay rồi!"]],
+    win: [["{B} ơi, món này win không?", "Bán chạy, nhiều video triệu view, giá dễ mua!", "Vậy chốt đưa anh duyệt!"], ["{B} soi sản phẩm kỹ ghê!", "Phải đủ 5 tiêu chí mới gọi là win!", "Chuẩn!"]],
+    nh: [["{B} ơi, shop nào bán món này uy tín?", "Shop Mall, 4,9 sao, bán hơn chục nghìn!", "Khách mua yên tâm rồi!"], ["{B} so giá mấy shop rồi?", "Ba shop, chọn shop rẻ mà giao nhanh!", "Tuyệt vời!"]],
     bk: [["{B} ơi, câu mở đầu hôm nay sao rồi?", "Có 3 câu, câu nào cũng giật!", "Đăng thử xem câu nào nhiều view nhé!"], ["{B} viết kịch bản nhanh ghê!", "Ba giây đầu là quan trọng nhất đó!", "Chuẩn bài TikTok luôn!"]],
     lich: [["{B} ơi, tối nay đăng mấy video?", "Đúng giờ vàng, 8 rưỡi tối!", "Nhớ ghim bình luận nhé!"], ["{B} soạn kịch bản live chưa?", "Đang soạn, có cả câu trả lời bình luận!", "Live chắc vui lắm đây!"]],
     pt: [["{B} ơi, anh Dương có dặn gì không?", "Anh dặn số liệu phải thật, không bịa!", "Rõ, làm chuẩn chỉnh!"], ["{B} xem số view hôm qua chưa?", "Anh nhập số là tớ phân tích liền!", "Chờ tin vui nhé!"]]
@@ -2942,7 +3008,7 @@ function vgTrangThai() {
 }
 function vgRR(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function vgBoCuc(W) {
-  const ben = W >= 820, cot = W >= 600 ? 4 : 2, hang = Math.ceil(VP_DOI.length / cot), DW = ben ? W * 0.72 : W;
+  const ben = W >= 820, cot = W >= 600 ? (VP_DOI.length > 4 ? 3 : 4) : 2, hang = Math.ceil(VP_DOI.length / cot), DW = ben ? W * 0.72 : W;
   const dw = Math.min(DW / cot * 0.74, 150), s = dw / 150;
   const tuong = Math.round(150 * s), rowH = 178 * s, top0 = tuong + 56 * s;
   const H0 = Math.round(top0 + hang * rowH - 14 * s);
@@ -3578,14 +3644,14 @@ function vpChoi() {
     c.fillStyle = tg; vgRR(c, x0, y0 + 50 * s, x1 - x0, 42 * s, 4 * s); c.fill();
     c.fillStyle = "#7c3aed"; c.fillRect(x0, y0 + 56 * s, x1 - x0, 12 * s);
     c.fillStyle = "#fff"; c.font = "800 " + Math.max(9, Math.round(10 * s)) + "px Be Vietnam Pro, system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-    { const t = "SẢN PHẨM MINH ĐỀ XUẤT" + (hang.length ? " · " + hang.length + " món" : ""); vgVua(c, t, (x1 - x0) * 0.9, "800", Math.max(9, 10 * s)); c.fillText(t, W / 2, y0 + 62.5 * s); }
+    { const t = "SẢN PHẨM ĐỘI ĐỀ XUẤT" + (hang.length ? " · " + hang.length + " món" : ""); vgVua(c, t, (x1 - x0) * 0.9, "800", Math.max(9, 10 * s)); c.fillText(t, W / 2, y0 + 62.5 * s); }
     c.fillStyle = "#c8a57a"; c.fillRect(x0, y0 + 50 * s, x1 - x0, 2.5 * s);
     c.fillStyle = "rgba(190,225,235,.25)"; vgRR(c, x0 + 4 * s, y0 - 6 * s, x1 - x0 - 8 * s, 56 * s, 3 * s); c.fill();
     c.strokeStyle = "rgba(150,190,200,.55)"; c.lineWidth = 1.2; c.stroke();
     c.fillStyle = "rgba(255,255,255,.7)"; c.fillRect(x0 + 6 * s, y0 + 35 * s, x1 - x0 - 12 * s, 2.5 * s);
     if (!hang.length) {
       c.fillStyle = "#64748b"; c.font = "600 " + Math.max(10, Math.round(11 * s)) + "px Be Vietnam Pro, system-ui, sans-serif";
-      c.fillText("Chưa có sản phẩm — Minh tìm xong là tự lên kệ", W / 2, y0 + 24 * s); return;
+      c.fillText("Chưa có sản phẩm — đội tìm xong là tự lên kệ", W / 2, y0 + 24 * s); return;
     }
     const buoc = 40 * sp, so = Math.max(1, Math.floor((x1 - x0 - 30 * s) / buoc)), hien = hang.slice(0, so), bd = W / 2 - (hien.length - 1) * buoc / 2;
     VG.keHop = [];
