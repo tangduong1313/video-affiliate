@@ -29,12 +29,12 @@ window.quayDemo = async function () {
     x.font = `700 ${3.1 * u}px ${FONT}`; const tx = '👁 ' + xem.toLocaleString('vi-VN'), tw = x.measureText(tx).width + 4 * u;
     x.fillStyle = 'rgba(0,0,0,.35)'; rr(x, W - 5 * u - tw, H * 0.05 + 5.5 * u, tw, 6 * u, 3 * u); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText(tx, W - 3 * u - tw, H * 0.05 + 8.6 * u);
     // bình luận (góc dưới trái, như app xem live)
-    const ds = BL.slice(-5), y0 = H * 0.62;
+    const ds = BL.slice(-4), y0 = H * 0.69;
     ds.forEach((b, i) => {
       const a = Math.min(1, (now - b.t) / 300); x.globalAlpha = a * (0.55 + 0.45 * (i + 1) / ds.length);
       x.font = `800 ${3.1 * u}px ${FONT}`; const tn = b.ten + '  ', wn = x.measureText(tn).width;
       x.font = `600 ${3.1 * u}px ${FONT}`; const wd = Math.min(W * 0.52, x.measureText(b.nd).width);
-      const y = y0 + i * 6.6 * u + (1 - a) * 3 * u;
+      const y = y0 + i * 6.2 * u + (1 - a) * 3 * u;
       x.fillStyle = 'rgba(0,0,0,.38)'; rr(x, 3 * u, y - 2.9 * u, wn + wd + 4 * u, 5.8 * u, 2.9 * u); x.fill();
       x.font = `800 ${3.1 * u}px ${FONT}`; x.fillStyle = b.mau; x.fillText(tn, 5 * u, y);
       x.font = `600 ${3.1 * u}px ${FONT}`; x.fillStyle = '#fff'; x.fillText(b.nd, 5 * u + wn, y, W * 0.52);
@@ -59,11 +59,11 @@ window.quayDemo = async function () {
   rec.ondataavailable = e => e.data.size && phan.push(e.data);
   const ngu = ms => new Promise(r => setTimeout(r, ms));
   const choClip = () => new Promise(r => { const t0 = Date.now(); const i = setInterval(() => { if (!LS.mcClip || Date.now() - t0 > 40000) { clearInterval(i); r(); } }, 150); });
+  await lvBat(); if (LV.gain) LV.gain.connect(dest); LVG.ghim = null; lvVeGhim();
+  await ngu(1800);   // cho ảnh và clip nạp xong rồi mới ghi
   rec.start(500);
   // kịch bản 40 giây
-  await lvBat(); if (LV.gain) LV.gain.connect(dest);
-  LVG.ghim = null; lvVeGhim();
-  await ngu(800); bl('Ngọc', 'chào shop 👋'); await ngu(900);
+  await ngu(600); bl('Ngọc', 'chào shop 👋'); await ngu(900);
   lvNoi(lvKichBan(LS.sp, 1), () => {});
   await ngu(4500); bl('Hà', 'máy này hút được lông mèo không shop', '#7dd3fc');
   await ngu(5000); bl('Tuấn', 'đặt 1 cái rồi nha 🛒', '#86efac');

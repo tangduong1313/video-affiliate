@@ -4,7 +4,7 @@ import asyncio, base64, json, os, subprocess, threading, urllib.request, http.se
 
 D = '/content/demo_web'
 os.makedirs(D + '/demo', exist_ok=True)
-GOC = 'https://raw.githubusercontent.com/tangduong1313/video-affiliate/main/'
+GOC = 'https://raw.githubusercontent.com/tangduong1313/video-affiliate/' + os.environ.get('DEMO_REF', 'main') + '/'
 urllib.request.urlretrieve(GOC + 'index.html', D + '/aff.html')
 urllib.request.urlretrieve(GOC + 'colab/quay_demo.js', D + '/quay_demo.js')
 KEYS = ['o7bk9htgb5c__gt', 'chung__gia', 'chung__ship']
