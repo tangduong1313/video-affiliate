@@ -261,6 +261,67 @@ body.manhinh>*:not(#mh){display:none!important}
 .vp-shop small{display:block;color:var(--mo);font-size:12px}
 .vp-shop em{font-style:normal;font-size:11px;background:#dc2626;color:#fff;border-radius:5px;padding:0 5px}
 .vp-shop.tot b a,.vp-shop.tot b{color:#86efac}
+/* ===== Giao diện chuyên nghiệp 1.8 ===== */
+section[data-b=vp]{--vpt:#7c5cff;--vpt2:#25e2d4}
+.vp-hero{position:relative;overflow:hidden;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;padding:20px 22px;border-radius:22px;border:1px solid rgba(124,92,255,.35);
+  background:radial-gradient(90% 140% at 0% 0%,rgba(124,92,255,.38),transparent 60%),radial-gradient(70% 120% at 100% 100%,rgba(37,226,212,.22),transparent 60%),linear-gradient(135deg,#1b1530,#13131c)}
+.vp-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,59,107,.25),transparent 70%);pointer-events:none}
+.vp-hero-chu{position:relative;z-index:1;min-width:0}
+.vp-nhan{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#c4b5fd;background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.4);border-radius:99px;padding:3px 10px}
+.vp-hero h2{margin:8px 0 4px;font-size:26px;line-height:1.15;letter-spacing:-.01em;background:linear-gradient(90deg,#fff,#d8ccff 60%,#9ff5ec);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vp-hero p{margin:0;color:#b9b6d3;font-size:14px}
+.vp-pill-hang{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.vp-pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#d8d6ea;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 10px}
+.vp-pill i{width:7px;height:7px;border-radius:50%;background:#8a8aa0}
+.vp-pill.xanh i{background:#2ee68a;box-shadow:0 0 0 3px rgba(46,230,138,.2);animation:vpNhap 2s infinite}
+@keyframes vpNhap{50%{box-shadow:0 0 0 6px rgba(46,230,138,0)}}
+.vp-hero-nut{position:relative;z-index:1;display:flex;gap:8px}
+.nut.vp-tron{width:42px;height:42px;padding:0;border-radius:12px;font-size:18px;background:rgba(255,255,255,.06)}
+.nut.vp-sang{background:linear-gradient(135deg,#ff3b6b,#a855f7);border:0;box-shadow:0 8px 24px rgba(168,85,247,.35);padding:10px 18px;border-radius:12px}
+.vp-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.vp-kpi{position:relative;text-align:left;display:flex;flex-direction:column;gap:2px;padding:13px 14px;border-radius:16px;border:1px solid var(--vien);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--the);overflow:hidden;transition:transform .15s,border-color .15s}
+.vp-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--k)}
+.vp-kpi:hover{transform:translateY(-2px);border-color:var(--k)}
+.vp-kpi b{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--k)}
+.vp-kpi span{font-weight:700;font-size:13.5px}
+.vp-kpi small{color:var(--mo);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp-tabs{position:sticky;top:57px;z-index:5;padding:6px;margin:0 0 14px;border-radius:14px;background:rgba(25,25,34,.92);backdrop-filter:blur(8px);border:1px solid var(--vien)}
+.vp-tab{border:0;background:transparent;border-radius:10px;padding:8px 13px}
+.vp-tab:hover{color:var(--chu);background:rgba(255,255,255,.04)}
+.vp-tab.on{background:linear-gradient(135deg,rgba(124,92,255,.9),rgba(168,85,247,.85));color:#fff;box-shadow:0 4px 14px rgba(124,92,255,.35)}
+.vp-tab.on em{background:#fff;color:#6d28d9}
+.vp-the{border-radius:18px;padding:16px;transition:border-color .15s,box-shadow .15s;box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
+.vp-the:hover{border-color:#3d3d52;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.vp-the h4{font-size:16px;line-height:1.35}
+.vp-sp{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+.vp-sp:not(:has(.vp-sp-anh)){grid-template-columns:minmax(0,1fr)}
+.vp-sp.la-win{border-color:rgba(251,146,60,.45);background:linear-gradient(180deg,rgba(251,146,60,.07),transparent 40%),var(--the)}
+.vp-sp-anh{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#fff}
+.vp-sp-anh img{width:100%;height:100%;object-fit:contain;display:block}
+.vp-sp-anh span{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;border-radius:7px;padding:1px 6px}
+.vp-diem{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;background:conic-gradient(currentColor var(--d,0%),rgba(255,255,255,.08) 0)}
+.vp-diem::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--the)}
+.vp-diem b{position:relative;font-size:14px}
+.vp-gia{color:var(--vang)}
+.vp-tc span{border-radius:99px;padding:3px 10px}
+.vp-tc span.dat{background:rgba(46,230,138,.1);border-color:rgba(46,230,138,.35);color:#a7f3d0}
+.vp-tc span.khong{background:rgba(255,107,138,.08);border-color:rgba(255,107,138,.3);color:#fecdd3}
+.vp-nut .nut.chinh{background:linear-gradient(135deg,#ff3b6b,#a855f7);border:0;box-shadow:0 6px 18px rgba(255,59,107,.25)}
+.vp-ng,.vp-veo{border-radius:14px}
+.vp-shop{display:flex;gap:10px}
+.vp-game{border-radius:22px}
+@media (max-width:820px){
+  .vp-hero{padding:16px;border-radius:18px}
+  .vp-hero h2{font-size:21px}
+  .vp-hero-nut{width:100%}
+  .vp-hero-nut .vp-sang,.vp-hero-nut .vp-goi{flex:1}
+  .vp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vp-kpis .vp-kpi:last-child{grid-column:1/-1}
+  .vp-kpi b{font-size:21px}
+  .vp-tabs{top:52px}
+  .vp-sp{display:block}
+  .vp-sp-anh{aspect-ratio:auto;height:200px;margin-bottom:12px}
+}
 @media (max-width:820px){
   .lv{grid-template-columns:minmax(0,1fr)}
   .lv-xem{position:static}
@@ -565,7 +626,7 @@ body.manhinh>*:not(#mh){display:none!important}
 
 <script>
 'use strict';
-const PHIEN = '1.7.0';
+const PHIEN = '1.8.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
@@ -2466,6 +2527,21 @@ function vpBan() {
       <span class="vp-cham ${homNay.length ? 'on' : ''}"></span></button>`;
   }).join('');
 }
+function vpKpi() {
+  const sp = vpCho('sp'), win = sp.filter(x => x.nv === 'win' || vpNd(x).win).length;
+  const ng = new Set(VP.ds.filter(o => o.loai === 'ng' && !['cu', 'bo'].includes(o.tt)).map(o => String(vpNd(o).sp_id || '')));
+  const coNg = sp.filter(x => ng.has(x.id)).length, kb = vpCho('kb').length;
+  const lich = vpCho('lich').filter(o => (vpNd(o).ngay || '') === vpNgay()).length;
+  const tu = vpNgay(new Date(Date.now() - 7 * 864e5));
+  const hh = VP.ds.filter(x => x.loai === 'so' && (vpNd(x).ngay || '') >= tu).reduce((a, x) => a + (+vpNd(x).hh || 0), 0);
+  const o = (tab, so, ten, phu, mau) => `<button class="vp-kpi" data-vp-tab="${tab}" style="--k:${mau}"><b>${so}</b><span>${ten}</span><small>${phu}</small></button>`;
+  return `<div class="vp-kpis">
+    ${o('sp', sp.length, 'Chờ anh duyệt', `${coNg}/${sp.length || 0} có nguồn hàng`, '#25e2d4')}
+    ${o('sp', win, 'Sản phẩm WIN', 'Lan đã kiểm tiêu chí', '#fb923c')}
+    ${o('kb', kb, 'Kịch bản sẵn sàng', 'bấm để làm video', '#ff6b8a')}
+    ${o('lich', lich, 'Lịch đăng hôm nay', 'giờ vàng 11:30 · 20:00', '#ffd84d')}
+    ${o('so', fmt(hh) || '0đ', 'Hoa hồng 7 ngày', 'từ số anh nhập', '#a78bfa')}</div>`;
+}
 function vpDem(t) {
   if (t === 'sp') return vpCho('sp').length;
   if (t === 'kb') return vpCho('kb').length;
@@ -2476,7 +2552,7 @@ function vpDem(t) {
 function vpVe() {
   const o = $('#vp-o'); if (!o) return;
   if (!VP.k) {
-    o.innerHTML = `<div class="vp-dau"><div><h2>🏢 Văn phòng AI Affiliate</h2><p class="phu">4 nhân viên AI săn sản phẩm, viết kịch bản, lên lịch đăng và đọc số liệu cho anh.</p></div></div>
+    o.innerHTML = `<div class="vp-dau"><div><h2>🏢 Văn phòng AI Affiliate</h2><p class="phu">6 nhân viên AI săn sản phẩm win, tìm nguồn hàng, viết kịch bản, lên lịch đăng và đọc số liệu cho anh.</p></div></div>
       <div class="khoi"><h3>Kết nối văn phòng</h3><p class="phu">Mở link văn phòng (có <b>#vp=</b> ở cuối) một lần trên máy hoặc điện thoại này là xong. Hoặc dán link / khoá vào đây:</p>
       <div class="hang" style="flex-wrap:nowrap"><input type="text" id="vp-khoa-o" placeholder="Dán link văn phòng hoặc khoá"><button class="nut chinh" data-vp-noi>Kết nối</button></div></div>`;
     return;
@@ -2487,17 +2563,22 @@ function vpVe() {
   if (!$('#vp-cv', o)) {
     moi = true;
     o.innerHTML = `<div id="vp-dau"></div>
-      <div class="vp-game"><canvas id="vp-cv" aria-label="Văn phòng AI Affiliate: 4 nhân viên AI đang làm việc"></canvas>
+      <div class="vp-game"><canvas id="vp-cv" aria-label="Văn phòng AI Affiliate: 6 nhân viên AI đang làm việc"></canvas>
       <div class="vp-game-chu"><span>👆 Bấm người để mở hồ sơ · 😴 ngủ gật = hôm nay chưa làm · 🔴 số đỏ = việc chờ anh · 🛍 bấm kệ xem sản phẩm · 🐱 bấm Mướp nhận mẹo</span>
       <button class="nut nho vp-hopbtn" data-vp-hop>🗣 Họp cả đội</button><button class="nut nho vp-am" data-vp-am>Âm thanh: Tắt</button></div></div>
       <div id="vp-dong"></div>`;
   }
-  $('#vp-dau').innerHTML = `<div class="vp-dau"><div><h2>🏢 Văn phòng AI Affiliate</h2>
-      <p class="phu">Đội làm lúc 7:30 sáng mỗi ngày trên máy PC20${VP.luot ? ' · lượt gần nhất ' + vpGio(VP.luot) : ''}${VP.dang ? ' · đang tải…' : ''}</p></div>
-      <div class="hang"><button class="nut" data-vp-tai title="Tải lại">↻</button>
-      <button class="nut ${goi ? 'vp-goi dang' : 'chinh'}" data-vp-goi ${goi ? 'disabled' : ''}>${goi ? '⏳ Đã gọi — đội vào trong ~20 phút' : '⚡ Gọi đội làm ngay'}</button></div></div>
+  const homNay = VP.luot && String(VP.luot).slice(0, 10) === vpNgay();
+  $('#vp-dau').innerHTML = `<div class="vp-hero"><div class="vp-hero-chu">
+      <span class="vp-nhan">AI AFFILIATE STUDIO</span>
+      <h2>Văn phòng AI Affiliate</h2>
+      <p>6 nhân viên AI · săn sản phẩm win → nguồn hàng → kịch bản → lịch đăng</p>
+      <div class="vp-pill-hang"><span class="vp-pill ${homNay ? 'xanh' : ''}"><i></i>${VP.dang ? 'Đang cập nhật…' : homNay ? 'Hôm nay đã làm lúc ' + String(VP.luot).slice(11, 16) : VP.luot ? 'Lượt gần nhất ' + vpGio(VP.luot) : 'Chưa có lượt nào'}</span>
+      <span class="vp-pill">⏰ Tự làm 7:30 sáng</span><span class="vp-pill">⚡ Gọi đội: ~20 phút</span></div></div>
+      <div class="vp-hero-nut"><button class="nut vp-tron" data-vp-tai title="Tải lại">↻</button>
+      <button class="nut ${goi ? 'vp-goi dang' : 'chinh vp-sang'}" data-vp-goi ${goi ? 'disabled' : ''}>${goi ? '⏳ Đã gọi — đội vào trong ~20 phút' : '⚡ Gọi đội làm ngay'}</button></div></div>
     ${VP.loi ? `<p class="vp-loi">${esc(VP.loi)}</p>` : ''}`;
-  $('#vp-dong').innerHTML = `<div class="vp-tabs">${tabs}</div>
+  $('#vp-dong').innerHTML = `${vpKpi()}<div class="vp-tabs">${tabs}</div>
     <div id="vp-than">${({ tin: vpTin, sp: vpSp, kb: vpKb, lich: vpLich, so: vpSo, tn: vpTn }[VP.tab] || vpTin)()}</div>`;
   const hb = $('[data-vp-hop]'); if (hb) { hb.textContent = VG.hopDang ? '✋ Kết thúc họp' : '🗣 Họp cả đội'; hb.classList.toggle('bat', !!VG.hopDang); }
   const ab = $('[data-vp-am]'); if (ab) { ab.textContent = VG_AM.bat ? 'Âm thanh: Bật' : 'Âm thanh: Tắt'; ab.classList.toggle('bat', VG_AM.bat); }
@@ -2506,7 +2587,7 @@ function vpVe() {
   if (VP.hs && $('#vp-hs') && $('#vp-hs').open) vpHoSoVe();
 }
 function vpHoSo(k) { if (!VPN[k]) return; VP.hs = k; let dl = $('#vp-hs'); if (!dl) { dl = document.createElement('dialog'); dl.id = 'vp-hs'; document.body.appendChild(dl); dl.addEventListener('click', vpBam); dl.addEventListener('keydown', vpPhim); dl.addEventListener('click', e => { if (e.target === dl) dl.close(); }); } vpHoSoVe(); if (!dl.open) dl.showModal(); const c = $('#vp-hs .vp-chat'); if (c) c.scrollTop = c.scrollHeight; }
-const VP_VIEC_NV = { san: 'Tìm sản phẩm nên làm video trên web công khai, chấm điểm theo xu hướng, hoa hồng, độ dễ quay.', bk: 'Viết kịch bản theo cảnh, 3 câu mở đầu, prompt Kling và caption cho sản phẩm anh đã chọn.', lich: 'Xếp lịch đăng 7 ngày theo giờ vàng, soạn kịch bản live và câu trả lời bình luận.', pt: 'Đọc số liệu anh nhập, viết bản tin mỗi sáng, nhắc anh việc cần làm.' };
+const VP_VIEC_NV = { san: 'Tìm sản phẩm đang lên theo mùa, dịp lễ, tin tức; chấm điểm theo xu hướng, hoa hồng, độ dễ quay.', win: 'Tìm sản phẩm đã bán chạy có bằng chứng, kiểm 6 tiêu chí win trước khi đưa anh duyệt.', nh: 'Tìm shop bán thật, uy tín, giá tốt cho từng sản phẩm; lấy ảnh thật để app làm video.', bk: 'Viết kịch bản theo cảnh, 3 câu mở đầu, prompt Kling và caption cho sản phẩm anh đã chọn.', lich: 'Xếp lịch đăng 7 ngày theo giờ vàng, soạn kịch bản live và câu trả lời bình luận.', pt: 'Đọc số liệu anh nhập, viết bản tin mỗi sáng, nhắc anh việc cần làm.' };
 function vpHoSoVe() {
   const k = VP.hs, n = VPN[k], dl = $('#vp-hs'); if (!n || !dl) return;
   const cua = VP.ds.filter(x => x.nv === k && !['tn', 'nho', 'yc', 'so'].includes(x.loai) && x.tt !== 'cu').sort(vpMoi);
@@ -2556,6 +2637,28 @@ function vpNguonHtml(ng) {
     ${n.ghi ? `<p class="phu" style="margin:6px 0 0">${vpLink(n.ghi)}</p>` : ''}</details>`;
 }
 /* Anh bấm OK → app tự viết kịch bản ngay bằng bộ tạo kịch bản của xưởng, lưu thành mục kb (Thảo làm đẹp thêm ở lượt sau) */
+/* Ảnh sản phẩm thật: lấy từ shop Hùng chọn (shop.anh) hoặc nd.anh của sp / kb */
+function vpAnhCua(n, spId) {
+  const tot = spId ? vpShopTot(vpNguonCua(spId)) : null;
+  const ds = [...(n.anh || []), ...((tot && tot.anh) || [])].map(String).filter(u => /^https:\/\//.test(u));
+  return [...new Set(ds)].slice(0, 8);
+}
+async function vpNapAnh(p, urls) {
+  if (!urls.length) return 0;
+  const files = [];
+  bao(`Đang tải ${urls.length} ảnh sản phẩm…`, 3000);
+  for (const [i, u] of urls.entries()) {
+    try {
+      const r = await fetch(u, { mode: 'cors' }); if (!r.ok) continue;
+      const b = await r.blob(); if (!b.type.startsWith('image') || b.size < 3000) continue;
+      files.push(new File([b], `sp-${i + 1}.${(b.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg')}`, { type: b.type }));
+    } catch (e) {}
+  }
+  if (!files.length || P !== p) return 0;
+  await themMedia(files); tuGan(true); luu(); try { ve4(); } catch (e) {}
+  if (BUOC === '2' || BUOC === '1') sangBuoc(BUOC);
+  return files.length;
+}
 function vpKbNhanh(x) {
   const n = vpNd(x), cu = P, p = duAnMoi(), tot = vpShopTot(vpNguonCua(x.id));
   Object.assign(p, {
@@ -2573,7 +2676,7 @@ function vpKbNhanh(x) {
       sp_id: x.id, ten: p.ten, gia: p.gia, giaGoc: p.giaGoc, ma: '', khach: p.khach, vande: p.vande, noiBat: p.diem.filter(Boolean), moTaEN: p.moTaEN,
       nentang: p.nentang, thoiLuong: p.thoiLuong, mau: p.mau, hooks,
       canh: p.canh.map((c, i) => ({ vai: c.vai, chu: c.chu, loi: c.loi, giay: c.giay, prompt: promptKling(c, i) })),
-      caption: taoCaption(), link: n.link || (tot && tot.link) || '', tuDong: 1
+      caption: taoCaption(), link: n.link || (tot && tot.link) || '', anh: vpAnhCua(n, x.id), tuDong: 1
     };
   } finally { P = cu; }
   const tieu = 'Kịch bản: ' + p.ten;
@@ -2596,20 +2699,22 @@ function vpTimLink(ten) {
 function vpTheSp(x) {
   const n = vpNd(x), d = +n.diem || 0, cho = x.tt === 'cho';
   const meta = [n.gia ? fmt(soTien(n.gia)) : '', n.hh ? 'Hoa hồng ' + esc(n.hh) : '', NENTANG[n.nentang] || esc(n.nentang || ''), vpAi(x), vpGio(x.tg)].filter(Boolean).join(' · ');
-  const ng = vpNguonCua(x.id), tot = vpShopTot(ng), link = n.link || (tot && tot.link) || '';
-  return `<div class="vp-the ${cho ? '' : 'xong'}">
-    <div class="hang gian" style="flex-wrap:nowrap;align-items:flex-start"><h4>${x.nv === 'win' || n.win ? '<span class="vp-win">🏆 WIN</span> ' : ''}${esc(n.ten || x.tieu)}</h4>${d ? `<span class="vp-diem ${d >= 7.5 ? '' : d >= 6 ? 'tb' : 'thap'}">${d}/10</span>` : ''}</div>
-    <div class="vp-meta">${meta}</div>
+  const ng = vpNguonCua(x.id), tot = vpShopTot(ng), link = n.link || (tot && tot.link) || '', anh = vpAnhCua(n, x.id);
+  return `<div class="vp-the vp-sp ${cho ? '' : 'xong'} ${x.nv === 'win' || n.win ? 'la-win' : ''}">
+    ${anh.length ? `<div class="vp-sp-anh"><img src="${esc(anh[0])}" alt="" loading="lazy" referrerpolicy="no-referrer">${anh.length > 1 ? `<span>${anh.length} ảnh</span>` : ''}</div>` : ''}
+    <div class="vp-sp-than">
+    <div class="hang gian" style="flex-wrap:nowrap;align-items:flex-start"><h4>${x.nv === 'win' || n.win ? '<span class="vp-win">🏆 WIN</span> ' : ''}${esc(n.ten || x.tieu)}</h4>${d ? `<span class="vp-diem ${d >= 7.5 ? '' : d >= 6 ? 'tb' : 'thap'}" style="--d:${d * 10}%"><b>${d}</b></span>` : ''}</div>
+    <div class="vp-meta">${meta}${tot && tot.gia ? ` · <b class="vp-gia">${fmt(soTien(tot.gia)) || esc(tot.gia)}</b>` : ''}</div>
     ${n.ly_do ? `<p>${vpLink(n.ly_do)}</p>` : ''}
     ${n.khach || n.vande ? `<p style="font-size:13px;color:var(--mo)">${n.khach ? '👥 ' + esc(n.khach) : ''}${n.khach && n.vande ? ' · ' : ''}${n.vande ? '😩 ' + esc(n.vande) : ''}</p>` : ''}
     ${(n.noiBat || []).length ? `<ul style="margin:0 0 6px;padding-left:20px;font-size:13.5px">${n.noiBat.slice(0, 5).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
-    ${(n.win || []).length ? `<div class="vp-tc">${n.win.slice(0, 7).map(s => `<span>${vpLink(s)}</span>`).join('')}</div>` : ''}
+    ${(n.win || []).length ? `<div class="vp-tc">${n.win.slice(0, 7).map(s => `<span class="${/^\s*✔/.test(s) ? 'dat' : /^\s*✘/.test(s) ? 'khong' : ''}">${vpLink(s)}</span>`).join('')}</div>` : ''}
     ${vpNguonHtml(ng)}
     <div class="hang" style="font-size:13px">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer"><b>Trang sản phẩm ↗</b></a>` : ''}${vpTimLink(n.tuKhoa || n.ten || x.tieu)}${n.nguon ? `<a href="${esc(n.nguon)}" target="_blank" rel="noopener noreferrer">Nguồn tin ↗</a>` : ''}</div>
     ${x.gy ? `<div class="vp-gy">${cho ? 'Anh góp ý' : 'Đã xử lý'}: ${esc(x.gy)}</div>` : ''}
     <div class="vp-nut">${cho ? `<button class="nut chinh nho" data-vp-chon="${x.id}">✅ OK — lên kịch bản ngay</button>` : ''}
       <button class="nut nho" data-vp-dung="${x.id}">🎬 Tự làm video luôn</button>
-      ${cho ? `<button class="nut nho" data-vp-gy="${x.id}">✏ Góp ý</button><button class="nut nho do" data-vp-bo="${x.id}">✕ Bỏ</button>` : ''}</div></div>`;
+      ${cho ? `<button class="nut nho" data-vp-gy="${x.id}">✏ Góp ý</button><button class="nut nho do" data-vp-bo="${x.id}">✕ Bỏ</button>` : ''}</div></div></div>`;
 }
 function vpSp() {
   const ds = VP.ds.filter(x => x.loai === 'sp');
@@ -2747,8 +2852,10 @@ function vpDung(x) {
   p.caption = String(n.caption || '');
   DS.unshift(p); moDuAn(p); luu();
   if (x.tt === 'cho') vpSua(x.id, { tt: 'xong', gy: 'Anh đã mở trong xưởng video' });
-  sangBuoc(p.canh.length ? 2 : 1);
-  bao(p.canh.length ? 'Đã tạo dự án có sẵn kịch bản — thêm ảnh/clip ở bước 1 rồi xuất' : 'Đã điền thông tin sản phẩm — thêm ảnh rồi bấm Tiếp', 4200);
+  const anh = vpAnhCua(n, x.loai === 'sp' ? x.id : String(n.sp_id || ''));
+  sangBuoc(p.canh.length && anh.length ? 2 : 1);
+  if (!anh.length) return bao(p.canh.length ? 'Đã tạo dự án có sẵn kịch bản — thêm ảnh/clip ở bước 1 rồi xuất' : 'Đã điền thông tin sản phẩm — thêm ảnh rồi bấm Tiếp', 4200);
+  vpNapAnh(p, anh).then(k => bao(k ? `Đã nạp ${k} ảnh thật của sản phẩm vào các cảnh — xem lại rồi bấm Xuất video` : 'Không tải được ảnh sản phẩm — anh thêm ảnh ở bước 1', 4500));
 }
 function vpHoi(tieu, goiY, xong) {
   let dl = $('#vp-dl');
