@@ -247,6 +247,9 @@ body.manhinh>*:not(#mh){display:none!important}
 .vp-hs-dau b{display:block;font-size:16px}
 .vp-hs-dau small{color:var(--mo);font-size:12.5px}
 .vp-the.nhay-the{box-shadow:0 0 0 2px #7c5cff;transition:box-shadow .3s}
+.vp-veo{margin-top:8px;border:1px solid rgba(124,92,255,.45);border-radius:12px;padding:8px 10px;background:rgba(124,92,255,.07)}
+.vp-veo summary{cursor:pointer;font-weight:700;color:#c4b5fd}
+.vp-veo summary small{color:var(--mo);font-weight:400}
 @media (max-width:820px){
   .lv{grid-template-columns:minmax(0,1fr)}
   .lv-xem{position:static}
@@ -551,7 +554,7 @@ body.manhinh>*:not(#mh){display:none!important}
 
 <script>
 'use strict';
-const PHIEN = '1.6.0';
+const PHIEN = '1.6.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
@@ -2557,10 +2560,46 @@ function vpTheKb(x) {
     <div class="vp-meta">${[NENTANG[n.nentang] || '', MAU[n.mau] ? MAU[n.mau][0] : '', canh.length ? `${canh.length} cảnh · ${Math.round(giay)} giây` : '', n.gia ? fmt(soTien(n.gia)) : ''].filter(Boolean).join(' · ')}</div>
     ${(n.hooks || []).length ? `<p class="nhan-o">3 câu mở đầu để thử (bản nào nhiều view giữ lại):</p>${n.hooks.slice(0, 3).map((h, i) => `<div class="vp-hook"><span>${esc(h)}</span><button class="nut nho" data-vp-chep="${x.id}" data-vp-i="h${i}">📋</button></div>`).join('')}` : ''}
     ${canh.length ? `<details><summary style="cursor:pointer;color:var(--mo);font-size:13px;margin-top:6px">Xem ${canh.length} cảnh</summary><table class="vp-canh">${canh.map((c, i) => `<tr><td>${i + 1}. ${esc(VAI[c.vai] || c.vai || '')}<br>${+c.giay || ''}s</td><td><b>${esc(c.chu)}</b><br>${esc(c.loi)}</td></tr>`).join('')}</table></details>` : ''}
+    ${vpVeoHtml(x)}
     ${n.caption ? `<div class="vp-hook" style="margin-top:8px;white-space:pre-wrap;font-size:13px"><span>${esc(n.caption)}</span><button class="nut nho" data-vp-chep="${x.id}" data-vp-i="cap">📋</button></div>` : ''}
     ${x.gy ? `<div class="vp-gy">${cho ? 'Anh góp ý' : 'Đã xử lý'}: ${esc(x.gy)}</div>` : ''}
     <div class="vp-nut"><button class="nut chinh nho" data-vp-dung="${x.id}">🎬 Mở trong xưởng video</button>
       ${cho ? `<button class="nut nho" data-vp-gy="${x.id}">✏ Yêu cầu sửa</button><button class="nut nho do" data-vp-bo="${x.id}">✕ Bỏ</button>` : ''}</div></div>`;
+}
+/* Gemini / Google Flow (Veo): mỗi clip tối đa 8 giây → gộp các cảnh liền nhau thành đoạn ≤ 8s */
+function vpVeoDoan(n) {
+  const doan = []; let cur = null;
+  (n.canh || []).forEach((c, i) => {
+    const g = Math.max(1, +c.giay || 3);
+    if (!cur || cur.giay + g > 8) doan.push(cur = { canh: [], giay: 0, tu: i + 1 });
+    cur.canh.push(c); cur.giay += g;
+  });
+  return doan;
+}
+function vpVeoPrompt(n, d, k, tong) {
+  const sp = n.moTaEN ? `The product is ${n.moTaEN} — keep its exact shape, color and logo as in the reference photo, do not redesign it.` : 'Keep the product exactly as in the reference photo.';
+  const cuoi = d.canh.map((c, i) => {
+    const hinh = c.veo || String(c.prompt || c.chu || '').replace(/,?\s*(vertical\s*)?9:16/gi, '').replace(/,?\s*\d+(\.\d+)?\s*(s|sec|seconds?)(?![a-z])/gi, '').replace(/[\s,]+$/, '');
+    return `Shot ${i + 1} (~${Math.max(1, +c.giay || 3)}s): ${hinh}` + (c.loi ? `\n  Voice-over in Vietnamese (natural young female voice, northern accent, friendly): "${c.loi}"` : '');
+  }).join('\n');
+  return `Vertical 9:16 short video for TikTok, ${Math.min(8, Math.round(d.giay))} seconds, part ${k + 1} of ${tong}, realistic smartphone footage, bright natural light, smooth handheld camera.
+${sp}
+${cuoi}
+No on-screen text, no subtitles, no watermark, no other brands. Audio: only the voice-over plus soft background music.`;
+}
+function vpVeoTatCa(n) {
+  const ds = vpVeoDoan(n);
+  return `KỊCH BẢN GEMINI / FLOW — ${n.ten || ''}\nCách làm: mở Gemini → chọn "Video" (hoặc Google Flow), tải ẢNH THẬT sản phẩm lên làm ảnh tham chiếu, dán từng đoạn dưới đây (mỗi đoạn = 1 clip ≤ 8 giây). Tải các clip về rồi ghép trong xưởng video (bước 1 → thêm clip).\n\n`
+    + ds.map((d, k) => `===== ĐOẠN ${k + 1}/${ds.length} · cảnh ${d.tu}${d.canh.length > 1 ? '–' + (d.tu + d.canh.length - 1) : ''} · ${Math.round(d.giay)}s =====\n${vpVeoPrompt(n, d, k, ds.length)}`).join('\n\n')
+    + (n.caption ? `\n\n===== CAPTION KHI ĐĂNG =====\n${n.caption}` : '');
+}
+function vpVeoHtml(x) {
+  const n = vpNd(x), ds = vpVeoDoan(n);
+  if (!ds.length) return '';
+  return `<details class="vp-veo"><summary>✨ Làm video bằng Gemini / Flow <small>${ds.length} đoạn ≤ 8s</small></summary>
+    <p class="phu" style="margin:6px 0 8px">Mở <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini ↗</a> (chọn <b>Video</b>) hoặc <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer">Google Flow ↗</a>, tải <b>ảnh thật sản phẩm</b> lên, dán từng đoạn. Tải clip về → ghép ở xưởng video. Đăng và gắn giỏ hàng anh làm tay trên TikTok/Shopee.</p>
+    ${ds.map((d, k) => `<div class="vp-hook"><span><b>Đoạn ${k + 1}</b> · cảnh ${d.tu}${d.canh.length > 1 ? '–' + (d.tu + d.canh.length - 1) : ''} · ${Math.round(d.giay)}s<br><small style="color:var(--mo)">${esc(ngan(d.canh.map(c => c.loi || c.chu).filter(Boolean).join(' / '), 90))}</small></span><button class="nut nho" data-vp-chep="${x.id}" data-vp-i="v${k}">📋</button></div>`).join('')}
+    <div class="hang" style="justify-content:flex-end"><button class="nut chinh nho" data-vp-chep="${x.id}" data-vp-i="veo">📋 Chép cả bộ cho Gemini</button></div></details>`;
 }
 function vpKb() {
   const ds = VP.ds.filter(x => x.loai === 'kb');
@@ -2663,6 +2702,8 @@ function vpChepX(x, i) {
   const n = vpNd(x);
   if (i === 'cap') return chep(n.caption || '');
   if (i === 'live') return chep(n.kichBan || vpChu(x));
+  if (i === 'veo') return chep(vpVeoTatCa(n));
+  if (i && i[0] === 'v') { const ds = vpVeoDoan(n), k = +i.slice(1); return ds[k] && chep(vpVeoPrompt(n, ds[k], k, ds.length)); }
   if (i && i[0] === 'h') return chep((n.hooks || [])[+i.slice(1)] || '');
 }
 function vpMoTrang() {
