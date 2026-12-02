@@ -554,7 +554,7 @@ body.manhinh>*:not(#mh){display:none!important}
 
 <script>
 'use strict';
-const PHIEN = '1.6.1';
+const PHIEN = '1.6.2';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
@@ -2529,6 +2529,11 @@ function vpTin() {
   if (bc.length) h += `<details class="gap"><summary>Báo cáo từng người <small>${bc.length} người</small></summary><div class="noi">${bc.map(x => `<div class="vp-the"><div class="hang gian"><h4>${esc(x.tieu)}</h4><small class="vp-meta" style="margin:0">${vpAi(x)} · ${vpGio(x.tg)}</small></div><div class="vp-md" style="margin-top:8px">${vpMd(vpChu(x))}</div></div>`).join('')}</div></details>`;
   return h;
 }
+function vpTimLink(ten) {
+  const q = encodeURIComponent(String(ten || '').replace(/\s*[\/(].*$/, '').trim()); if (!q) return '';
+  const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+  return a(`https://shopee.vn/search?keyword=${q}`, '🔍 Tìm trên Shopee ↗') + a(`https://www.tiktok.com/search?q=${q}`, '🔍 Tìm trên TikTok ↗');
+}
 function vpTheSp(x) {
   const n = vpNd(x), d = +n.diem || 0, cho = x.tt === 'cho';
   const meta = [n.gia ? fmt(soTien(n.gia)) : '', n.hh ? 'Hoa hồng ' + esc(n.hh) : '', NENTANG[n.nentang] || esc(n.nentang || ''), vpAi(x), vpGio(x.tg)].filter(Boolean).join(' · ');
@@ -2538,7 +2543,7 @@ function vpTheSp(x) {
     ${n.ly_do ? `<p>${vpLink(n.ly_do)}</p>` : ''}
     ${n.khach || n.vande ? `<p style="font-size:13px;color:var(--mo)">${n.khach ? '👥 ' + esc(n.khach) : ''}${n.khach && n.vande ? ' · ' : ''}${n.vande ? '😩 ' + esc(n.vande) : ''}</p>` : ''}
     ${(n.noiBat || []).length ? `<ul style="margin:0 0 6px;padding-left:20px;font-size:13.5px">${n.noiBat.slice(0, 5).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
-    <div class="hang" style="font-size:13px">${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>` : ''}${n.nguon ? `<a href="${esc(n.nguon)}" target="_blank" rel="noopener noreferrer">Nguồn tin ↗</a>` : ''}</div>
+    <div class="hang" style="font-size:13px">${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>` : ''}${vpTimLink(n.tuKhoa || n.ten || x.tieu)}${n.nguon ? `<a href="${esc(n.nguon)}" target="_blank" rel="noopener noreferrer">Nguồn tin ↗</a>` : ''}</div>
     ${x.gy ? `<div class="vp-gy">${cho ? 'Anh góp ý' : 'Đã xử lý'}: ${esc(x.gy)}</div>` : ''}
     <div class="vp-nut">${cho ? `<button class="nut chinh nho" data-vp-chon="${x.id}">✅ Chọn — nhờ Thảo viết kịch bản</button>` : ''}
       <button class="nut nho" data-vp-dung="${x.id}">🎬 Tự làm video luôn</button>
