@@ -375,6 +375,19 @@ section[data-b=vp]{--vpt:#7c5cff;--vpt2:#25e2d4}
 .mc-buoc{margin:0 0 8px;padding-left:20px;display:grid;gap:8px}
 .mc-buoc li small{color:var(--mo);font-size:12px}
 .mc-buoc a.nut{text-decoration:none;color:var(--chu)}
+#lvb{border-color:rgba(34,197,94,.45);background:linear-gradient(180deg,rgba(34,197,94,.08),transparent 60%),var(--the)}
+.lvb-tt{display:flex;align-items:center;gap:8px;margin:6px 0 10px;font-size:13px}
+.lvb-tt i{width:10px;height:10px;border-radius:50%;background:#94a3b8;flex:none}
+.lvb-tt.on i{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25);animation:lvbNhay 1.6s infinite}
+.lvb-tt.cho i{background:#f59e0b}.lvb-tt.loi i{background:#ef4444}
+@keyframes lvbNhay{50%{box-shadow:0 0 0 7px rgba(34,197,94,.08)}}
+.lvb-ds{margin-top:10px;max-height:260px;overflow:auto;display:grid;gap:5px;border-top:1px solid var(--vien);padding-top:8px}
+.lvb-bl{font-size:13px;line-height:1.45;padding:5px 8px;border-radius:8px;background:var(--the2)}
+.lvb-bl.hop{background:rgba(34,197,94,.1)}
+.lvb-bl b{margin-right:4px}.lvb-bl .nut{padding:2px 8px;margin-left:4px}
+.lvb-nhan{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:9px;background:rgba(34,197,94,.2);color:#16a34a}
+.lvb-kq{font-size:11.5px;margin-left:4px}.lvb-kq.ok{color:#16a34a;font-weight:700}.lvb-kq.cho{color:#d97706}.lvb-kq.mo{color:var(--mo)}
+.lvb-hd{margin-top:10px;font-size:13px}.lvb-hd summary{cursor:pointer;font-weight:600}.lvb-hd ol{padding-left:20px;display:grid;gap:5px}
 @media (max-width:820px){
   .lv{grid-template-columns:minmax(0,1fr)}
   .lv-xem{position:static}
@@ -692,7 +705,7 @@ section[data-b=vp]{--vpt:#7c5cff;--vpt2:#25e2d4}
 
 <script>
 'use strict';
-const PHIEN = '1.11.0';
+const PHIEN = '1.12.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
@@ -4446,7 +4459,7 @@ async function mcNap() { try { (await MCDB.tatCa()).forEach(([k, b]) => MCC.set(
 
 /* lời thoại để dựng clip */
 function mcLoiSp(p) {
-  const ten = ngan(String(p.ten).replace(/\s*[(\[].*$/, '').split(/\s+[–|-]\s+/)[0], 50).replace(/…$/, ''), g = soTien(p.gia), gg = soTien(p.giaGoc);
+  const ten = ngan(String(p.ten).replace(/\s*[(\[].*$/, '').split(/\s+[–|-]\s+/)[0], 50).replace(/…$/, ''), tron = n => n >= 10000 ? Math.round(n / 1000) * 1000 : n, g = tron(soTien(p.gia)), gg = tron(soTien(p.giaGoc));
   const diem = (p.diem || []).map(d => d.trim()).filter(Boolean).slice(0, 3).map(d => hoa(d).replace(/[.!…,;]*$/, '.'));
   const gia = g ? (gg > g ? `Giá gốc ${docGia(gg)}, live hôm nay chỉ còn ${docGia(g)} thôi.` : `Giá live hôm nay chỉ ${docGia(g)} thôi cả nhà.`) : 'Giá live hôm nay rất hời, cả nhà xem ngay trong giỏ hàng nha.';
   return {
@@ -4569,6 +4582,124 @@ if (!MH) {
   const lvMoTrangClip = lvMoTrang; lvMoTrang = function () { lvMoTrangClip(); mcVe(); };
   mcNap();
 }
+
+/* ---------- Tự đọc bình luận live (03/12/2026) ----------
+   Máy đọc bình luận (may_doc_bl/doc_binh_luan.py) chạy trên máy này, chỉ đọc bình luận công khai của phiên live,
+   chuyển sang app qua ws://127.0.0.1:21213. App tìm câu mẫu hợp → MC tự trả lời (clip MC thật nếu có, không thì giọng đọc + bong bóng). */
+const LVB = { ws: null, noi: false, tt: null, ds: [], hang: [], daTra: {}, tLan: 0, dangTra: false, lanThu: 0, henNoi: 0, dem: 0, tra: 0 };
+const LVBGOC = { tuTra: true, cho: 45, tuNoi: false };
+let LVBC = (() => { try { return { ...LVBGOC, ...JSON.parse(nho.lay('xva-lvbl') || '{}') }; } catch { return { ...LVBGOC }; } })();
+const lvbLuu = () => nho.dat('xva-lvbl', JSON.stringify(LVBC));
+
+function lvbNoi() {
+  clearTimeout(LVB.henNoi); LVB.noi = true;
+  try { LVB.ws && LVB.ws.close(); } catch (e) {}
+  let ws;
+  try { ws = new WebSocket('ws://127.0.0.1:21213'); } catch (e) { LVB.tt = { tt: 'tat', ghi: 'Trình duyệt chặn kết nối tới máy đọc bình luận' }; return lvbVe(); }
+  LVB.ws = ws; LVB.tt = { tt: 'noi', ghi: 'Đang tìm máy đọc bình luận trên máy này…' }; lvbVe();
+  ws.onmessage = e => { let g; try { g = JSON.parse(e.data); } catch (x) { return; } if (g.loai === 'tt') { LVB.tt = g; LVB.lanThu = 0; lvbVe(); } else if (g.loai === 'bl') lvbNhan(g); };
+  ws.onclose = () => {
+    if (LVB.ws !== ws) return; LVB.ws = null;
+    if (!LVB.noi) { LVB.tt = null; return lvbVe(); }
+    LVB.lanThu++;
+    LVB.tt = { tt: 'tat', ghi: LVB.lanThu > 1 ? 'Chưa thấy máy đọc bình luận — mở file CHAY_DOC_BINH_LUAN.bat rồi chờ chút, app tự nối lại' : 'Mất kết nối máy đọc bình luận — đang nối lại…' };
+    lvbVe(); LVB.henNoi = setTimeout(() => LVB.noi && lvbNoi(), 5000);
+  };
+}
+function lvbNgat() { LVB.noi = false; clearTimeout(LVB.henNoi); try { LVB.ws && LVB.ws.close(); } catch (e) {} LVB.ws = null; LVB.tt = null; LVB.hang = []; lvbVe(); }
+
+/* tìm câu mẫu hợp nhất (chấm điểm: từ khoá dài/nhiều từ nặng hơn, từ ngắn hay gặp như "có", "trả" nhẹ hơn) */
+const LVB_YEU = new Set(['co', 'tra', 'loi', 'that', 'phi', 'doi', 'hi', 'mau', 'loai', 'giao', 'tot khong']);
+function lvbTim(nd) {
+  const t = ' ' + boDau(nd).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() + ' ', tok = t.trim().split(' ');
+  let tot = null, diemTot = 0, viTot = 1e9;
+  for (const m of lvMau()) {
+    let diem = 0, vi = 1e9;
+    for (const k0 of m.tu) {
+      const k = k0.replace(/[^a-z0-9]+/g, ' ').trim(); if (!k) continue;
+      let i = t.indexOf(' ' + k + ' ');
+      if (i < 0 && !k.includes(' ') && k.length >= 4) i = tok.findIndex(w => w.length > k.length && w !== 'khong' && (w.startsWith(k) || w.endsWith(k))) >= 0 ? t.indexOf(k) : -1;   // "freeship" chứa "ship"
+      if (i < 0) continue;
+      diem += LVB_YEU.has(k) ? 0.5 : k.includes(' ') ? 1.5 : 1; vi = Math.min(vi, i);
+    }
+    if (diem >= 1 && (diem > diemTot || (diem === diemTot && vi < viTot))) { tot = m; diemTot = diem; viTot = vi; }
+  }
+  return tot;
+}
+
+/* nhận 1 bình luận: tìm câu mẫu, xếp hàng trả lời */
+function lvbNhan(g) {
+  const m = lvbTim(g.nd), b = { ten: String(g.ten || 'Khách').slice(0, 30), nd: String(g.nd).slice(0, 200), t: Date.now(), nhan: m ? m.nhan : '', dap: m ? m.dap : '', kq: '' };
+  LVB.dem++;
+  if (m) {
+    const k = mcKhoa(m.nhan), cuoi = LVB.daTra[k] || 0;
+    if (!LVBC.tuTra) b.kq = 'tat';
+    else if (Date.now() - cuoi < LVBC.cho * 1000 || LVB.hang.some(x => mcKhoa(x.nhan) === k)) b.kq = 'gop';   // vừa trả lời câu này rồi → khỏi lặp
+    else { b.kq = 'cho'; LVB.hang.push(b); if (LVB.hang.length > 3) LVB.hang.shift().kq = 'bo'; }
+  }
+  LVB.ds.unshift(b); LVB.ds.length = Math.min(LVB.ds.length, 40);
+  lvbVe(); lvbTick();
+}
+function lvbTra(b) {
+  b.kq = 'tra'; LVB.tra++; LVB.daTra[mcKhoa(b.nhan)] = Date.now(); LVB.tLan = Date.now(); LVB.dangTra = true;
+  lvTraLoi(b.ten, b.nd, b.dap);
+  lvbVe();
+}
+function lvbTick() {
+  const now = Date.now();
+  if (LVB.dangTra && !LV.noi && now - LVB.tLan > 1500) LVB.dangTra = false;
+  LVB.hang = LVB.hang.filter(b => { if (now - b.t > 30000) { b.kq = 'bo'; return false; } return true; });   // câu hỏi cũ quá 30 giây thì bỏ
+  if (!LVB.hang.length || !LVBC.tuTra || LVB.dangTra || now - LVB.tLan < 6000) return;
+  lvbTra(LVB.hang.shift());     // MC đang giới thiệu thì ngắt để trả lời, giới thiệu tự đọc lại sau
+}
+setInterval(lvbTick, 700);
+
+const LVB_KQ = { tra: ['✅ đã trả lời', 'ok'], cho: ['⏳ chờ lượt', 'cho'], gop: ['↺ vừa trả lời câu này', 'mo'], bo: ['— bỏ (cũ)', 'mo'], tat: ['tự trả lời đang tắt', 'mo'] };
+function lvbVe() {
+  const o = $('#lvb'); if (!o) return;
+  const t = LVB.tt, mau = !t ? 'tat' : t.tt === 'dang' ? 'on' : t.tt === 'loi' || t.tt === 'tat' ? 'loi' : 'cho';
+  o.querySelector('.lvb-tt').className = 'lvb-tt ' + mau;
+  o.querySelector('.lvb-tt span').textContent = t ? t.ghi : 'Chưa nối — bấm "Nối máy đọc bình luận"';
+  $('#lvb-noi').textContent = LVB.noi ? '⏹ Ngắt' : '🔌 Nối máy đọc bình luận';
+  $('#lvb-noi').classList.toggle('chinh', !LVB.noi);
+  $('#lvb-so').textContent = LVB.dem ? `${LVB.dem} bình luận · MC đã trả lời ${LVB.tra}` : '';
+  $('#lvb-ds').innerHTML = LVB.ds.length ? LVB.ds.map((b, i) => {
+    const kq = LVB_KQ[b.kq];
+    return `<div class="lvb-bl${b.nhan ? ' hop' : ''}"><b>${esc(b.ten)}</b> ${esc(b.nd)}`
+      + (b.nhan ? ` <span class="lvb-nhan">${esc(b.nhan)}</span>` : '')
+      + (kq ? ` <small class="lvb-kq ${kq[1]}">${kq[0]}</small>` : '')
+      + (b.nhan && b.kq !== 'tra' ? ` <button class="nut nho" data-lvbtra="${i}">💬 Trả lời</button>` : '') + '</div>';
+  }).join('') : '<p class="phu" style="margin:6px 0">Bình luận của khách sẽ hiện ở đây. Câu nào khớp <b>câu trả lời mẫu</b> (giá, ship, mã, size…) thì MC tự trả lời.</p>';
+}
+
+function lvbMo() {
+  const k = document.querySelector('.mc-khoi'); if (!k || $('#lvb')) return;
+  const d = document.createElement('div'); d.className = 'khoi'; d.id = 'lvb';
+  d.innerHTML = `<h3>🎧 Tự đọc bình luận live <small style="font-weight:400;color:var(--mo)">MC tự trả lời, anh không cần gõ</small></h3>
+    <p class="lvb-tt tat"><i></i><span></span></p>
+    <div class="hang" style="gap:6px"><button class="nut nho chinh" id="lvb-noi"></button><button class="nut nho" id="lvb-thu" title="Giả 1 bình luận để xem MC trả lời">🧪 Thử 1 câu</button><small id="lvb-so" class="phu"></small></div>
+    <label class="hang" style="gap:6px;margin-top:8px"><input type="checkbox" id="lvb-tutra"> MC tự trả lời câu khớp mẫu · cùng một câu chỉ trả lời lại sau <input type="number" id="lvb-cho" min="10" max="600" style="width:64px;padding:4px 6px"> giây</label>
+    <label class="hang" style="gap:6px;margin-top:6px"><input type="checkbox" id="lvb-tunoi"> Tự nối khi mở trang Live</label>
+    <div id="lvb-ds" class="lvb-ds"></div>
+    <details class="lvb-hd"><summary>Cài máy đọc bình luận (làm 1 lần)</summary>
+      <ol><li>Cài <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> (khi cài tích <b>Add python.exe to PATH</b>).</li>
+      <li>Tải 2 file <a href="https://raw.githubusercontent.com/tangduong1313/video-affiliate/main/may_doc_bl/doc_binh_luan.py" download>doc_binh_luan.py</a> và <a href="https://raw.githubusercontent.com/tangduong1313/video-affiliate/main/may_doc_bl/CHAY_DOC_BINH_LUAN.bat" download>CHAY_DOC_BINH_LUAN.bat</a> vào cùng 1 thư mục.</li>
+      <li>Mỗi lần live: bấm đúp <b>CHAY_DOC_BINH_LUAN.bat</b>, gõ tên kênh TikTok (phần sau @), Enter. Để cửa sổ đen đó chạy suốt buổi live.</li>
+      <li>Bấm <b>🔌 Nối máy đọc bình luận</b> ở đây. Live chưa bắt đầu thì máy tự chờ, live lên là đọc.</li></ol>
+      <p class="phu">Máy chỉ <b>đọc</b> bình luận công khai, không đăng nhập, không gửi gì lên TikTok. Đây là cách đọc không chính thức nên đôi khi TikTok đổi là lỗi — khi đó vẫn trả lời tay ở khung dưới. Muốn MC trả lời thêm loại câu nào thì thêm dòng vào <b>Câu trả lời mẫu</b> (dạng <code>từ khoá, từ khoá | câu trả lời</code>).</p></details>`;
+  k.after(d);
+  $('#lvb-noi').onclick = () => LVB.noi ? lvbNgat() : lvbNoi();
+  $('#lvb-thu').onclick = () => { const ds = lvMau(); if (!ds.length) return bao('Chưa có câu trả lời mẫu'); const m = ds[LVB.dem % ds.length]; lvbNhan({ ten: 'Khách thử', nd: m.tu[0] || m.nhan }); };
+  $('#lvb-ds').onclick = e => { const b = e.target.closest('[data-lvbtra]'); if (!b) return; const x = LVB.ds[+b.dataset.lvbtra]; if (x) { LVB.hang = LVB.hang.filter(y => y !== x); lvbTra(x); } };
+  const tt = $('#lvb-tutra'), cho = $('#lvb-cho'), tn = $('#lvb-tunoi');
+  tt.checked = LVBC.tuTra; cho.value = LVBC.cho; tn.checked = LVBC.tuNoi;
+  tt.onchange = () => { LVBC.tuTra = tt.checked; lvbLuu(); };
+  cho.onchange = () => { LVBC.cho = Math.max(10, Math.min(600, +cho.value || 45)); cho.value = LVBC.cho; lvbLuu(); };
+  tn.onchange = () => { LVBC.tuNoi = tn.checked; lvbLuu(); if (tn.checked && !LVB.noi) lvbNoi(); };
+  lvbVe();
+}
+const lvMoTrangBl = lvMoTrang;
+lvMoTrang = function () { const r = lvMoTrangBl.apply(this, arguments); lvbMo(); if (LVBC.tuNoi && !LVB.noi) lvbNoi(); return r; };
 
 /* ---------- Khởi động ---------- */
 (async function () {
