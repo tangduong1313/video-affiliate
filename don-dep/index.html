@@ -142,7 +142,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.6 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.7 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -392,7 +392,7 @@ function datDai(d, L) {   // đặt độ dài ra của đoạn = L giây (đo�
   const c = clipCua(d.cid); if (!c) return false;
   if (d.toc > 1.05) {
     const cu = d.toc; let lo = 1, hi = 64; for (let k = 0; k < 30; k++) { const md = (lo + hi) / 2; d.toc = md; if (dodai(d) > L) lo = md; else hi = md; }
-    d.toc = Math.round((lo + hi) / 2 * 100) / 100; if (Math.abs(dodai(d) - L) < 0.04 && d.toc >= 1) return true; d.toc = cu; return false;
+    d.toc = Math.round((lo + hi) / 2 * 10000) / 10000; if (Math.abs(dodai(d) - L) < 0.02 && d.toc >= 1) return true; d.toc = cu; return false;
   }
   const cu = d.b, max = c.dur - 0.02; if (d.a + L * d.toc > max + 1e-3) return false;
   d.b = d.a + L * d.toc; if (Math.abs(dodai(d) - L) < 0.04) return true; d.b = cu; return false;
@@ -1082,7 +1082,7 @@ function veLop(x, W, H, t, kq) {
   if (laClip) {
     const d = kq.d, v = tocLuc(d, kq.loc);
     if (CFG.badge && v > 1.4) {
-      x.font = `800 ${4.4 * u}px ${F()}`; const so = v >= 10 ? Math.round(v) : Math.round(v * 10) / 10, tx = '⏩ x' + so, tw = x.measureText('⏩ x' + (d.toc >= 10 ? Math.round(d.toc) : d.toc)).width + 5 * u;
+      x.font = `800 ${4.4 * u}px ${F()}`; const so = v >= 10 ? Math.round(v) : Math.round(v * 10) / 10, tx = '⏩ x' + so, tw = x.measureText('⏩ x' + (d.toc >= 10 ? Math.round(d.toc) : Math.round(d.toc * 10) / 10)).width + 5 * u;
       const a = clamp((v - 1.4) / 0.6, 0, 1); x.globalAlpha = a; x.fillStyle = 'rgba(0,0,0,.5)'; rr(x, W - 4 * u - tw, H * (AT() ? 0.085 : 0.06), tw, 8 * u, 4 * u); x.fill(); x.fillStyle = '#fff'; x.fillText(tx, W - 4 * u - tw / 2, H * (AT() ? 0.085 : 0.06) + 4.2 * u); x.globalAlpha = 1;
     }
     if (d.chu) {
@@ -1348,7 +1348,7 @@ function veTL() {
   h += '</div>';
   mocDoan().forEach(({ i, s, d }) => {
     const l = dodai(d), x = s * Z, w = Math.max(6, l * Z - 2), c = d.loai ? null : clipCua(d.cid), chon = i === TL.chon;
-    const nh = d.loai ? '' : `<span class="nh">${d.oi != null ? 'ô ' + (d.oi + 1) : i}${d.toc !== 1 ? ' · x' + d.toc : ''}</span>`;
+    const nh = d.loai ? '' : `<span class="nh">${d.oi != null ? 'ô ' + (d.oi + 1) : i}${d.toc !== 1 ? ' · x' + (+d.toc.toFixed(2)) : ''}</span>`;
     h += `<div class="tl-doan${d.loai ? ' db' : ''}${chon ? ' chon' : ''}" data-ti="${i}" style="left:${x}px;width:${w}px${c ? `;background-image:url('${c.thumb}')` : ''}">${d.loai ? { hook: '⚡', ts: '⇆', ket: '🎬' }[d.loai] : ''}${nh}${chon ? '<div class="tl-mep t" data-mep="t">‹</div><div class="tl-mep p" data-mep="p">›</div>' : ''}</div>`;
     if (d.chu && !d.loai) h += `<div class="tl-chu" style="left:${x}px;width:${w}px">${esc(d.chu)}</div>`;
     if (d.tieng) { const g = d.tieng.giay || 1; h += `<div class="tl-giong" style="left:${x + 0.2 * Z}px;width:${Math.max(10, g * Z)}px">🎙 ${g.toFixed(1)}s</div>`; }
@@ -1369,7 +1369,7 @@ function veTLSua() {
   if (d.loai) { o.innerHTML = `<div class="hang"><b>${ten}</b><label class="hang" style="gap:4px">Dài <input type="number" min="1" max="8" step="0.1" value="${d.giay.toFixed(1)}" data-tl="giay"> giây</label><span style="flex:1"></span><button class="nut nho do" data-tl="xoa">✕ Bỏ</button></div>`; return; }
   const tocs = TOC.includes(d.toc) ? TOC : [...TOC, d.toc].sort((a, b) => a - b), dich = d.oi != null && S.o[d.oi] ? S.o[d.oi] : d;
   o.innerHTML = `<div class="hang"><b>${ten}</b><small style="display:inline">ra ${dodai(d).toFixed(1)}s</small><span style="flex:1"></span>
-      <select data-tl="toc">${tocs.map(v => `<option value="${v}"${v === d.toc ? ' selected' : ''}>${v === 1 ? 'tốc độ thường' : v < 1 ? 'chậm x' + v : 'nhanh x' + v}</option>`).join('')}</select></div>
+      <select data-tl="toc">${tocs.map(v => `<option value="${v}"${v === d.toc ? ' selected' : ''}>${v === 1 ? 'tốc độ thường' : v < 1 ? 'chậm x' + v : 'nhanh x' + (+v.toFixed(2))}</option>`).join('')}</select></div>
     <input type="text" maxlength="60" placeholder="Chữ trên đoạn này (để trống = không chữ)" value="${esc(d.chu)}" data-tl="chu" style="margin-top:6px">
     <div class="hang" style="margin-top:6px" data-tlt>${nutTieng(dich, 't')}</div>
     <div class="hang" style="margin-top:6px"><button class="nut nho" data-tl="khung">🖼 Kéo khung hình</button><button class="nut nho" data-tl="tach">✂ Tách ở đầu đọc</button><button class="nut nho do" data-tl="xoa">✕ Bỏ đoạn</button></div>`;
@@ -1471,9 +1471,9 @@ function veDoan() {
     if (d.loai) return `<div class="doan dacbiet" data-i="${i}"><div class="bieu">${{ ts: '🔀', hook: '⚡', ket: '🎬' }[d.loai]}</div><div><div class="dau"><b>${{ ts: 'Màn trước / sau', hook: 'Hook đầu video', ket: 'Màn kết “Follow”' }[d.loai]}</b>${nut}</div>
       <div class="luoi"><label><span>Dài (giây)</span><input type="number" min="1" max="8" step="0.5" value="${d.giay}" data-f="giay"></label></div></div></div>`;
     const c = clipCua(d.cid), tocs = TOC.includes(d.toc) ? TOC : [...TOC, d.toc].sort((a, b) => a - b);
-    return `<div class="doan" data-i="${i}"><img src="${c ? c.thumb : ''}" alt=""><div><div class="dau"><b>Đoạn ${i + 1} <span class="the-toc">${d.toc === 1 ? 'thường' : 'x' + d.toc}</span></b><small>${c ? esc(c.ten) : ''} · ra ${dodai(d).toFixed(1)}s</small>${nut}</div>
+    return `<div class="doan" data-i="${i}"><img src="${c ? c.thumb : ''}" alt=""><div><div class="dau"><b>Đoạn ${i + 1} <span class="the-toc">${d.toc === 1 ? 'thường' : 'x' + (+d.toc.toFixed(2))}</span></b><small>${c ? esc(c.ten) : ''} · ra ${dodai(d).toFixed(1)}s</small>${nut}</div>
       <div class="luoi"><label><span>Từ giây</span><input type="number" min="0" step="0.1" value="${d.a.toFixed(1)}" data-f="a"></label><label><span>Tới giây</span><input type="number" min="0" step="0.1" value="${d.b.toFixed(1)}" data-f="b"></label>
-      <label><span>Tốc độ</span><select data-f="toc">${tocs.map(v => `<option value="${v}"${v === d.toc ? ' selected' : ''}>${v === 1 ? 'thường' : 'x' + v}</option>`).join('')}</select></label></div>
+      <label><span>Tốc độ</span><select data-f="toc">${tocs.map(v => `<option value="${v}"${v === d.toc ? ' selected' : ''}>${v === 1 ? 'thường' : 'x' + (+v.toFixed(2))}</option>`).join('')}</select></label></div>
       <input type="text" class="chu" placeholder="Chữ trên đoạn này (không bắt buộc)" maxlength="60" value="${esc(d.chu)}" data-f="chu">
       ${d.oi == null ? `<div class="hang" style="margin-top:6px;gap:4px">${nutTieng(d, 'd')}</div>` : (d.tieng ? '<small class="phu" style="margin:4px 0 0;display:block">🎙 có lồng tiếng (thu ở ô)</small>' : '')}</div></div>`;
   }).join('');
