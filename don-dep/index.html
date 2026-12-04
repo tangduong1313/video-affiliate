@@ -108,7 +108,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.8 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.9 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -270,12 +270,14 @@ const KHO_HOOK = {
   khoinghiep: { ten: '💼 Khởi nghiệp vệ sinh', ds: ['Ngày đầu khởi nghiệp làm dịch vụ vệ sinh 🧹', 'Nghỉ việc văn phòng đi dọn nhà thuê 😅', 'Khách gọi dọn căn nhà này… 😱', 'Một ngày làm nghề vệ sinh của mình 🧽', 'Nhận ca dọn nhà đầu tiên, run quá 🫣', 'Khách về nhà chỉ thốt lên: Wow ✨', 'Đồ nghề mình sắm để khởi nghiệp 🧰', 'Nghề dọn dẹp có đáng để theo không? 🤔', 'Hành trình khởi nghiệp từ cái chổi 🧹', 'Ca khó nhất từ trước tới giờ 😵', 'Khách đi làm về không nhận ra nhà mình 🏠', 'Bạn có dám thuê người dọn nhà không? 👀'] },
   nauvo: { ten: '🍳 Nấu sáng cho vợ', ds: ['Dậy sớm nấu cơm sáng cho vợ 🍳', 'Vợ còn ngủ, chồng vào bếp 🤫', 'Bữa sáng hôm nay vợ được ăn gì? 👀', 'Chồng nấu, vợ chỉ việc ăn 🥰', '15 phút có ngay bữa sáng cho vợ ⏱', 'Thử thách nấu sáng cho vợ cả tuần 💪', 'Vợ dậy thấy bàn ăn thế này 😍', 'Hôm nay nấu món vợ thích nhất ❤️', 'Chồng nhà người ta là đây 😎', 'Nấu sáng cho vợ trước giờ đi làm ☀️', 'Vợ chấm mấy điểm bữa sáng này? 🤔', 'Bữa sáng đơn giản mà vợ khen nức nở 🫶'] },
   nghiatrang: { ten: '🌼 Dọn nghĩa trang miễn phí', ds: ['Dọn mộ miễn phí cho những ngôi mộ bị lãng quên 🙏', 'Ngôi mộ này lâu lắm rồi không ai chăm sóc…', 'Cỏ mọc kín cả bia mộ 🌿', 'Hôm nay mình đi dọn mộ miễn phí 🙏', 'Không ai nhớ… thì mình nhớ 🌼', 'Lau sạch bia để tên người được nhìn rõ', 'Dọn nghĩa trang trước Thanh minh 🌼', 'Một việc nhỏ cho người đã khuất 🙏', 'Từ phủ rêu thành sạch sẽ khang trang', 'Làm miễn phí, không nhận một đồng nào 🙏', 'Xem đến cuối để thấy sự khác biệt 🙏', 'Ai cũng có người thân nằm lại nơi đây'] },
+  lietsy: { ten: '⭐ Nghĩa trang liệt sĩ', ds: ['Dọn mộ các anh hùng liệt sĩ 🙏', 'Tri ân những người đã nằm xuống vì Tổ quốc 🙏', 'Uống nước nhớ nguồn 🌼', 'Các anh đã ngã xuống để chúng ta được bình yên', 'Một ngày dọn nghĩa trang liệt sĩ', 'Lau sạch từng tấm bia ghi công 🙏', 'Có những ngôi mộ vẫn chưa biết tên…', 'Thắp nén nhang tri ân các anh hùng 🙏', 'Dọn nghĩa trang liệt sĩ trước ngày 27/7 🌼', 'Tuổi trẻ của các anh ở lại nơi đây', 'Việc nhỏ để nhớ ơn các anh ❤️', 'Các anh không cô đơn đâu ❤️'] },
   baolu: { ten: '🌊 Khắc phục bão lũ', ds: ['Nước rút rồi, giờ mới là lúc vất vả nhất 💪', 'Bùn ngập tới đầu gối trong nhà bà con 😢', 'Cùng bà con dọn nhà sau lũ 🤝', 'Sau bão, ngôi nhà chỉ còn thế này…', 'Dọn bùn miễn phí cho bà con vùng lũ 🙏', 'Lũ đi rồi, mình ở lại dọn cùng bà con 💪', 'Một ngày dọn bùn ở vùng lũ', 'Từ nhà ngập bùn thành nơi ở được lại 🏠', 'Ai cũng có thể góp một tay 🤝', 'Bà con nhìn nhà sạch lại mà rưng rưng 🥹', 'Dọn trường sau lũ để các em đi học lại 📚', 'Thương lắm bà con vùng lũ ❤️'] },
   cuaanh: { ten: '⭐ Câu của anh', ds: [] }
 };
 /* bộ gợi ý 1 chạm cho từng loại series */
 const BO_GOI_Y = {
   nghiatrang: { ten: '🌼 Dọn nghĩa trang miễn phí', mo: 'Trang nghiêm · khoe kết quả · chữ gõ từng chữ', phong: 'trangnghiem', dat: { hook: 'kq', kieuChu: 'go', chuyen: 'tu', chuDe: 'nghiatrang', ketTieuDe: 'Sạch sẽ, khang trang 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🙏' } },
+  lietsy: { ten: '⭐ Nghĩa trang liệt sĩ', mo: 'Trang nghiêm · khoe kết quả · chữ gõ từng chữ · tri ân', phong: 'trangnghiem', dat: { hook: 'kq', kieuChu: 'go', chuyen: 'tu', chuDe: 'lietsy', ketTieuDe: 'Đời đời nhớ ơn các anh hùng liệt sĩ 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🌼' } },
   baolu: { ten: '🌊 Khắc phục bão lũ', mo: 'Đã mắt · dựng nhanh 4 nhịp · phụ đề karaoke', phong: 'dama', dat: { hook: 'nhanh', kieuChu: 'phude', chuyen: 'tu', chuDe: 'baolu', lap: false, ketTieuDe: 'Cùng nhau vượt qua 💪', ketChu: 'Theo dõi để đi cùng mình chuyến sau 🤝' } },
   khoinghiep: { ten: '💼 Khởi nghiệp vệ sinh', mo: 'Sôi động · hook 4 nhịp · chữ đóng dấu', phong: 'soi', dat: { hook: 'nhanh', kieuChu: 'dau', chuyen: 'tu', chuDe: 'khoinghiep', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } },
   dondep: { ten: '🧹 Dọn dẹp', mo: 'Đã mắt · hook chia đôi “?” · chữ bật từng từ', phong: 'dama', dat: { hook: 'chia', kieuChu: 'nay', chuyen: 'tu', chuDe: 'chung', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } },
@@ -485,7 +487,12 @@ async function chuanBiTS() {
   const c1 = clipCua(dau.cid), c2 = clipCua(cuoi.cid);
   const ts = { a: await anhKhung(c1, dau.a + 0.05), b: await anhKhung(c2, Math.max(0, cuoi.b - 0.08)), x1: c1.x, x2: c2.x, giua: [] };   // dựng riêng rồi mới gán (S.ts có thể bị xoá giữa chừng)
   const cl = S.doan.filter(d => !d.loai);   // 2 khung giữa (đang dọn) cho hook dựng nhanh
-  for (const k of [0.4, 0.72]) { const d = cl[Math.min(cl.length - 1, Math.floor(cl.length * k))], c = d && clipCua(d.cid); if (c) ts.giua.push({ cv: await anhKhung(c, (d.a + d.b) / 2), x: c.x }); }
+  const tongNguon = cl.reduce((s, d) => s + d.b - d.a, 0);   // chọn theo thời lượng thật của cảnh quay (không theo số đoạn) để đúng lúc "đang dọn"
+  for (const k of [0.4, 0.62]) {
+    let con = tongNguon * k, d = cl[cl.length - 1], t = d.b;
+    for (const z of cl) { if (con <= z.b - z.a) { d = z; t = z.a + con; break; } con -= z.b - z.a; }
+    const c = clipCua(d.cid); if (c) ts.giua.push({ cv: await anhKhung(c, t), x: c.x });
+  }
   S.ts = ts;
 }
 
@@ -573,8 +580,11 @@ function veKet(x, W, H, loc, dai) {
   apVT(x, 'ket', W / 2, H * 0.5, W, H); ghiHop(x, 'ket', W * 0.08, H * 0.33, W * 0.92, H * 0.68, W / 2, H * 0.5, W, H);
   const p1 = back(clamp(loc / 0.45, 0, 1)), p2 = eo(clamp((loc - 0.35) / 0.45, 0, 1)), p3 = eo(clamp((loc - 0.7) / 0.45, 0, 1));
   x.globalAlpha = clamp(loc / 0.2, 0, 1);
-  x.font = `900 ${9 * u}px ${F()}`; { const tw = x.measureText(nfc(CFG.ketTieuDe || 'Xong rồi nè ✨')).width; if (tw > W * 0.86) x.font = `900 ${9 * u * W * 0.86 / tw}px ${F()}`; }
-  x.save(); x.translate(W / 2, H * 0.4); x.scale(p1, p1); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 3 * u; x.fillText(nfc(CFG.ketTieuDe || 'Xong rồi nè ✨'), 0, 0); x.restore();
+  const ktd = nfc(CFG.ketTieuDe || 'Xong rồi nè ✨'); x.font = `900 ${9 * u}px ${F()}`;
+  let kdong = [ktd]; if (x.measureText(ktd).width > W * 0.86) { x.font = `900 ${7.4 * u}px ${F()}`; kdong = ngat(x, ktd, W * 0.86).slice(0, 3); }   // dài thì xuống dòng
+  { const tw = Math.max(...kdong.map(s => x.measureText(s).width)); if (tw > W * 0.9) x.font = x.font.replace(/[\d.]+px/, (parseFloat(x.font.match(/[\d.]+px/)[0]) * W * 0.9 / tw).toFixed(1) + 'px'); }
+  const klh = parseFloat(x.font.match(/[\d.]+px/)[0]) * 1.18;
+  x.save(); x.translate(W / 2, H * 0.4 - (kdong.length - 1) * klh); x.scale(p1, p1); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 3 * u; kdong.forEach((s, i) => x.fillText(s, 0, i * klh)); x.restore();
   const tenTap = [CFG.series ? nfc(CFG.series) : '', CFG.tap ? 'Tập ' + CFG.tap : ''].filter(Boolean).join(' · ');
   if (tenTap) { x.globalAlpha = p2; x.font = `800 ${4.4 * u}px ${F()}`; const w = x.measureText(tenTap).width + 7 * u; x.fillStyle = CFG.mau; rr(x, (W - w) / 2, H * 0.47 + (1 - p2) * 3 * u, w, 8 * u, 4 * u); x.fill(); x.fillStyle = mauChu(CFG.mau); x.fillText(tenTap, W / 2, H * 0.47 + 4.1 * u + (1 - p2) * 3 * u); }
   if (CFG.ketChu) { x.globalAlpha = p3; x.font = `800 ${5 * u}px ${F()}`; ngat(x, CFG.ketChu, W * 0.8).forEach((s, i) => { x.fillStyle = '#fff'; x.fillText(s, W / 2, H * 0.58 + i * 6.4 * u + (1 - p3) * 3 * u); }); }
