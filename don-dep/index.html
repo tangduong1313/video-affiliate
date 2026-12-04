@@ -142,7 +142,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.8 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.9 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -341,13 +341,13 @@ const KHO_HOOK = {
 };
 /* bộ gợi ý 1 chạm cho từng loại series */
 const BO_GOI_Y = {
-  nghiatrang: { ten: '🌼 Dọn nghĩa trang', mo: 'Trang nghiêm · khoe kết quả · chữ gõ từng chữ', phong: 'trangnghiem', dem: 'Ngôi mộ thứ {n} được chăm sóc', dat: { hook: 'kq', kieuChu: 'go', chuyen: 'tu', chuDe: 'nghiatrang', ketTieuDe: 'Sạch sẽ, khang trang 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🙏' } },
-  lietsy: { ten: '⭐ Nghĩa trang liệt sĩ', mo: 'Trang nghiêm · khoe kết quả · chữ gõ từng chữ · tri ân', phong: 'trangnghiem', dem: 'Ngôi mộ thứ {n} được chăm sóc', dat: { hook: 'kq', kieuChu: 'go', chuyen: 'tu', chuDe: 'lietsy', ketTieuDe: 'Đời đời nhớ ơn các anh hùng liệt sĩ 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🌼' } },
-  baolu: { ten: '🌊 Khắc phục bão lũ', mo: 'Đã mắt · dựng nhanh 4 nhịp · phụ đề karaoke', phong: 'dama', dem: 'Ngôi nhà thứ {n} được dọn sau lũ', dat: { hook: 'nhanh', kieuChu: 'phude', chuyen: 'tu', chuDe: 'baolu', lap: false, ketTieuDe: 'Cùng nhau vượt qua 💪', ketChu: 'Theo dõi để đi cùng mình chuyến sau 🤝' } },
-  khoinghiep: { ten: '💼 Khởi nghiệp vệ sinh', mo: 'Sôi động · hook 4 nhịp · chữ đóng dấu', phong: 'soi', dat: { hook: 'nhanh', kieuChu: 'dau', chuyen: 'tu', chuDe: 'khoinghiep', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } },
-  dondep: { ten: '🧹 Dọn dẹp', mo: 'Đã mắt · hook chia đôi “?” · chữ bật từng từ', phong: 'dama', dat: { hook: 'chia', kieuChu: 'nay', chuyen: 'tu', chuDe: 'chung', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } },
+  nghiatrang: { ten: '🌼 Dọn nghĩa trang', mo: 'Trang nghiêm · mở màn điện ảnh · chữ gõ từng chữ', phong: 'trangnghiem', dem: 'Ngôi mộ thứ {n} được chăm sóc', dat: { hook: 'phim', kieuChu: 'go', chuyen: 'tu', chuDe: 'nghiatrang', ketTieuDe: 'Sạch sẽ, khang trang 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🙏' } },
+  lietsy: { ten: '⭐ Nghĩa trang liệt sĩ', mo: 'Trang nghiêm · đen trắng → màu (hồi sinh) · tri ân', phong: 'trangnghiem', dem: 'Ngôi mộ thứ {n} được chăm sóc', dat: { hook: 'mau', kieuChu: 'go', chuyen: 'tu', chuDe: 'lietsy', ketTieuDe: 'Đời đời nhớ ơn các anh hùng liệt sĩ 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🌼' } },
+  baolu: { ten: '🌊 Khắc phục bão lũ', mo: 'Đã mắt · thanh so sánh trước / sau · phụ đề karaoke', phong: 'dama', dem: 'Ngôi nhà thứ {n} được dọn sau lũ', dat: { hook: 'sosanh', kieuChu: 'phude', chuyen: 'tu', chuDe: 'baolu', lap: false, ketTieuDe: 'Cùng nhau vượt qua 💪', ketChu: 'Theo dõi để đi cùng mình chuyến sau 🤝' } },
+  khoinghiep: { ten: '💼 Khởi nghiệp vệ sinh', mo: 'Sôi động · đồng hồ “mấy tiếng → 30 giây” · chữ đóng dấu', phong: 'soi', dat: { hook: 'dongho', kieuChu: 'dau', chuyen: 'tu', chuDe: 'khoinghiep', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } },
+  dondep: { ten: '🧹 Dọn dẹp', mo: 'Đã mắt · lau lộ cảnh sạch · chữ bật từng từ', phong: 'dama', dat: { hook: 'lau', kieuChu: 'nay', chuyen: 'tu', chuDe: 'chung', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } },
   nauvo: { ten: '🍳 Nấu sáng cho vợ', mo: 'Chill · khoe kết quả · chữ gõ từng chữ', phong: 'chill', dat: { hook: 'kq', kieuChu: 'go', chuyen: 'tu', chuDe: 'nauvo', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } },
-  tron: { ten: '🎲 Trộn hết cho “chất”', mo: 'Sôi động · hook 4 nhịp · chữ neon · trộn mọi chuyển cảnh', phong: 'soi', dat: { hook: 'nhanh', kieuChu: 'neon', chuyen: 'tron2', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } }
+  tron: { ten: '🎲 Trộn hết cho “chất”', mo: 'Sôi động · khoanh đỏ chỗ bẩn · chữ neon · trộn mọi chuyển cảnh', phong: 'soi', dat: { hook: 'khoanh', kieuChu: 'neon', chuyen: 'tron2', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } }
 };
 const KHO_RIENG = 'ddv-hook-rieng';
 const hookRieng = () => { try { return JSON.parse(nho.lay(KHO_RIENG) || '[]'); } catch (e) { return []; } };
