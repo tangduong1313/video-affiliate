@@ -66,6 +66,15 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 .suatay{margin-top:10px;padding:9px 10px;border:1px solid var(--vien);border-radius:12px;background:var(--the2);font-size:13px}
 .suatay small{display:block;color:var(--mo);margin-top:5px;line-height:1.45}
 .suatay.on{border-color:var(--nhan)}
+.o-the{display:grid;grid-template-columns:30px 64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border:1px dashed var(--vien);border-radius:12px;background:var(--the2);margin-top:8px}
+.o-the.co{border-style:solid;border-color:rgba(34,195,166,.5)}
+.o-the.keo{border-color:var(--nhan);background:rgba(34,195,166,.08)}
+.o-the .so-o{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--the);border:1px solid var(--vien);font-weight:800}
+.o-the.co .so-o{background:var(--nhan);color:#062b25;border-color:var(--nhan)}
+.o-the .anh{width:64px;height:64px;border-radius:8px;background:#000 center/cover no-repeat;display:grid;place-items:center;color:var(--mo);font-size:22px}
+.o-the b{font-size:14px}.o-the small{display:block;color:var(--mo);font-size:12px;margin-top:2px}
+.o-the input[type=text]{margin-top:5px;padding:5px 8px;font-size:13px}
+.o-the .vai{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;margin-left:4px;vertical-align:1px}
 .dk{display:flex;gap:8px;align-items:center;margin-top:10px}
 .dk .tg{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mo);white-space:nowrap}
 .tom{font-size:13px;color:var(--mo);margin-top:6px;text-align:center}
@@ -108,7 +117,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.1 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.2 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -128,9 +137,17 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
   <div>
     <div class="khoi">
       <h3><span class="so">1</span>Video thô anh quay</h3>
-      <p class="phu">Chọn 1 hoặc nhiều clip, xếp theo thứ tự quay (bừa → đang dọn → sạch). Clip dài bao nhiêu cũng được.</p>
+      <div class="hang" id="che-do"><button class="chip" data-cd2="tu">🪄 App tự cắt clip dài</button><button class="chip" data-cd2="o">🧩 Anh tự cắt, thả theo ô</button></div>
+      <div id="vung-o" hidden>
+        <p class="phu" style="margin:8px 0 6px">Anh tự cắt sẵn từng đoạn rồi thả vào đúng ô. Ô nào để trống thì bỏ qua. Ô <b>1</b> và ô <b>6</b> quay <b>cùng một góc</b> → hook và màn trước / sau sẽ đẹp nhất.</p>
+        <div class="hang" id="kb-chon"></div>
+        <div id="ds-o"></div>
+      </div>
+      <div id="vung-tu">
+      <p class="phu" style="margin-top:8px">Chọn 1 hoặc nhiều clip, xếp theo thứ tự quay (bừa → đang dọn → sạch). Clip dài bao nhiêu cũng được.</p>
       <label class="tai" id="vung"><b>＋ Chọn hoặc kéo thả video vào đây</b><small>MP4, MOV… (quay dọc hay ngang đều được)</small><input type="file" id="f-clip" accept="video/*" multiple hidden></label>
       <div id="ds-clip"></div>
+      </div>
     </div>
 
     <div class="khoi">
@@ -350,10 +367,10 @@ async function anhKhung(c, t) {
 }
 
 /* ---------- Thêm clip ---------- */
-async function themClip(files) {
+async function themClip(files, oSlot) {
   const ds = [...files].filter(f => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|mkv)$/i.test(f.name));
   if (!ds.length) return bao('Chọn file video nhé');
-  dungXem();
+  dungXem(); const moi = [];
   for (const f of ds) {
     const url = URL.createObjectURL(f), el = document.createElement('video');
     el.muted = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.setAttribute('muted', ''); el.preload = 'auto'; el.src = url;
@@ -367,10 +384,13 @@ async function themClip(files) {
     if (!ok || !el.videoWidth) { el.remove(); bao(`Trình duyệt không đọc được "${f.name}" (có thể quay chuẩn HEVC). Thử Chrome/Edge, hoặc đổi cài đặt camera sang "Tương thích nhất".`, 7000); URL.revokeObjectURL(url); continue; }
     const c = { id: uid(), ten: f.name, file: f, url, el, dur: el.duration, w: el.videoWidth, h: el.videoHeight, x: 0, act: null, buoc: 0 };
     c.thumb = await chup(c, Math.min(1, c.dur / 2));
-    S.clips.push(c);
+    S.clips.push(c); moi.push(c);
   }
   veClip(); capNut();
+  if (oSlot != null) { if (moi[0]) datVaoO(oSlot, moi[0]); return moi; }
+  if (CFG.cheDoO) { moi.forEach(c => { const i = S.o.findIndex(z => !z.cid); if (i >= 0) S.o[i].cid = c.id; }); veO(); dungTheoO(); return moi; }   // chế độ ô mà thả ở chỗ chung → lấp lần lượt vào ô trống
   if (S.clips.length && !S.doan.length && !S.ban) tuDung();   // thả video vào là tự dựng bản nháp luôn
+  return moi;
 }
 function veClip() {
   $('#ds-clip').innerHTML = S.clips.map((c, i) => `<div class="clip" data-id="${c.id}"><img src="${c.thumb}" alt="">
@@ -458,6 +478,99 @@ async function tuDung() {
   S.ban = false; capNut(); setTimeout(() => tien.hidden = true, 800);
 }
 
+/* ---------- Chế độ thả theo ô: anh tự cắt từng đoạn, thả vào đúng ô của kịch bản ---------- */
+const KICH_BAN = {
+  nghiatrang: { ten: '🌼 Nghĩa trang / liệt sĩ', o: [
+    { ten: 'Toàn cảnh lúc mới đến', goi: '3–5 giây, cầm máy đứng yên', kieu: 'thuong', vai: 'truoc', chu: '' },
+    { ten: 'Cận chỗ cỏ mọc, rêu phủ', goi: '2–3 giây', kieu: 'thuong', chu: 'Cỏ mọc kín, rêu phủ bia' },
+    { ten: 'Đang nhổ cỏ, quét lá', goi: 'dài bao nhiêu cũng được', kieu: 'tua', chu: 'Nhổ cỏ, quét lá' },
+    { ten: 'Lau bia, làm chi tiết', goi: '2–4 giây', kieu: 'nhe', chu: 'Lau sạch từng tấm bia' },
+    { ten: 'Cắm hoa, thắp nhang', goi: '3–4 giây', kieu: 'thuong', chu: 'Cắm hoa, thắp nén nhang 🙏' },
+    { ten: 'Toàn cảnh sau khi dọn', goi: '3–5 giây, CÙNG GÓC với ô 1', kieu: 'thuong', vai: 'sau', chu: '' }] },
+  baolu: { ten: '🌊 Bão lũ', o: [
+    { ten: 'Cảnh lúc nước vừa rút', goi: '3–5 giây, đứng yên', kieu: 'thuong', vai: 'truoc', chu: '' },
+    { ten: 'Bùn đất trong nhà', goi: '2–3 giây', kieu: 'thuong', chu: 'Bùn ngập khắp nhà' },
+    { ten: 'Đang xúc bùn, dọn đồ', goi: 'dài bao nhiêu cũng được', kieu: 'tua', chu: 'Xúc bùn, dọn đồ đạc' },
+    { ten: 'Xịt rửa sàn, tường', goi: '2–4 giây', kieu: 'nhe', chu: 'Rửa sạch từng góc' },
+    { ten: 'Bà con dọn về lại', goi: '3–4 giây', kieu: 'thuong', chu: 'Bà con dọn về nhà 🤝' },
+    { ten: 'Toàn cảnh sau khi dọn', goi: '3–5 giây, CÙNG GÓC với ô 1', kieu: 'thuong', vai: 'sau', chu: '' }] },
+  dondep: { ten: '🧹 Dọn nhà / vệ sinh', o: [
+    { ten: 'Toàn cảnh lúc bừa', goi: '3–5 giây, đứng yên', kieu: 'thuong', vai: 'truoc', chu: '' },
+    { ten: 'Cận chỗ bẩn nhất', goi: '2–3 giây', kieu: 'thuong', chu: 'Bẩn nhất là chỗ này 😱' },
+    { ten: 'Đang dọn', goi: 'dài bao nhiêu cũng được', kieu: 'tua', chu: '' },
+    { ten: 'Lau, chà chi tiết', goi: '2–4 giây', kieu: 'nhe', chu: 'Lau chà từng góc' },
+    { ten: 'Sắp xếp, hoàn thiện', goi: 'dài bao nhiêu cũng được', kieu: 'tua', chu: 'Sắp xếp lại gọn gàng' },
+    { ten: 'Toàn cảnh sau khi dọn', goi: '3–5 giây, CÙNG GÓC với ô 1', kieu: 'thuong', vai: 'sau', chu: '' }] },
+  nauvo: { ten: '🍳 Nấu sáng cho vợ', o: [
+    { ten: 'Bếp lúc mới vào', goi: '2–4 giây', kieu: 'thuong', vai: 'truoc', chu: '' },
+    { ten: 'Sơ chế nguyên liệu', goi: 'dài bao nhiêu cũng được', kieu: 'tua', chu: 'Sơ chế nguyên liệu' },
+    { ten: 'Đang nấu', goi: 'dài bao nhiêu cũng được', kieu: 'tua', chu: '' },
+    { ten: 'Bày món ra đĩa', goi: '2–4 giây', kieu: 'nhe', chu: 'Bày ra cho đẹp' },
+    { ten: 'Vợ ăn / phản ứng', goi: '3–5 giây', kieu: 'thuong', chu: '' },
+    { ten: 'Mâm cơm hoàn chỉnh', goi: '3–4 giây', kieu: 'thuong', vai: 'sau', chu: '' }] }
+};
+const KIEU_O = { thuong: 'giữ tốc độ thường', nhe: 'tua nhẹ nếu dài', tua: 'app tự tua cho vừa video' };
+const kbHienTai = () => CFG.kichBan && KICH_BAN[CFG.kichBan] ? CFG.kichBan : (['lietsy', 'nghiatrang'].includes(CFG.chuDe) ? 'nghiatrang' : KICH_BAN[CFG.chuDe] ? CFG.chuDe : 'dondep');
+S.o = [];
+function napKB() {   // dựng danh sách ô theo kịch bản, giữ đoạn đã thả theo vị trí ô
+  const kb = KICH_BAN[kbHienTai()], cu = S.o;
+  S.o = kb.o.map((m, i) => ({ ...m, cid: cu[i] ? cu[i].cid : null, chu: cu[i] && cu[i].sua ? cu[i].chu : m.chu, sua: !!(cu[i] && cu[i].sua) }));
+  cu.slice(kb.o.length).forEach(z => { if (z.cid && !S.o.some(o => o.cid === z.cid)) boClip(z.cid); });
+}
+function veCheDo() {
+  $$('[data-cd2]').forEach(b => b.classList.toggle('on', (b.dataset.cd2 === 'o') === !!CFG.cheDoO));
+  $('#vung-o').hidden = !CFG.cheDoO; $('#vung-tu').hidden = !!CFG.cheDoO;
+  $('#b-dung').textContent = CFG.cheDoO ? '🧩 Dựng lại theo các ô' : '🪄 Tự dựng video';
+  if (CFG.cheDoO) veO();
+}
+function veO() {
+  const k = kbHienTai();
+  $('#kb-chon').innerHTML = '<span style="font-size:13px;color:var(--mo)">Kịch bản:</span>' + Object.entries(KICH_BAN).map(([id, v]) => `<button class="chip${id === k ? ' on' : ''}" data-kb="${id}">${v.ten}</button>`).join('');
+  $('#ds-o').innerHTML = S.o.map((o, i) => { const c = o.cid && clipCua(o.cid);
+    return `<div class="o-the${c ? ' co' : ''}" data-o="${i}"><div class="so-o">${i + 1}</div>
+      <div class="anh"${c ? ` style="background-image:url('${c.thumb}')"` : ''}>${c ? '' : '🎬'}</div>
+      <div><b>${esc(o.ten)}</b>${o.vai ? `<span class="vai" style="background:${o.vai === 'truoc' ? 'rgba(239,68,68,.2);color:#fca5a5' : 'rgba(16,185,129,.2);color:#6ee7b7'}">${o.vai === 'truoc' ? 'TRƯỚC' : 'SAU'}</span>` : ''}
+        <small>${c ? `✓ ${esc(c.ten)} · ${gio2(c.dur)} — ` : ''}${esc(o.goi)} · ${KIEU_O[o.kieu]}</small>
+        <input type="text" maxlength="60" placeholder="Chữ trên đoạn này (để trống = không chữ)" value="${esc(o.chu)}" data-ochu="${i}"></div>
+      <div class="hang" style="flex-direction:column;gap:4px"><label class="nut nho">${c ? 'Đổi' : '＋ Chọn'}<input type="file" accept="video/*" hidden data-ofile="${i}"></label>${c ? `<button class="nut nho do" data-oxoa="${i}" title="Bỏ đoạn khỏi ô">✕</button>` : ''}</div></div>`; }).join('');
+}
+function boClip(id) { const i = S.clips.findIndex(c => c.id === id); if (i < 0) return; const c = S.clips[i]; S.clips.splice(i, 1); try { c.el.remove(); URL.revokeObjectURL(c.url); } catch (e) {} veClip(); capNut(); }
+function datVaoO(i, c) { const cu = S.o[i].cid; S.o[i].cid = c.id; if (cu && cu !== c.id && !S.o.some(z => z.cid === cu)) boClip(cu); veO(); dungTheoO(); }
+async function dungTheoO() {
+  if (S.ban) return;
+  const co = S.o.map((o, i) => ({ o, i, c: o.cid && clipCua(o.cid) })).filter(z => z.c);
+  if (!co.length) { S.doan = []; S.ts = null; veDoan(); veKhung(); return; }
+  dungXem();
+  const cu = new Map(S.doan.filter(d => !d.loai && d.oi != null).map(d => [d.oi, d]));   // giữ khung hình / vị trí chữ đã sửa tay
+  const seg = co.map(({ o, i, c }) => {
+    const a = Math.min(0.05, c.dur * 0.02), b = Math.max(a + 0.2, c.dur - 0.03), l = b - a;
+    const toc = o.kieu === 'nhe' && l > 4 ? Math.min(3, Math.round(l / 3.5 * 10) / 10) : 1;
+    const d = { cid: c.id, a, b, toc, chu: nfc(o.chu || ''), oi: i, okieu: o.kieu }, z = cu.get(i);
+    if (z && z.cid === c.id) ['vt', 'zm', 'px', 'py'].forEach(k => { if (z[k] != null) d[k] = z[k]; });
+    return d;
+  });
+  // ô "tua": chia phần thời gian còn lại cho vừa độ dài video đã chọn
+  const coDinh = seg.filter(d => d.okieu !== 'tua').reduce((s, d) => s + (d.b - d.a) / d.toc, 0), tua = seg.filter(d => d.okieu === 'tua'), nguon = tua.reduce((s, d) => s + d.b - d.a, 0);
+  const conLai = Math.max(3, CFG.dai - coDinh - (CFG.ket ? 3 : 0) - (CFG.ketBat ? 2.2 : 0) - (CFG.hook !== 'tat' ? hookGiay() : 0));
+  let toc = nguon / conLai; toc = toc < 1.15 ? 1 : Math.round(toc * 10) / 10; tua.forEach(d => d.toc = toc);
+  const doan = [...seg]; if (CFG.ket && co.length > 1) doan.push({ loai: 'ts', giay: 3 }); if (CFG.ketBat) doan.push({ loai: 'ket', giay: 2.2 });
+  S.doan = doan; S.ts = null; datHook(); veDoan(); TG.t = 0; await veKhung();
+  bao(`Đã dựng từ ${co.length} ô → video ${tong().toFixed(1)} giây${tua.length && toc > 1 ? ` · đoạn “${S.o[tua[0].oi].ten.toLowerCase()}” tua x${toc}` : ''}`, 4000);
+}
+function dungLai() { return CFG.cheDoO ? dungTheoO() : tuDung(); }
+$('#che-do').onclick = e => { const b = e.target.closest('[data-cd2]'); if (!b) return; CFG.cheDoO = b.dataset.cd2 === 'o'; luu(); napKB(); veCheDo(); capNut(); };
+$('#kb-chon').onclick = e => { const b = e.target.closest('[data-kb]'); if (!b) return; CFG.kichBan = b.dataset.kb; luu(); napKB(); veO(); if (S.o.some(o => o.cid)) dungTheoO(); };
+$('#ds-o').addEventListener('change', e => { const f = e.target.closest('[data-ofile]'); if (f && f.files[0]) { themClip([f.files[0]], +f.dataset.ofile); f.value = ''; } });
+$('#ds-o').addEventListener('input', e => { const t = e.target.closest('[data-ochu]'); if (!t) return; const i = +t.dataset.ochu; S.o[i].chu = nfc(t.value.trim()); S.o[i].sua = true; const d = S.doan.find(z => z.oi === i); if (d) { d.chu = S.o[i].chu; veDoan(); veLai(); } });
+$('#ds-o').addEventListener('click', e => { const x = e.target.closest('[data-oxoa]'); if (!x) return; const i = +x.dataset.oxoa, id = S.o[i].cid; S.o[i].cid = null; if (!S.o.some(z => z.cid === id)) boClip(id); veO(); dungTheoO(); });
+['dragenter', 'dragover'].forEach(k => $('#ds-o').addEventListener(k, e => { const o = e.target.closest('.o-the'); if (!o) return; e.preventDefault(); $$('.o-the.keo').forEach(z => z !== o && z.classList.remove('keo')); o.classList.add('keo'); }));
+$('#ds-o').addEventListener('dragleave', e => { const o = e.target.closest('.o-the'); if (o && !o.contains(e.relatedTarget)) o.classList.remove('keo'); });
+$('#ds-o').addEventListener('drop', async e => {
+  const o = e.target.closest('.o-the'); if (!o) return; e.preventDefault(); o.classList.remove('keo');
+  const fs = [...e.dataTransfer.files], i = +o.dataset.o; if (!fs.length) return;
+  let k = i; for (const f of fs) { while (k < S.o.length && k !== i && S.o[k].cid) k++; if (k >= S.o.length) break; await themClip([f], k); k++; }   // nhiều file → lấp từ ô này trở đi
+});
+
 /* ---------- Dòng thời gian (có tua mượt) ---------- */
 function rampR(d) { if (!CFG.ramp || d.toc < 2) return 0; return Math.min(0.5, (d.b - d.a) / (d.toc + 1) * 0.9); }
 function dodai(d) { if (d.loai) return d.giay; const R = rampR(d); return Math.max(0.05, (d.b - d.a + R * (d.toc - 1)) / d.toc); }
@@ -483,12 +596,20 @@ function kieuChuyen(i) {
   return ds[(i - 1) % ds.length];
 }
 const mocDoan = () => { const out = []; let s = 0; S.doan.forEach((d, i) => { out.push({ i, s, d }); s += dodai(d); }); return out; };
-async function chuanBiTS() {
-  if (S.ts || !S.clips.length) return;
+const khoaTS = () => S.doan.filter(d => !d.loai).map(d => d.cid + ':' + d.a.toFixed(2) + ':' + d.b.toFixed(2) + ':' + ((clipCua(d.cid) || {}).x || 0)).join('|');
+async function chuanBiTS() {   // ảnh trước / sau / giữa — luôn khớp với các đoạn hiện tại (dựng lại liên tiếp không bị lấy ảnh cũ)
+  for (let lan = 0; lan < 3; lan++) {
+    if (!S.clips.length) return;
+    const k = khoaTS(); if (S.ts && S.ts.khoa === k) return;
+    const ts = await dungTS(); if (!ts) return;
+    if (khoaTS() === k) { ts.khoa = k; S.ts = ts; return; }   // các đoạn đã đổi trong lúc chụp → chụp lại
+  }
+}
+async function dungTS() {
   const dau = S.doan.find(d => !d.loai), cuoi = [...S.doan].reverse().find(d => !d.loai);
-  if (!dau || !cuoi) return;
-  const c1 = clipCua(dau.cid), c2 = clipCua(cuoi.cid);
-  const ts = { a: await anhKhung(c1, dau.a + 0.05), b: await anhKhung(c2, Math.max(0, cuoi.b - 0.08)), x1: c1.x, x2: c2.x, giua: [] };   // dựng riêng rồi mới gán (S.ts có thể bị xoá giữa chừng)
+  if (!dau || !cuoi) return null;
+  const c1 = clipCua(dau.cid), c2 = clipCua(cuoi.cid); if (!c1 || !c2) return null;
+  const ts = { a: await anhKhung(c1, dau.a + 0.05), b: await anhKhung(c2, Math.max(0, cuoi.b - 0.08)), x1: c1.x, x2: c2.x, giua: [] };
   const cl = S.doan.filter(d => !d.loai);   // 2 khung giữa (đang dọn) cho hook dựng nhanh
   const tongNguon = cl.reduce((s, d) => s + d.b - d.a, 0);   // chọn theo thời lượng thật của cảnh quay (không theo số đoạn) để đúng lúc "đang dọn"
   for (const k of [0.4, 0.62]) {
@@ -496,7 +617,7 @@ async function chuanBiTS() {
     for (const z of cl) { if (con <= z.b - z.a) { d = z; t = z.a + con; break; } con -= z.b - z.a; }
     const c = clipCua(d.cid); if (c) ts.giua.push({ cv: await anhKhung(c, t), x: c.x });
   }
-  S.ts = ts;
+  return ts;
 }
 
 /* ---------- Vẽ ---------- */
@@ -1188,7 +1309,7 @@ function napThuVien() {
 async function napFont() { try { await Promise.all([`900 40px "${CFG.font}"`, `800 40px "${CFG.font}"`, `700 40px "${CFG.font}"`].map(f => document.fonts.load(f, 'Tập Ạ✨'))); await document.fonts.ready; } catch (e) {} }
 async function xuat() {
   if (S.ban) return;
-  if (!S.doan.length) { if (!S.clips.length) return bao('Chọn video thô ở mục 1 trước đã'); bao('Chưa có bản nháp — đang tự dựng trước rồi xuất…', 4000); await tuDung(); if (!S.doan.length) return; }
+  if (!S.doan.length) { if (!S.clips.length) return bao('Chọn video thô ở mục 1 trước đã'); bao('Chưa có bản nháp — đang tự dựng trước rồi xuất…', 4000); await dungLai(); if (!S.doan.length) return; }
   if (!window.VideoEncoder) return bao('Trình duyệt này chưa xuất được video — dùng Chrome hoặc Edge bản mới (máy tính hoặc Android).', 6000);
   dungXem(); S.ban = true; capNut();
   const tien = $('#tien2'), tt = $('#tt2'); tien.hidden = false; tien.firstChild.style.width = '0%'; $('#kq').innerHTML = '';
@@ -1352,12 +1473,13 @@ function napO() {   // đổ cài đặt lên giao diện
   chips($('#nhac'), NHAC, 'nhac', () => $('#nhac-file').hidden = CFG.nhac !== 'file');
   $('#nhac-file').hidden = CFG.nhac !== 'file';
   $$('[data-cl]').forEach(b => b.classList.toggle('on', b.dataset.cl === CFG.cl));
+  napKB(); veCheDo();
 }
 $$('[data-cl]').forEach(b => b.onclick = () => { CFG.cl = b.dataset.cl; luu(); $$('[data-cl]').forEach(z => z.classList.toggle('on', z === b)); });
 $('#goi-td').innerHTML = TIEUDE.map(t => `<button>${esc(t)}</button>`).join('');
 $('#goi-td').onclick = e => { const b = e.target.closest('button'); if (!b) return; CFG.tieuDe = nfc(b.textContent); $('#o-tieude').value = CFG.tieuDe; luu(); TG.t = 0.9; veKhung(); };
 $('#f-nhac').onchange = e => { const f = e.target.files[0]; if (!f) return; S.nhacFile = f; $('#nhac-ten').textContent = f.name; };
-$('#b-dung').onclick = tuDung;
+$('#b-dung').onclick = () => dungLai();
 $('#b-xuat').onclick = xuat;
 $('#b-bia').onclick = anhBia;
 napO(); veClip(); capNut(); veKhung(); napFont().then(veLai);
