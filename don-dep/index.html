@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧹%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800;900&family=Baloo+2:wght@600;800&family=Nunito:wght@700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800;900&family=Baloo+2:wght@600;800&family=Nunito:wght@700;900&family=Dancing+Script:wght@700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--nen:#0f1115;--the:#181b22;--the2:#20242d;--vien:#2c313c;--chu:#f1f3f7;--mo:#9aa3b2;--nhan:#22c3a6;--nhan2:#7dd3fc;--do:#ff6b81;--r:14px}
 *{box-sizing:border-box}
@@ -117,7 +117,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.2 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.3 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -189,6 +189,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
       <h4>Hiệu ứng</h4>
       <div class="luoi2">
         <label class="o"><span>Chuyển cảnh</span><select id="o-chuyen"></select></label>
+        <label class="o"><span>Chữ trên từng đoạn</span><select id="o-kieudoan"></select></label>
         <label class="o"><span>Màn trước / sau</span><select id="o-ts"><option value="quet">Quét ngang (vuốt lộ cảnh sạch)</option><option value="chia">Chia đôi trên / dưới</option></select></label>
       </div>
       <div class="luoi2">
@@ -199,6 +200,8 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
         <label class="c"><input type="checkbox" id="o-thanh"> Thanh tiến trình dưới đáy</label>
         <label class="c"><input type="checkbox" id="o-vig"> Viền tối điện ảnh</label>
         <label class="c"><input type="checkbox" id="o-hat"> Hạt phim nhẹ</label>
+        <label class="c"><input type="checkbox" id="o-vien2"> Thanh điện ảnh 2 đầu</label>
+        <label class="c"><input type="checkbox" id="o-cansang"> Tự cân sáng giữa các clip</label>
         <label class="c"><input type="checkbox" id="o-ketbat"> Màn kết “Follow xem tập sau”</label>
       </div>
       <h4>Âm thanh</h4>
@@ -259,16 +262,17 @@ const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x
 
 /* ---------- Phong cách dựng sẵn ---------- */
 const PHONG = {
-  chill: { ten: '🌿 Chill nhẹ nhàng', mo: 'Mờ dần, màu ấm, nhạc nhẹ, hạt phim', dat: { font: 'Be Vietnam Pro', mau: '#f4b183', loc: 'am', chuyen: 'tu', dsChuyen: ['mo', 'ro', 'lau', 'zoom'], ts: 'quet', nhac: 'nhe', amNhac: 60, amGoc: 70, vig: true, hat: true, kb: true, ramp: true, lap: true, badge: true, thanh: false, amHu: 55 } },
-  dama: { ten: '✨ Đã mắt (satisfying)', mo: 'Trắng sạch, zoom + loé sáng, tiếng lau chà rõ', dat: { font: 'Nunito', mau: '#38bdf8', loc: 'trang', chuyen: 'tu', dsChuyen: ['lau', 'zoom', 'tron', 'flash'], ts: 'quet', nhac: 'nhe', amNhac: 40, amGoc: 95, vig: false, hat: false, kb: true, ramp: true, lap: true, badge: true, thanh: true, amHu: 70 } },
-  soi: { ten: '⚡ Sôi động', mo: 'Lướt nhanh, chữ tròn to, nhạc mạnh', dat: { font: 'Baloo 2', mau: '#facc15', loc: 'sang', chuyen: 'tu', dsChuyen: ['truot', 'glitch', 'xoay', 'flash', 'zoom'], ts: 'chia', nhac: 'soi', amNhac: 70, amGoc: 75, vig: false, hat: false, kb: true, ramp: true, lap: true, badge: true, thanh: true, amHu: 80 } },
-  trangnghiem: { ten: '🙏 Trang nghiêm', mo: 'Chậm rãi, màu trầm, không lấp lánh — hợp thiện nguyện, nghĩa trang', dat: { font: 'Be Vietnam Pro', mau: '#d6b46a', loc: 'dienanh', chuyen: 'tu', dsChuyen: ['mo', 'ro', 'mo'], ts: 'quet', nhac: 'tram', amNhac: 70, amGoc: 80, vig: true, hat: false, kb: true, ramp: true, lap: false, badge: false, thanh: true, amHu: 30 } },
-  toigian: { ten: '◻ Tối giản', mo: 'Cắt gọn, ít chữ, màu gốc', dat: { font: 'Be Vietnam Pro', mau: '#e5e7eb', loc: 'goc', chuyen: 'tu', dsChuyen: ['cat', 'mo'], ts: 'chia', nhac: 'nhe', amNhac: 50, amGoc: 85, vig: false, hat: false, kb: false, ramp: true, lap: false, badge: false, thanh: false, amHu: 35 } }
+  chill: { ten: '🌿 Chill nhẹ nhàng', mo: 'Mờ dần, màu ấm, nhạc nhẹ, hạt phim', dat: { font: 'Be Vietnam Pro', mau: '#f4b183', loc: 'am', chuyen: 'tu', dsChuyen: ['mo', 'ro', 'lau', 'zoom'], ts: 'quet', nhac: 'nhe', amNhac: 60, amGoc: 70, vig: true, hat: true, kb: true, ramp: true, lap: true, badge: true, thanh: false, amHu: 55, kieuChuDoan: 'duoi', vien2: false, canSang: true } },
+  dama: { ten: '✨ Đã mắt (satisfying)', mo: 'Trắng sạch, zoom + loé sáng, tiếng lau chà rõ', dat: { font: 'Nunito', mau: '#38bdf8', loc: 'trang', chuyen: 'tu', dsChuyen: ['lau', 'zoom', 'tron', 'flash'], ts: 'quet', nhac: 'nhe', amNhac: 40, amGoc: 95, vig: false, hat: false, kb: true, ramp: true, lap: true, badge: true, thanh: true, amHu: 70, kieuChuDoan: 'nhan', vien2: false, canSang: true } },
+  soi: { ten: '⚡ Sôi động', mo: 'Lướt nhanh, chữ tròn to, nhạc mạnh', dat: { font: 'Baloo 2', mau: '#facc15', loc: 'sang', chuyen: 'tu', dsChuyen: ['truot', 'glitch', 'xoay', 'flash', 'zoom'], ts: 'chia', nhac: 'soi', amNhac: 70, amGoc: 75, vig: false, hat: false, kb: true, ramp: true, lap: true, badge: true, thanh: true, amHu: 80, kieuChuDoan: 'nhan', vien2: false, canSang: true } },
+  trangnghiem: { ten: '🙏 Trang nghiêm', mo: 'Chậm rãi, màu trầm, không lấp lánh — hợp thiện nguyện, nghĩa trang', dat: { font: 'Lora', mau: '#d6b46a', loc: 'dienanh', chuyen: 'tu', dsChuyen: ['mo', 'ro', 'mo'], ts: 'quet', nhac: 'tram', amNhac: 70, amGoc: 80, vig: true, hat: false, kb: true, ramp: true, lap: false, badge: false, thanh: true, amHu: 30, kieuChuDoan: 'dienanh', vien2: true, canSang: true } },
+  toigian: { ten: '◻ Tối giản', mo: 'Cắt gọn, ít chữ, màu gốc', dat: { font: 'Be Vietnam Pro', mau: '#e5e7eb', loc: 'goc', chuyen: 'tu', dsChuyen: ['cat', 'mo'], ts: 'chia', nhac: 'nhe', amNhac: 50, amGoc: 85, vig: false, hat: false, kb: false, ramp: true, lap: false, badge: false, thanh: false, amHu: 35, kieuChuDoan: 'duoi', vien2: false, canSang: true } }
 };
 const CHUYEN = { tu: 'Tự theo phong cách', tron2: '🎲 Trộn tất cả kiểu', lau: '🧽 Lau kính (vệt sáng chéo)', tron: '⭕ Mở tròn', xoay: '🌀 Xoay + zoom', ro: '🌅 Loé nắng (light leak)', glitch: '📺 Nhiễu sóng', lat: '🔄 Lật thẻ', mo: 'Mờ dần', flash: 'Loé sáng', zoom: 'Zoom', truot: 'Lướt nhanh', cat: 'Cắt thẳng' };
 const CU_DS = { chill: '["mo","zoom"]', dama: '["zoom","flash"]', soi: '["truot","flash","zoom"]' };   // bộ cũ ≤ v2.4 → tự nâng lên bộ mới
 const TR = { mo: 0.45, flash: 0.32, zoom: 0.36, truot: 0.3, cat: 0, lau: 0.5, tron: 0.45, xoay: 0.4, ro: 0.6, glitch: 0.3, lat: 0.42 };
-const FONTS = { 'Be Vietnam Pro': 'Hiện đại', 'Nunito': 'Mềm mại', 'Baloo 2': 'Tròn dễ thương' };
+const FONTS = { 'Be Vietnam Pro': 'Hiện đại', 'Nunito': 'Mềm mại', 'Baloo 2': 'Tròn dễ thương', 'Lora': 'Trang nhã (có chân)' };
+const KIEU_DOAN = { nhan: '🏷 Nhãn màu bật lên', duoi: '📺 Lower-third như truyền hình', dienanh: '🎬 Điện ảnh (chữ mảnh, hiện mờ dần)' };
 const MAU_NHANH = ['#22c3a6', '#38bdf8', '#f4b183', '#facc15', '#f472b6', '#a78bfa', '#e5e7eb'];
 const LOC = { goc: ['Gốc', 'none'], sang: ['Sáng trong', 'brightness(1.08) contrast(1.06) saturate(1.12)'], trang: ['Trắng sạch', 'brightness(1.14) contrast(1.04) saturate(.92)'], am: ['Ấm áp', 'brightness(1.05) sepia(.14) saturate(1.18)'], dienanh: ['Điện ảnh', 'contrast(1.16) saturate(.86) brightness(.98)'] };
 const NHAC = { tram: 'Trầm lắng', nhe: 'Chill nhẹ', soi: 'Sôi động', file: 'File của anh', tat: 'Không nhạc' };
@@ -311,7 +315,7 @@ const nhanSau = () => TN() ? 'SAU' : 'SAU ✨';
 const TIEUDE = ['Dọn căn phòng bừa nhất từ trước tới giờ 😳', 'Trước và sau khi dọn — khác hẳn luôn ✨', 'Cuối tuần dọn nhà cùng mình 🧹', 'Biến hoá căn bếp trong 1 buổi 🍳', 'Dọn tủ quần áo chill chill 👕', 'Xem dọn dẹp cho đã mắt 😌'];
 
 /* ---------- Trạng thái ---------- */
-const GOC = { phong: 'dama', ...PHONG.dama.dat, dai: 30, moDau: true, ket: true, bo: true, tieuDe: '', kenh: '', series: '', tap: 1, tenTap: '', ketChu: 'Follow để xem tập sau nha 🫶', ketBat: true, goc: true, cl: '1080', hook: 'kq', hookChu: '', chuDe: 'chung', daDung: [], kieuChu: 'dau', ketTieuDe: 'Xong rồi nè ✨', vt: {} };
+const GOC = { phong: 'dama', ...PHONG.dama.dat, dai: 30, moDau: true, ket: true, bo: true, tieuDe: '', kenh: '', series: '', tap: 1, tenTap: '', ketChu: 'Follow để xem tập sau nha 🫶', ketBat: true, goc: true, cl: '1080', hook: 'kq', hookChu: '', chuDe: 'chung', daDung: [], kieuChu: 'dau', kieuChuDoan: 'nhan', vien2: false, canSang: true, ketTieuDe: 'Xong rồi nè ✨', vt: {} };
 let CFG = (() => { try { return { ...GOC, ...JSON.parse(nho.lay('ddv-cfg') || '{}') }; } catch (e) { return { ...GOC }; } })();
 /* nhiều series: 'ddv-series' = { dang: id, ds: { id: cfg } } — CFG luôn là cài đặt của series đang chọn */
 const SR = (() => { try { const v = JSON.parse(nho.lay('ddv-series') || 'null'); if (v && v.ds && v.ds[v.dang]) return v; } catch (e) {} const id = 's' + Date.now().toString(36); return { dang: id, ds: { [id]: { ...CFG } } }; })();
@@ -340,6 +344,21 @@ function datHook() {   // thêm / bỏ / đổi đoạn hook ở đầu danh sá
 }
 
 /* ---------- Tiện ích video ---------- */
+async function doSang(c) {   // độ sáng trung bình của clip (3 khung) để cân sáng giữa các clip
+  const cv = document.createElement('canvas'); cv.width = cv.height = 16; const x = cv.getContext('2d', { willReadFrequently: true }); let s = 0, n = 0;
+  for (const k of [0.2, 0.5, 0.8]) { await seek(c.el, c.dur * k, 2000); try { x.drawImage(c.el, 0, 0, 16, 16); const d = x.getImageData(0, 0, 16, 16).data; for (let i = 0; i < d.length; i += 4) { s += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; n++; } } catch (e) {} }
+  return n ? s / n : 0;
+}
+function locClip(c) {   // màu video + bù sáng cho clip quá tối / quá sáng so với các clip khác
+  const f = LOC[CFG.loc][1], co = S.clips.filter(z => z.sang > 8);
+  if (CFG.canSang === false || !c || !(c.sang > 8) || co.length < 2) return f;
+  // chỉ cứu clip quay thiếu sáng / cháy sáng rõ rệt — giữ nguyên chênh lệch tự nhiên giữa cảnh bẩn (tối) và cảnh sạch (sáng)
+  const ds = co.map(z => z.sang).sort((a, b) => a - b), giua = ds[Math.floor(ds.length / 2)];
+  let k = 1;
+  if (c.sang < giua * 0.6) k = clamp(Math.pow(giua * 0.6 / c.sang, 0.8), 1, 1.45);
+  else if (c.sang > 205 && c.sang > giua * 1.35) k = clamp(Math.pow(giua * 1.35 / c.sang, 0.8), 0.85, 1);
+  return Math.abs(k - 1) < 0.02 ? f : (f === 'none' ? '' : f + ' ') + `brightness(${k.toFixed(3)})`;
+}
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const DT = IOS || /Android/i.test(navigator.userAgent);   // điện thoại: ít bước phân tích hơn, đỡ tốn bộ nhớ
 function seek(el, t, cho = 5000) {
@@ -383,7 +402,7 @@ async function themClip(files, oSlot) {
     }
     if (!ok || !el.videoWidth) { el.remove(); bao(`Trình duyệt không đọc được "${f.name}" (có thể quay chuẩn HEVC). Thử Chrome/Edge, hoặc đổi cài đặt camera sang "Tương thích nhất".`, 7000); URL.revokeObjectURL(url); continue; }
     const c = { id: uid(), ten: f.name, file: f, url, el, dur: el.duration, w: el.videoWidth, h: el.videoHeight, x: 0, act: null, buoc: 0 };
-    c.thumb = await chup(c, Math.min(1, c.dur / 2));
+    c.thumb = await chup(c, Math.min(1, c.dur / 2)); c.sang = await doSang(c);
     S.clips.push(c); moi.push(c);
   }
   veClip(); capNut();
@@ -662,7 +681,7 @@ async function veNen(x, W, H, kq, cheDo) {
   let z = 1, py = 0;
   if (CFG.kb) { const p = kq.loc / Math.max(0.5, kq.l); z = 1.02 + 0.05 * (kq.i % 2 ? p : 1 - p); py = (kq.i % 3 - 1) * 0.3 * p; }
   z *= d.zm || 1; py = clamp(py + (d.py || 0), -1, 1);   // khung anh tự kéo / phóng cho đoạn này
-  x.save(); x.filter = LOC[CFG.loc][1]; phu(x, el, c.w, c.h, 0, 0, W, H, z, d.px != null ? d.px : c.x, py); x.restore();
+  x.save(); x.filter = locClip(c); phu(x, el, c.w, c.h, 0, 0, W, H, z, d.px != null ? d.px : c.x, py); x.restore();
 }
 function veTS(x, W, H, loc, dai) {
   const u = W / 100, ts = S.ts;
@@ -694,6 +713,7 @@ function veTS(x, W, H, loc, dai) {
 }
 function nhanTS(x, W, H, chu, X0, Y0, canh, mau, a) {
   if (a <= 0) return; const u = W / 100;
+  if (CFG.vien2 && Y0 < H * 0.05 + 1.5 * u) Y0 = H * 0.05 + 1.5 * u;   // không để thanh điện ảnh che nhãn
   x.save(); x.globalAlpha = a; x.font = `900 ${5.4 * u}px ${F()}`; const w = x.measureText(chu).width + 6 * u, X = canh === 'right' ? X0 - w : X0;
   x.fillStyle = mau; rr(x, X, Y0, w, 9 * u, 4.5 * u); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(chu, X + w / 2, Y0 + 4.7 * u); x.restore();
 }
@@ -883,6 +903,7 @@ function veLop(x, W, H, t, kq) {
   x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.filter = 'none'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
   if (CFG.vig) { const g = x.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.72); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.42)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
   if (CFG.hat) { const h = hatPhim(); x.save(); x.globalCompositeOperation = 'overlay'; const ox = Math.floor(hash(Math.floor(t * 24)) * 192), oy = Math.floor(hash(Math.floor(t * 24) + 3) * 192); x.translate(-ox, -oy); x.fillStyle = x.createPattern(h, 'repeat'); x.fillRect(0, 0, W + 192, H + 192); x.restore(); }
+  if (CFG.vien2) { const bh = H * 0.05; x.fillStyle = '#000'; x.fillRect(0, 0, W, bh); x.fillRect(0, H - bh, W, bh); }   // thanh điện ảnh 2 đầu
   const laClip = kq && !kq.d.loai;
   if (kq && kq.d.loai === 'hook') { const b = hopChuHook(x, W, H); if (b) { x.save(); apVT(x, 'hook', b.cx, b.cy, W, H); veChuHook(x, W, H, kq.loc, kq.l); x.restore(); ghiHop(x, 'hook', b.x0, b.y0, b.x1, b.y1, b.cx, b.cy, W, H); } }
   t -= buHook();   // nhãn tập + tiêu đề tính từ lúc vào clip (sau hook)
@@ -907,9 +928,12 @@ function veLop(x, W, H, t, kq) {
     dong.forEach((dg, i) => {
       const tu = dg.split(' '), rong = x.measureText(dg).width; let cx = W / 2 - rong / 2;
       tu.forEach(w => {
-        const ww = x.measureText(w).width, p = clamp((t - 0.08 * k) / 0.32, 0, 1), sc = p <= 0 ? 0 : back(p);
-        if (p > 0) { x.save(); x.globalAlpha = ra * clamp(p * 2, 0, 1); x.translate(cx + ww / 2, y0 + i * lh); x.scale(sc, sc);
-          x.lineWidth = 1.6 * u; x.strokeStyle = 'rgba(0,0,0,.85)'; x.strokeText(w, 0, 0); x.fillStyle = '#fff'; x.fillText(w, 0, 0); x.restore(); }
+        const ww = x.measureText(w).width, em = CFG.kieuChuDoan === 'dienanh';   // kiểu điện ảnh: từng chữ hiện mờ dần + nâng nhẹ, không nảy
+        const p = em ? eo(clamp((t - 0.12 * k) / 0.55, 0, 1)) : clamp((t - 0.08 * k) / 0.32, 0, 1), sc = em ? 1 : p <= 0 ? 0 : back(p);
+        if (p > 0) { x.save(); x.globalAlpha = ra * (em ? p : clamp(p * 2, 0, 1)); x.translate(cx + ww / 2, y0 + i * lh + (em ? (1 - p) * 2.2 * u : 0)); x.scale(sc, sc);
+          if (em) { x.shadowColor = 'rgba(0,0,0,.75)'; x.shadowBlur = 2.2 * u; x.fillStyle = '#fff'; x.fillText(w, 0, 0); }
+          else { x.lineWidth = 1.6 * u; x.strokeStyle = 'rgba(0,0,0,.85)'; x.strokeText(w, 0, 0); x.fillStyle = '#fff'; x.fillText(w, 0, 0); }
+          x.restore(); }
         cx += ww + x.measureText(' ').width; k++;
       });
     });
@@ -923,12 +947,36 @@ function veLop(x, W, H, t, kq) {
       const a = clamp((v - 1.4) / 0.6, 0, 1); x.globalAlpha = a; x.fillStyle = 'rgba(0,0,0,.5)'; rr(x, W - 4 * u - tw, H * 0.06, tw, 8 * u, 4 * u); x.fill(); x.fillStyle = '#fff'; x.fillText(tx, W - 4 * u - tw / 2, H * 0.06 + 4.2 * u); x.globalAlpha = 1;
     }
     if (d.chu) {
-      const p = back(clamp(kq.loc / 0.35, 0, 1)), ra = clamp((kq.l - kq.loc) / 0.25, 0, 1);
-      x.save(); x.globalAlpha = clamp(kq.loc / 0.15, 0, 1) * ra; x.font = `800 ${5.2 * u}px ${F()}`;
-      const dong = ngat(x, d.chu, W * 0.8), lh = 6.6 * u, h = dong.length * lh + 3.4 * u, w = Math.max(...dong.map(s => x.measureText(s).width)) + 7 * u, y = H * 0.74 + (1 - p) * 4 * u;
-      apVT(x, 'chu', W / 2, H * 0.74 + h / 2, W, H, d); ghiHop(x, 'chu', (W - w) / 2, H * 0.74, (W + w) / 2, H * 0.74 + h, W / 2, H * 0.74 + h / 2, W, H, d);
-      x.fillStyle = CFG.mau; rr(x, (W - w) / 2, y, w, h, 3 * u); x.fill(); x.fillStyle = mauChu(CFG.mau);
-      dong.forEach((s, i) => x.fillText(s, W / 2, y + 1.7 * u + lh / 2 + i * lh)); x.restore(); x.globalAlpha = 1;
+      const kieu = CFG.kieuChuDoan || 'nhan', ra = clamp((kq.l - kq.loc) / 0.25, 0, 1);
+      x.save();
+      if (kieu === 'duoi') {   // lower-third như truyền hình: vạch màu nhấn mọc lên, chữ trượt ra từ sau vạch
+        x.font = `800 ${5.4 * u}px ${F()}`; x.textAlign = 'left';
+        const dong = ngat(x, d.chu, W * 0.78).slice(0, 3), lh = 7 * u, h = dong.length * lh + 2 * u, X0 = 6 * u, Y0 = H * 0.76, w = Math.max(...dong.map(s => x.measureText(s).width)) + 4 * u;
+        apVT(x, 'chu', X0 + w / 2, Y0 + h / 2, W, H, d); ghiHop(x, 'chu', X0 - u, Y0, X0 + w + 2 * u, Y0 + h, X0 + w / 2, Y0 + h / 2, W, H, d);
+        const pb = eo(clamp(kq.loc / 0.25, 0, 1)), pt = eo(clamp((kq.loc - 0.12) / 0.35, 0, 1));
+        const g = x.createLinearGradient(X0, 0, X0 + w + 12 * u, 0); g.addColorStop(0, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        x.globalAlpha = ra * pt; x.fillStyle = g; x.fillRect(X0, Y0, w + 12 * u, h);
+        x.globalAlpha = ra; x.fillStyle = CFG.mau; x.fillRect(X0, Y0 + h * (1 - pb), 1.1 * u, h * pb);
+        x.save(); x.beginPath(); x.rect(X0 + 1.1 * u, Y0 - u, W, h + 2 * u); x.clip(); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 1.5 * u;
+        dong.forEach((s, i) => x.fillText(s, X0 + 3 * u - (1 - pt) * 30 * u, Y0 + u + lh / 2 + i * lh)); x.restore();
+      } else if (kieu === 'dienanh') {   // điện ảnh: chữ mảnh giữa đáy, hiện mờ dần + nâng nhẹ, vạch nhỏ phía trên
+        x.font = `600 ${4.6 * u}px ${F()}`; try { x.letterSpacing = (0.05 * 4.6 * u).toFixed(1) + 'px'; } catch (e) {}
+        const dong = ngat(x, d.chu, W * 0.8).slice(0, 3), lh = 6.4 * u, h = dong.length * lh, Y0 = H * 0.79, w = Math.max(...dong.map(s => x.measureText(s).width)) + 6 * u, p = eo(clamp(kq.loc / 0.6, 0, 1)), dy = (1 - p) * 1.6 * u;
+        apVT(x, 'chu', W / 2, Y0 + h / 2, W, H, d); ghiHop(x, 'chu', (W - w) / 2, Y0 - 3.5 * u, (W + w) / 2, Y0 + h + u, W / 2, Y0 + h / 2, W, H, d);
+        x.globalAlpha = ra * p;
+        const g = x.createLinearGradient(0, Y0 - 10 * u, 0, Y0 + h + 8 * u); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, 'rgba(0,0,0,.42)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, Y0 - 10 * u, W, h + 18 * u);
+        const wl = 10 * u * p; x.fillStyle = CFG.mau; x.fillRect(W / 2 - wl / 2, Y0 - 3 * u + dy, wl, 0.35 * u);
+        x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 1.2 * u;
+        dong.forEach((s, i) => x.fillText(s, W / 2, Y0 + lh / 2 + i * lh + dy));
+      } else {   // nhãn màu nhấn bật lên
+        const p = back(clamp(kq.loc / 0.35, 0, 1));
+        x.globalAlpha = clamp(kq.loc / 0.15, 0, 1) * ra; x.font = `800 ${5.2 * u}px ${F()}`;
+        const dong = ngat(x, d.chu, W * 0.8), lh = 6.6 * u, h = dong.length * lh + 3.4 * u, w = Math.max(...dong.map(s => x.measureText(s).width)) + 7 * u, y = H * 0.74 + (1 - p) * 4 * u;
+        apVT(x, 'chu', W / 2, H * 0.74 + h / 2, W, H, d); ghiHop(x, 'chu', (W - w) / 2, H * 0.74, (W + w) / 2, H * 0.74 + h, W / 2, H * 0.74 + h / 2, W, H, d);
+        x.fillStyle = CFG.mau; rr(x, (W - w) / 2, y, w, h, 3 * u); x.fill(); x.fillStyle = mauChu(CFG.mau);
+        dong.forEach((s, i) => x.fillText(s, W / 2, y + 1.7 * u + lh / 2 + i * lh));
+      }
+      x.restore(); x.globalAlpha = 1;
     }
   }
   if (CFG.kenh) { x.save(); x.font = `700 ${3.2 * u}px ${F()}`; x.globalAlpha = 0.75; x.textAlign = 'right'; x.lineWidth = 0.6 * u; x.strokeStyle = 'rgba(0,0,0,.6)'; const k = CFG.kenh.startsWith('@') ? CFG.kenh : '@' + CFG.kenh, kw = x.measureText(k).width;
@@ -1411,10 +1459,12 @@ const hop = (id, k) => { const e = $(id); e.onchange = () => { CFG[k] = e.checke
 const chu = (id, k) => { const e = $(id); e.oninput = () => { CFG[k] = k === 'tap' ? Math.max(1, +e.value || 1) : nfc(e.value.trim()); luu(); veLai(); }; };
 const keo = (id, k, so) => { const e = $(id); e.oninput = () => { CFG[k] = +e.value; $(so).textContent = CFG[k] + '%'; luu(); }; };
 const sel = (id, k) => { const e = $(id); e.onchange = () => { CFG[k] = e.value; luu(); veLai(); }; };
-[['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-ketbat', 'ketBat']].forEach(a => hop(...a));
+[['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-vien2', 'vien2'], ['#o-cansang', 'canSang'], ['#o-ketbat', 'ketBat']].forEach(a => hop(...a));
 [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu'], ['#o-kettd', 'ketTieuDe']].forEach(a => chu(...a));
 [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so']].forEach(a => keo(...a));
 sel('#o-chuyen', 'chuyen'); sel('#o-ts', 'ts');
+$('#o-kieudoan').innerHTML = Object.entries(KIEU_DOAN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+$('#o-kieudoan').onchange = e => { CFG.kieuChuDoan = e.target.value; luu(); const z = S.doan.findIndex(d => !d.loai && d.chu); if (z >= 0 && !TG.chay) { TG.t = mocDoan()[z].s + Math.min(0.9, dodai(S.doan[z]) / 2); veKhung(); } };
 $('#o-kieuchu').innerHTML = Object.entries(KIEU_CHU).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 $('#o-kieuchu').onchange = e => { CFG.kieuChu = e.target.value; luu(); dungXem(); if (buHook()) { TG.t = 0.45; veKhung(); } else bao('Đang tắt hook — chọn kiểu hook trước để thấy chữ'); };
 $('#o-hook').onchange = e => { CFG.hook = e.target.value; luu(); dungXem(); datHook(); veDoan(); TG.t = 0.5; veKhung(); };
@@ -1463,10 +1513,10 @@ function veMau() { $('#mau-nhanh').innerHTML = MAU_NHANH.map(m => `<button style
 $('#mau-nhanh').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; CFG.mau = b.dataset.m; luu(); veMau(); veLai(); };
 function napO() {   // đổ cài đặt lên giao diện
   vePhong(); veMau(); veSeries();
-  [['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-ketbat', 'ketBat']].forEach(([id, k]) => $(id).checked = !!CFG[k]);
+  [['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-vien2', 'vien2'], ['#o-cansang', 'canSang'], ['#o-ketbat', 'ketBat']].forEach(([id, k]) => $(id).checked = !!CFG[k]);
   [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu'], ['#o-kettd', 'ketTieuDe']].forEach(([id, k]) => $(id).value = CFG[k] ?? '');
   [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so']].forEach(([id, k, so]) => { $(id).value = CFG[k]; $(so).textContent = CFG[k] + '%'; });
-  $('#o-chuyen').value = CFG.chuyen; $('#o-ts').value = CFG.ts; $('#o-hook').value = CFG.hook; $('#o-kieuchu').value = CFG.kieuChu || 'dau'; $('#o-hookchu').value = CFG.hookChu || ''; veKhoHook();
+  $('#o-chuyen').value = CFG.chuyen; $('#o-kieudoan').value = CFG.kieuChuDoan || 'nhan'; $('#o-ts').value = CFG.ts; $('#o-hook').value = CFG.hook; $('#o-kieuchu').value = CFG.kieuChu || 'dau'; $('#o-hookchu').value = CFG.hookChu || ''; veKhoHook();
   chips($('#dai'), { 15: '15 giây', 30: '30 giây', 45: '45 giây', 60: '60 giây', 90: '90 giây' }, 'dai');
   chips($('#loc'), LOC, 'loc', veLai);
   chips($('#font'), FONTS, 'font', async () => { await napFont(); veLai(); });
