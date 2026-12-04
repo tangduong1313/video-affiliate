@@ -103,7 +103,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 </head>
 <body>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.5 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.6 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -128,6 +128,9 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
       <p class="phu">Mỗi series nhớ riêng: phong cách, màu, số tập, kiểu hook, chủ đề hook, câu đã dùng. Bấm tên series để chuyển — mọi thay đổi tự lưu vào series đang chọn.</p>
       <div class="hang" id="ds-series"></div>
       <div class="hang" style="margin-top:8px"><input type="text" id="o-series-moi" maxlength="40" placeholder="Tên series mới, VD: Nấu sáng cho vợ" style="flex:1;width:auto;min-width:180px"><button class="nut nho" id="b-series-moi">＋ Tạo series</button><button class="nut nho do" id="b-series-xoa">Xoá series này</button></div>
+      <h4>🎯 Bộ gợi ý 1 chạm</h4>
+      <p class="phu" style="margin:0 0 6px">Bấm 1 nút là áp cả bộ: phong cách + kiểu hook + cách hiện chữ + chuyển cảnh + chủ đề câu hook (cho series đang chọn, chỉnh lại từng mục bên dưới được).</p>
+      <div class="hang" id="bo-goi-y"></div>
       <h4>Phong cách</h4>
       <div class="pc" id="pc"></div>
       <h4>Series</h4>
@@ -255,6 +258,13 @@ const KHO_HOOK = {
   khoinghiep: { ten: '💼 Khởi nghiệp vệ sinh', ds: ['Ngày đầu khởi nghiệp làm dịch vụ vệ sinh 🧹', 'Nghỉ việc văn phòng đi dọn nhà thuê 😅', 'Khách gọi dọn căn nhà này… 😱', 'Một ngày làm nghề vệ sinh của mình 🧽', 'Nhận ca dọn nhà đầu tiên, run quá 🫣', 'Khách về nhà chỉ thốt lên: Wow ✨', 'Đồ nghề mình sắm để khởi nghiệp 🧰', 'Nghề dọn dẹp có đáng để theo không? 🤔', 'Hành trình khởi nghiệp từ cái chổi 🧹', 'Ca khó nhất từ trước tới giờ 😵', 'Khách đi làm về không nhận ra nhà mình 🏠', 'Bạn có dám thuê người dọn nhà không? 👀'] },
   nauvo: { ten: '🍳 Nấu sáng cho vợ', ds: ['Dậy sớm nấu cơm sáng cho vợ 🍳', 'Vợ còn ngủ, chồng vào bếp 🤫', 'Bữa sáng hôm nay vợ được ăn gì? 👀', 'Chồng nấu, vợ chỉ việc ăn 🥰', '15 phút có ngay bữa sáng cho vợ ⏱', 'Thử thách nấu sáng cho vợ cả tuần 💪', 'Vợ dậy thấy bàn ăn thế này 😍', 'Hôm nay nấu món vợ thích nhất ❤️', 'Chồng nhà người ta là đây 😎', 'Nấu sáng cho vợ trước giờ đi làm ☀️', 'Vợ chấm mấy điểm bữa sáng này? 🤔', 'Bữa sáng đơn giản mà vợ khen nức nở 🫶'] },
   cuaanh: { ten: '⭐ Câu của anh', ds: [] }
+};
+/* bộ gợi ý 1 chạm cho từng loại series */
+const BO_GOI_Y = {
+  khoinghiep: { ten: '💼 Khởi nghiệp vệ sinh', mo: 'Sôi động · hook 4 nhịp · chữ đóng dấu', phong: 'soi', dat: { hook: 'nhanh', kieuChu: 'dau', chuyen: 'tu', chuDe: 'khoinghiep' } },
+  dondep: { ten: '🧹 Dọn dẹp', mo: 'Đã mắt · hook chia đôi “?” · chữ bật từng từ', phong: 'dama', dat: { hook: 'chia', kieuChu: 'nay', chuyen: 'tu', chuDe: 'chung' } },
+  nauvo: { ten: '🍳 Nấu sáng cho vợ', mo: 'Chill · khoe kết quả · chữ gõ từng chữ', phong: 'chill', dat: { hook: 'kq', kieuChu: 'go', chuyen: 'tu', chuDe: 'nauvo' } },
+  tron: { ten: '🎲 Trộn hết cho “chất”', mo: 'Sôi động · hook 4 nhịp · chữ neon · trộn mọi chuyển cảnh', phong: 'soi', dat: { hook: 'nhanh', kieuChu: 'neon', chuyen: 'tron2' } }
 };
 const KHO_RIENG = 'ddv-hook-rieng';
 const hookRieng = () => { try { return JSON.parse(nho.lay(KHO_RIENG) || '[]'); } catch (e) { return []; } };
@@ -1081,6 +1091,12 @@ function vePhong() {
   $('#pc').innerHTML = Object.entries(PHONG).map(([k, p]) => `<button data-pc="${k}" class="${CFG.phong === k ? 'on' : ''}"><b>${p.ten}</b><small>${p.mo}</small></button>`).join('');
 }
 $('#pc').onclick = e => { const b = e.target.closest('[data-pc]'); if (!b) return; CFG.phong = b.dataset.pc; Object.assign(CFG, PHONG[CFG.phong].dat); luu(); napO(); S.ts = null; veDoan(); veLai(); bao('Đã áp phong cách ' + PHONG[CFG.phong].ten + ' — vẫn chỉnh từng mục bên dưới được'); };
+$('#bo-goi-y').innerHTML = Object.entries(BO_GOI_Y).map(([k, b]) => `<button class="chip" data-bo="${k}" title="${esc(b.mo)}">${b.ten}<br><small style="opacity:.7">${esc(b.mo)}</small></button>`).join('');
+$('#bo-goi-y').onclick = e => {
+  const b = e.target.closest('[data-bo]'); if (!b || S.ban) return; const bo = BO_GOI_Y[b.dataset.bo];
+  dungXem(); CFG.phong = bo.phong; Object.assign(CFG, PHONG[bo.phong].dat, bo.dat); luu(); napO(); S.ts = null; datHook(); veDoan(); TG.t = 0.5; veKhung(); veLai();
+  bao('Đã áp bộ ' + bo.ten + ' cho series “' + tenSeries(CFG) + '”');
+};
 $('#o-chuyen').innerHTML = Object.entries(CHUYEN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 const hop = (id, k) => { const e = $(id); e.onchange = () => { CFG[k] = e.checked; luu(); if (/ramp/.test(k)) veDoan(); veLai(); }; };
 const chu = (id, k) => { const e = $(id); e.oninput = () => { CFG[k] = k === 'tap' ? Math.max(1, +e.value || 1) : nfc(e.value.trim()); luu(); veLai(); }; };
