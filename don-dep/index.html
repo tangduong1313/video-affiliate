@@ -106,8 +106,9 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 </style>
 </head>
 <body>
+<div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.7 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.8 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -214,7 +215,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
     <div class="khoi">
       <h3><span class="so">5</span>Xuất video & ảnh bìa</h3>
       <div class="hang"><span style="font-size:14px">Chất lượng:</span><button class="chip" data-cl="1080">1080×1920 (nét)</button><button class="chip" data-cl="720">720×1280 (nhẹ)</button></div>
-      <div style="margin-top:12px"><button class="nut chinh lon" id="b-xuat" disabled>⬇ Xuất video MP4</button></div>
+      <div style="margin-top:12px"><button class="nut chinh lon" id="b-xuat">⬇ Xuất video MP4</button></div>
       <div class="hang" style="margin-top:8px"><button class="nut" id="b-bia" disabled>🖼 Tải ảnh bìa tập này</button><small class="phu" style="margin:0">Ảnh bìa cùng kiểu cho cả series — đặt làm ảnh bìa khi đăng TikTok</small></div>
       <div class="tien" id="tien2" hidden><i></i></div><p class="tt" id="tt2"></p>
       <div class="kq" id="kq"></div>
@@ -317,12 +318,14 @@ function datHook() {   // thêm / bỏ / đổi đoạn hook ở đầu danh sá
 }
 
 /* ---------- Tiện ích video ---------- */
-function seek(el, t) {
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const DT = IOS || /Android/i.test(navigator.userAgent);   // điện thoại: ít bước phân tích hơn, đỡ tốn bộ nhớ
+function seek(el, t, cho = 5000) {
   t = Math.max(0, Math.min(t, (el.duration || 0) - 0.03));
   return new Promise(r => {
     if (Math.abs(el.currentTime - t) < 0.002 && !el.seeking && el.readyState >= 2) return r();
     let xong = false; const f = () => { if (xong) return; xong = true; el.removeEventListener('seeked', f); r(); };
-    el.addEventListener('seeked', f); setTimeout(f, 5000);
+    el.addEventListener('seeked', f); setTimeout(f, cho);
     try { el.currentTime = t; } catch (e) { f(); }
   });
 }
@@ -348,14 +351,21 @@ async function themClip(files) {
   dungXem();
   for (const f of ds) {
     const url = URL.createObjectURL(f), el = document.createElement('video');
-    el.muted = true; el.playsInline = true; el.preload = 'auto'; el.src = url;
-    const ok = await new Promise(r => { el.onloadeddata = () => r(true); el.onerror = () => r(false); setTimeout(() => r(el.readyState >= 1), 15000); });
-    if (!ok || !el.videoWidth) { bao(`Trình duyệt không đọc được "${f.name}" (có thể quay chuẩn HEVC). Thử Chrome/Edge, hoặc đổi cài đặt camera sang "Tương thích nhất".`, 7000); URL.revokeObjectURL(url); continue; }
+    el.muted = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.setAttribute('muted', ''); el.preload = 'auto'; el.src = url;
+    $('#giu-video').appendChild(el);   // iPhone: video phải nằm trong trang mới chịu nạp hình
+    const ok = await new Promise(r => { el.onloadedmetadata = () => r(true); el.onerror = () => r(false); setTimeout(() => r(el.readyState >= 1), 15000); });
+    if (ok && el.readyState < 2) {   // iPhone không nạp hình trước khi phát → phát im lặng 1 chút rồi dừng
+      try { await Promise.race([el.play(), ngu(3000)]); } catch (e) {}
+      try { el.pause(); } catch (e) {}
+      if (el.readyState < 2) await new Promise(r => { const f = () => r(); el.addEventListener('loadeddata', f, { once: true }); setTimeout(f, 4000); });
+    }
+    if (!ok || !el.videoWidth) { el.remove(); bao(`Trình duyệt không đọc được "${f.name}" (có thể quay chuẩn HEVC). Thử Chrome/Edge, hoặc đổi cài đặt camera sang "Tương thích nhất".`, 7000); URL.revokeObjectURL(url); continue; }
     const c = { id: uid(), ten: f.name, file: f, url, el, dur: el.duration, w: el.videoWidth, h: el.videoHeight, x: 0, act: null, buoc: 0 };
     c.thumb = await chup(c, Math.min(1, c.dur / 2));
     S.clips.push(c);
   }
   veClip(); capNut();
+  if (S.clips.length && !S.doan.length && !S.ban) tuDung();   // thả video vào là tự dựng bản nháp luôn
 }
 function veClip() {
   $('#ds-clip').innerHTML = S.clips.map((c, i) => `<div class="clip" data-id="${c.id}"><img src="${c.thumb}" alt="">
@@ -367,7 +377,7 @@ function veClip() {
 $('#ds-clip').oninput = e => { const r = e.target.closest('[data-x]'); if (!r) return; const c = clipCua(r.closest('.clip').dataset.id); c.x = +r.value; S.ts = null; veKhung(); };
 $('#ds-clip').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const id = b.closest('.clip').dataset.id, i = S.clips.findIndex(c => c.id === id);
-  if (b.hasAttribute('data-xoa')) { const c = S.clips[i]; S.clips.splice(i, 1); S.doan = S.doan.filter(d => d.cid !== id); URL.revokeObjectURL(c.url); S.ts = null; veDoan(); }
+  if (b.hasAttribute('data-xoa')) { const c = S.clips[i]; S.clips.splice(i, 1); S.doan = S.doan.filter(d => d.cid !== id); c.el.remove(); URL.revokeObjectURL(c.url); S.ts = null; veDoan(); }
   else if (b.hasAttribute('data-len') && i > 0) S.clips.splice(i - 1, 0, S.clips.splice(i, 1)[0]);
   else if (b.hasAttribute('data-xuong') && i < S.clips.length - 1) S.clips.splice(i + 1, 0, S.clips.splice(i, 1)[0]);
   veClip(); capNut();
@@ -381,11 +391,11 @@ vung.addEventListener('drop', e => themClip(e.dataTransfer.files));
 /* ---------- Phân tích chuyển động ---------- */
 async function phanTich(c, baoTien) {
   if (c.act) return;
-  const buoc = Math.max(0.5, c.dur / 500), n = Math.max(1, Math.floor(c.dur / buoc));
+  const buoc = Math.max(0.5, c.dur / (DT ? 150 : 500)), n = Math.max(1, Math.floor(c.dur / buoc));
   const cv = document.createElement('canvas'); cv.width = 48; cv.height = 48; const x = cv.getContext('2d', { willReadFrequently: true });
   const act = new Float32Array(n); let truoc = null;
   for (let i = 0; i < n; i++) {
-    await seek(c.el, i * buoc + buoc / 2);
+    await seek(c.el, i * buoc + buoc / 2, 2000);
     x.drawImage(c.el, 0, 0, 48, 48); const d = x.getImageData(0, 0, 48, 48).data, g = new Float32Array(48 * 48);
     for (let k = 0; k < g.length; k++) g[k] = d[k * 4] * 0.3 + d[k * 4 + 1] * 0.59 + d[k * 4 + 2] * 0.11;
     if (truoc) { let s = 0; for (let k = 0; k < g.length; k++) s += Math.abs(g[k] - truoc[k]); act[i] = s / g.length; }
@@ -1068,7 +1078,7 @@ const AMGOC = new Map();
 async function tiengClip(c, ctx) {
   if (AMGOC.has(c.id)) return AMGOC.get(c.id);
   let buf = null;
-  if (c.file.size < 450 * 1048576) { try { buf = await ctx.decodeAudioData(await c.file.arrayBuffer()); } catch (e) { buf = null; } }
+  if (c.file.size < (DT ? 200 : 450) * 1048576) { try { buf = await ctx.decodeAudioData(await c.file.arrayBuffer()); } catch (e) { buf = null; } }
   AMGOC.set(c.id, buf); return buf;
 }
 async function lamTieng(T, sr) {
@@ -1135,7 +1145,8 @@ function napThuVien() {
 }
 async function napFont() { try { await Promise.all([`900 40px "${CFG.font}"`, `800 40px "${CFG.font}"`, `700 40px "${CFG.font}"`].map(f => document.fonts.load(f, 'Tập Ạ✨'))); await document.fonts.ready; } catch (e) {} }
 async function xuat() {
-  if (!S.doan.length || S.ban) return;
+  if (S.ban) return;
+  if (!S.doan.length) { if (!S.clips.length) return bao('Chọn video thô ở mục 1 trước đã'); bao('Chưa có bản nháp — đang tự dựng trước rồi xuất…', 4000); await tuDung(); if (!S.doan.length) return; }
   if (!window.VideoEncoder) return bao('Trình duyệt này chưa xuất được video — dùng Chrome hoặc Edge bản mới (máy tính hoặc Android).', 6000);
   dungXem(); S.ban = true; capNut();
   const tien = $('#tien2'), tt = $('#tt2'); tien.hidden = false; tien.firstChild.style.width = '0%'; $('#kq').innerHTML = '';
@@ -1193,7 +1204,8 @@ const tenTep = duoi => ((CFG.series ? nfc(CFG.series).normalize('NFD').replace(/
 
 /* ảnh bìa đồng bộ series */
 async function anhBia() {
-  if (!S.doan.length || S.ban) return;
+  if (S.ban) return;
+  if (!S.doan.length) return bao(S.clips.length ? 'Bấm 🪄 Tự dựng trước để có bản nháp' : 'Chọn video thô ở mục 1 trước đã');
   dungXem(); await napFont(); await chuanBiTS(); if (!S.ts) return bao('Cần có đoạn video trước');
   const W = 1080, H = 1920, u = W / 100, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
   x.filter = LOC[CFG.loc][1];
@@ -1214,7 +1226,7 @@ async function anhBia() {
 }
 
 /* ---------- Cài đặt & nút ---------- */
-function capNut() { $('#b-dung').disabled = !S.clips.length || S.ban; $('#b-xuat').disabled = !S.doan.length || S.ban; $('#b-bia').disabled = !S.doan.length || S.ban; $('#b-them').disabled = !S.clips.length; }
+function capNut() { $('#b-dung').disabled = !S.clips.length || S.ban; $('#b-xuat').disabled = S.ban; $('#b-bia').disabled = S.ban; $('#b-them').disabled = !S.clips.length; }
 function chips(o, ds, khoa, sau) {
   o.innerHTML = Object.entries(ds).map(([k, v]) => `<button class="chip${String(CFG[khoa]) === k ? ' on' : ''}" data-v="${esc(k)}"${khoa === 'font' ? ` style="font-family:'${k}'"` : ''}>${Array.isArray(v) ? v[0] : v}</button>`).join('');
   o.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG[khoa] = typeof GOC[khoa] === 'number' ? +b.dataset.v : b.dataset.v; luu(); chips(o, ds, khoa, sau); sau && sau(); };
