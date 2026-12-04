@@ -142,7 +142,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.7 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.8 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -207,9 +207,10 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
       <div class="goi" id="goi-dem"></div>
       <h4>⚡ Hook 1–2 giây đầu</h4>
       <p class="phu" style="margin:0">Cái giữ người xem không lướt qua. Đổi ở đây là video đang dựng tự cập nhật.</p>
-      <label class="o"><span>Kiểu hook</span><select id="o-hook"><option value="kq">Khoe kết quả sạch trước → tua ngược về cảnh bừa (khuyên dùng)</option><option value="nhanh">Dựng nhanh 4 nhịp: bừa → đang dọn → sạch (giật theo nhạc)</option><option value="chia">Chia đôi: trên bừa, dưới che “?” rồi lộ cảnh sạch</option><option value="chu">Zoom giật vào cảnh bừa + chữ to</option><option value="tat">Không hook</option></select></label>
+      <label class="o"><span>Kiểu hook</span><select id="o-hook"><option value="kq">Khoe kết quả sạch trước → tua ngược về cảnh bừa (khuyên dùng)</option><option value="nhanh">Dựng nhanh 4 nhịp: bừa → đang dọn → sạch (giật theo nhạc)</option><option value="chia">Chia đôi: trên bừa, dưới che “?” rồi lộ cảnh sạch</option><option value="phim">🎬 Mở màn điện ảnh: màn đen, 2 thanh đen mở ra (trang nghiêm)</option><option value="mau">🌫 Đen trắng → màu lan dần ra cảnh sạch (hồi sinh)</option><option value="lau">🧽 Lau lộ cảnh sạch (vệt lau cong quét qua)</option><option value="sosanh">↔ Thanh so sánh kéo qua lại trước / sau</option><option value="khoanh">⭕ Khoanh đỏ chỗ bẩn nhất rồi zoom vào</option><option value="dongho">⏱ Đồng hồ: “6 tiếng → 30 giây”</option><option value="chu">Zoom giật vào cảnh bừa + chữ to</option><option value="tat">Không hook</option></select></label>
       <label class="o"><span>Cách hiện chữ hook</span><select id="o-kieuchu"></select></label>
       <label class="o"><span>Câu hook (chữ to giữa màn hình) — để trống thì app tự chọn</span><input type="text" id="o-hookchu" maxlength="50" placeholder="VD: 3 tháng chưa dọn 😱"></label>
+      <label class="o" id="o-thoithat-o"><span>Thời gian làm thật (cho hook ⏱ đồng hồ) — để trống thì app tự tính từ video</span><input type="text" id="o-thoithat" maxlength="20" placeholder="VD: 6 tiếng"></label>
       <label class="o"><span>Kho câu hook theo chủ đề — câu đã dùng ở tập trước có dấu ✓ (tránh lặp trong series)</span></label>
       <div class="hang" id="cd-hook"></div>
       <div class="hang" style="margin-top:8px"><button class="nut nho" id="b-hook-ngau">🎲 Chọn ngẫu nhiên (câu chưa dùng)</button><button class="nut nho" id="b-hook-luu">⭐ Lưu câu đang gõ vào kho của anh</button></div>
@@ -351,7 +352,7 @@ const BO_GOI_Y = {
 const KHO_RIENG = 'ddv-hook-rieng';
 const hookRieng = () => { try { return JSON.parse(nho.lay(KHO_RIENG) || '[]'); } catch (e) { return []; } };
 const dsHook = k => k === 'cuaanh' ? hookRieng() : (KHO_HOOK[k] || KHO_HOOK.chung).ds;
-const HOOK_GIAY = { kq: 1.8, chu: 1.3, nhanh: 1.7, chia: 1.9 };
+const HOOK_GIAY = { kq: 1.8, chu: 1.3, nhanh: 1.7, chia: 1.9, phim: 2.8, mau: 2.6, lau: 2.0, sosanh: 2.6, khoanh: 2.4, dongho: 2.4 };
 /* ---------- Nhịp nhạc: điểm cắt rơi đúng phách ---------- */
 const BPM = { tram: 60, nhe: 84, soi: 116 };   // nhạc app tự tạo: phách đầu ở giây 0
 function nhipNhac() {
@@ -723,7 +724,7 @@ function tim(t) { let s = 0; for (let i = 0; i < S.doan.length; i++) { const d =
 function kieuChuyen(i) {
   if (i <= 0) return 'cat';
   const d = S.doan[i];
-  if (S.doan[i - 1].loai === 'hook') return CFG.hook === 'nhanh' || CFG.hook === 'chia' ? 'flash' : 'cat';   // kq/chu tự kết bằng đúng khung đầu clip → nối thẳng
+  if (S.doan[i - 1].loai === 'hook') return ['phim', 'mau'].includes(CFG.hook) ? 'mo' : ['nhanh', 'chia', 'lau', 'sosanh', 'khoanh', 'dongho'].includes(CFG.hook) ? (TN() ? 'mo' : 'flash') : 'cat';   // kq/chu tự kết bằng đúng khung đầu clip → nối thẳng
   if (d.loai === 'ts') return CFG.chuyen === 'cat' ? 'cat' : 'flash';
   if (d.loai === 'ket') return CFG.chuyen === 'cat' ? 'cat' : 'mo';
   if (CFG.chuyen === 'tron2') { const tat = ['lau', 'zoom', 'tron', 'xoay', 'ro', 'glitch', 'lat', 'flash', 'truot', 'mo']; return tat[(i - 1) % tat.length]; }
@@ -741,11 +742,30 @@ async function chuanBiTS() {   // ảnh trước / sau / giữa — luôn khớp
     if (khoaTS() === k) { ts.khoa = k; S.ts = ts; return; }   // các đoạn đã đổi trong lúc chụp → chụp lại
   }
 }
+function diemBan(ts) {   // chỗ thay đổi nhiều nhất giữa cảnh trước và sau = chỗ bẩn nhất (để hook khoanh đỏ)
+  const w = 27, h = 48, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true });
+  const lay = (cv, px) => { x.clearRect(0, 0, w, h); phu(x, cv, cv.width, cv.height, 0, 0, w, h, 1, px); return x.getImageData(0, 0, w, h).data; };
+  const A = lay(ts.a, ts.x1), B = lay(ts.b, ts.x2); let tot = -1, bx = 0.5, by = 0.55;
+  for (let j = 5; j < h - 5; j++) for (let i = 3; i < w - 3; i++) {
+    let s = 0; for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const k = ((j + dj) * w + i + di) * 4; s += Math.abs(A[k] - B[k]) + Math.abs(A[k + 1] - B[k + 1]) + Math.abs(A[k + 2] - B[k + 2]); }
+    s *= 1 - 0.6 * Math.hypot(i / w - 0.5, j / h - 0.55);   // ưu tiên gần giữa khung
+    if (s > tot) { tot = s; bx = (i + 0.5) / w; by = (j + 0.5) / h; }
+  }
+  return { x: bx, y: by };
+}
+const TAM = {}; const tam = (W, H) => { const k = W + 'x' + H; if (!TAM[k]) { const c = document.createElement('canvas'); c.width = W; c.height = H; TAM[k] = c; } return TAM[k]; };
+function thoiThat() {   // "6 tiếng" — anh tự gõ, hoặc tính từ tổng thời lượng cảnh quay đã dùng
+  if (CFG.thoiThat) return nfc(CFG.thoiThat);
+  const g = Math.round(S.clips.reduce((a, c) => a + (c.dur || 0), 0)), gi = Math.floor(g / 3600), ph = Math.round(g % 3600 / 60);
+  if (g < tong() * 2) return 'Cả buổi';   // cảnh quay không dài hơn video bao nhiêu → nói chung chung cho khỏi vô lý
+  return g >= 3600 ? gi + ' tiếng' + (ph ? ' ' + ph + ' phút' : '') : g >= 90 ? Math.round(g / 60) + ' phút' : g + ' giây';
+}
 async function dungTS() {
   const dau = S.doan.find(d => !d.loai), cuoi = [...S.doan].reverse().find(d => !d.loai);
   if (!dau || !cuoi) return null;
   const c1 = clipCua(dau.cid), c2 = clipCua(cuoi.cid); if (!c1 || !c2) return null;
   const ts = { a: await anhKhung(c1, dau.a + 0.05), b: await anhKhung(c2, Math.max(0, cuoi.b - 0.08)), x1: c1.x, x2: c2.x, giua: [] };
+  try { ts.diem = diemBan(ts); } catch (e) { ts.diem = { x: 0.5, y: 0.55 }; }
   const cl = S.doan.filter(d => !d.loai);   // 2 khung giữa (đang dọn) cho hook dựng nhanh
   const tongNguon = cl.reduce((s, d) => s + d.b - d.a, 0);   // chọn theo thời lượng thật của cảnh quay (không theo số đoạn) để đúng lúc "đang dọn"
   for (const k of [0.4, 0.62]) {
@@ -925,6 +945,86 @@ function veHook(x, W, H, loc, dai) {
     nhanTS(x, W, H, 'TRƯỚC', 4 * u, hai - 13 * u, 'left', 'rgba(239,68,68,.92)', 1);
     nhanTS(x, W, H, nhanSau(), 4 * u, hai + 4 * u, 'left', 'rgba(16,185,129,.95)', clamp((p - 0.3) * 3, 0, 1));
     if (CFG.lap !== false && p > 0.2) lapLanh(x, W, H, REV + 0.2, loc, hai + 4 * u, H - 4 * u, 14);
+  } else if (CFG.hook === 'phim') {   // mở màn điện ảnh: đen → 2 thanh đen mở ra, máy đẩy chậm vào cảnh
+    const mo = eio(clamp((loc - 0.35) / 1.3, 0, 1)), sang = clamp((loc - 0.25) / 0.8, 0, 1), z = 1.16 - 0.1 * eo(clamp(loc / dai, 0, 1));
+    x.globalAlpha = sang; phu(x, ts.a, ts.a.width, ts.a.height, 0, 0, W, H, z, ts.x1); x.globalAlpha = 1; x.restore();
+    const bh = H / 2 * (1 - mo) + H * 0.09 * mo; x.fillStyle = '#000'; x.fillRect(0, 0, W, bh); x.fillRect(0, H - bh, W, bh);
+    if (mo > 0.01 && mo < 0.999) { x.save(); x.fillStyle = CFG.mau; x.globalAlpha = Math.sin(mo * Math.PI); x.fillRect(0, bh - 0.3 * u, W, 0.3 * u); x.fillRect(0, H - bh, W, 0.3 * u); x.restore(); }
+  } else if (CFG.hook === 'mau') {   // đen trắng như ảnh cũ → màu lan dần từ giữa ra thành cảnh sạch
+    const p = eio(clamp((loc - 0.5) / Math.max(0.8, dai - 0.75), 0, 1)), z = 1.1 - 0.06 * loc / dai;
+    x.filter = 'grayscale(1) sepia(.3) contrast(1.08) brightness(.86)'; phu(x, ts.a, ts.a.width, ts.a.height, 0, 0, W, H, z, ts.x1); x.filter = LOC[CFG.loc][1];
+    if (p > 0) {
+      const c = tam(W, H), cx = c.getContext('2d'); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, W, H);
+      cx.filter = LOC[CFG.loc][1]; phu(cx, ts.b, ts.b.width, ts.b.height, 0, 0, W, H, z, ts.x2); cx.filter = 'none';
+      const r = Math.max(1, p * Math.hypot(W, H) * 0.7), g = cx.createRadialGradient(W / 2, H * 0.55, r * 0.25, W / 2, H * 0.55, r); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      cx.globalCompositeOperation = 'destination-in'; cx.fillStyle = g; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.drawImage(c, 0, 0);
+    }
+    x.restore();
+    const cu = 1 - p; if (cu > 0.01) { const g = x.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.7); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(20,14,8,${0.5 * cu})`); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      const h = hatPhim(); x.save(); x.globalAlpha = cu; x.globalCompositeOperation = 'overlay'; x.fillStyle = x.createPattern(h, 'repeat'); x.translate(-(f * 37 % 192), -(f * 53 % 192)); x.fillRect(0, 0, W + 192, H + 192); x.restore(); }
+  } else if (CFG.hook === 'lau') {   // vệt lau cong quét qua, sau vệt là cảnh sạch
+    const p = eio(clamp((loc - 0.25) / 1.25, 0, 1)), z = 1.06 - 0.03 * loc / dai, k = H * 0.32, X = -k + p * (W + 2.2 * k), cong = 0.16 * W;
+    const duong = () => { x.moveTo(X + k * 0.5, -10); x.quadraticCurveTo(X - cong, H * 0.5, X - k * 0.5, H + 10); };
+    phu(x, ts.a, ts.a.width, ts.a.height, 0, 0, W, H, z, ts.x1);
+    x.save(); x.beginPath(); x.moveTo(-10, -10); x.lineTo(X + k * 0.5, -10); x.quadraticCurveTo(X - cong, H * 0.5, X - k * 0.5, H + 10); x.lineTo(-10, H + 10); x.closePath(); x.clip(); phu(x, ts.b, ts.b.width, ts.b.height, 0, 0, W, H, z, ts.x2); x.restore();
+    x.restore();
+    if (p > 0.01 && p < 0.99) {
+      x.save(); x.lineCap = 'round'; x.shadowColor = 'rgba(255,255,255,.95)'; x.shadowBlur = 5 * u;
+      x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 9 * u; x.beginPath(); duong(); x.stroke();
+      x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 1.4 * u; x.beginPath(); duong(); x.stroke(); x.restore();
+      if (CFG.lap !== false) for (let j = 0; j < 7; j++) { const t = hash(j * 3.3), yy = H * t, xx = (1 - t) * (1 - t) * (X + k * 0.5) + 2 * (1 - t) * t * (X - cong) + t * t * (X - k * 0.5); sao(x, xx - 2 * u, yy, (1.3 + hash(j + 7) * 1.6) * u, Math.sin(p * Math.PI)); }
+    }
+    if (p >= 0.99 && CFG.lap !== false) lapLanh(x, W, H, 1.5, loc, H * 0.1, H * 0.9, 14);
+    nhanTS(x, W, H, nhanSau(), 4 * u, H * 0.06, 'left', 'rgba(16,185,129,.95)', clamp((p - 0.6) * 3, 0, 1));
+  } else if (CFG.hook === 'sosanh') {   // thanh so sánh tự kéo qua lại
+    const moc = [[0, 0.86], [0.35, 0.86], [0.85, 0.16], [1.45, 0.74], [1.95, 0.5], [dai + 1, 0.5]]; let vx = 0.5;
+    for (let j = 0; j < moc.length - 1; j++) { const [t0, v0] = moc[j], [t1, v1] = moc[j + 1]; if (loc >= t0 && loc <= t1) { vx = v0 + (v1 - v0) * eio((loc - t0) / Math.max(0.01, t1 - t0)); break; } }
+    const X = vx * W, z = 1.04;
+    phu(x, ts.b, ts.b.width, ts.b.height, 0, 0, W, H, z, ts.x2);
+    x.save(); x.beginPath(); x.rect(0, 0, X, H); x.clip(); phu(x, ts.a, ts.a.width, ts.a.height, 0, 0, W, H, z, ts.x1); x.restore(); x.restore();
+    x.save(); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 3 * u; x.fillRect(X - 0.35 * u, 0, 0.7 * u, H);
+    x.beginPath(); x.arc(X, H * 0.55, 4.4 * u, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0; x.fillStyle = '#111';
+    for (const s2 of [-1, 1]) { x.beginPath(); x.moveTo(X + s2 * 0.8 * u, H * 0.55 - 1.5 * u); x.lineTo(X + s2 * 2.6 * u, H * 0.55); x.lineTo(X + s2 * 0.8 * u, H * 0.55 + 1.5 * u); x.closePath(); x.fill(); }
+    x.restore();
+    nhanTS(x, W, H, 'TRƯỚC', 4 * u, H * 0.06, 'left', 'rgba(239,68,68,.92)', clamp(vx * 4 - 0.3, 0, 1));
+    nhanTS(x, W, H, nhanSau(), W - 4 * u, H * 0.06, 'right', 'rgba(16,185,129,.95)', clamp((1 - vx) * 4 - 0.3, 0, 1));
+  } else if (CFG.hook === 'khoanh') {   // đóng băng cảnh bẩn, khoanh đỏ chỗ bẩn nhất, rồi zoom vào
+    const dm = ts.diem || { x: 0.5, y: 0.55 }, P = { x: W * dm.x, y: H * dm.y }, Q = { x: W * clamp(dm.x, 0.3, 0.7), y: H * clamp(dm.y, 0.3, 0.7) };
+    const t = eio(clamp((loc - 1.15) / 0.8, 0, 1)), zz = 1 + 0.85 * t, C = { x: Q.x + (W / 2 - Q.x) * t, y: Q.y + (H / 2 - Q.y) * t };
+    x.translate(C.x, C.y); x.scale(zz, zz); x.translate(-Q.x, -Q.y);
+    phu(x, ts.a, ts.a.width, ts.a.height, 0, 0, W, H, 1.03, ts.x1); x.restore();
+    x.save(); x.translate(C.x, C.y); x.scale(zz, zz); x.translate(-Q.x, -Q.y);
+    const r = 13 * u, pc = clamp((loc - 0.2) / 0.5, 0, 1);
+    if (pc > 0) { x.strokeStyle = '#ff2d2d'; x.lineWidth = 1.2 * u; x.lineCap = 'round'; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 1.5 * u; x.beginPath();
+      for (let a = 0; a <= pc * Math.PI * 2.15; a += 0.05) { const rr2 = r * (1 + 0.07 * Math.sin(a * 3 + 1)), px = P.x + Math.cos(a - Math.PI / 2) * rr2 * 1.12, py = P.y + Math.sin(a - Math.PI / 2) * rr2; a === 0 ? x.moveTo(px, py) : x.lineTo(px, py); } x.stroke(); }
+    const pa = eo(clamp((loc - 0.6) / 0.25, 0, 1)), huong = P.x > W * 0.55 ? -1 : 1, A0 = { x: P.x + huong * 24 * u, y: P.y - 24 * u }, A1 = { x: P.x + huong * r * 0.85, y: P.y - r * 0.8 };
+    if (pa > 0) { const E = { x: A0.x + (A1.x - A0.x) * pa, y: A0.y + (A1.y - A0.y) * pa }; x.strokeStyle = '#ff2d2d'; x.lineWidth = 1.2 * u; x.beginPath(); x.moveTo(A0.x, A0.y); x.lineTo(E.x, E.y); x.stroke();
+      if (pa > 0.95) { const g = Math.atan2(A1.y - A0.y, A1.x - A0.x); x.beginPath(); x.moveTo(A1.x, A1.y); x.lineTo(A1.x - Math.cos(g - 0.5) * 3.5 * u, A1.y - Math.sin(g - 0.5) * 3.5 * u); x.moveTo(A1.x, A1.y); x.lineTo(A1.x - Math.cos(g + 0.5) * 3.5 * u, A1.y - Math.sin(g + 0.5) * 3.5 * u); x.stroke(); } }
+    x.restore();
+    const pt = back(clamp((loc - 0.7) / 0.3, 0, 1)) * (1 - clamp((loc - 1.1) / 0.25, 0, 1));   // hiện rồi mờ đi khi bắt đầu zoom (khỏi đè câu hook)
+    if (pt > 0.01) {   // chữ cạnh mũi tên: tính chỗ trên màn hình sau khi phóng, giữ nguyên cỡ, không tràn mép
+      const ch = TN() ? 'Lâu lắm rồi không ai chăm…' : 'Cái gì đây? 😳'; x.save(); x.font = `900 ${5.6 * u}px ${F()}`; x.textAlign = 'center'; x.textBaseline = 'bottom'; const tw = x.measureText(ch).width;
+      const sx = C.x + zz * (A0.x - Q.x), sy = C.y + zz * (A0.y - Q.y), tx = clamp(sx, tw / 2 + 3 * u, W - tw / 2 - 3 * u), ty = clamp(sy - 1.5 * u, H * 0.12, H * 0.8);
+      x.translate(tx, ty); x.scale(pt, pt); x.lineWidth = 1.6 * u; x.lineJoin = 'round'; x.strokeStyle = 'rgba(0,0,0,.9)'; x.strokeText(ch, 0, 0); x.fillStyle = '#fff'; x.fillText(ch, 0, 0); x.restore();
+    }
+    if (loc > 1.15 && loc < 1.35) { x.fillStyle = `rgba(255,255,255,${0.5 * (1 - (loc - 1.15) / 0.2)})`; x.fillRect(0, 0, W, H); }
+  } else if (CFG.hook === 'dongho') {   // tua nhanh cả buổi + đồng hồ quay: "6 tiếng → 30 giây"
+    const nh = [{ cv: ts.a, x: ts.x1 }, ...(ts.giua || []), { cv: ts.b, x: ts.x2 }], q = clamp(loc / (dai * 0.8), 0, 1) * (nh.length - 1), j = Math.min(nh.length - 2, Math.floor(q)), fr = q - j;
+    phu(x, nh[j].cv, nh[j].cv.width, nh[j].cv.height, 0, 0, W, H, 1.08, nh[j].x); x.globalAlpha = fr; phu(x, nh[j + 1].cv, nh[j + 1].cv.width, nh[j + 1].cv.height, 0, 0, W, H, 1.08, nh[j + 1].x); x.globalAlpha = 1; x.restore();
+    x.fillStyle = 'rgba(0,0,0,.38)'; x.fillRect(0, 0, W, H);
+    const cx0 = W / 2, cy0 = H * 0.53, R = 14 * u, vao = back(clamp(loc / 0.35, 0, 1));
+    x.save(); x.translate(cx0, cy0); x.scale(vao, vao); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3 * u;
+    x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.arc(0, 0, R, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 1 * u; x.stroke(); x.shadowBlur = 0;
+    for (let k = 0; k < 12; k++) { const g = k * Math.PI / 6; x.lineWidth = (k % 3 ? 0.35 : 0.7) * u; x.beginPath(); x.moveTo(Math.cos(g) * R * 0.82, Math.sin(g) * R * 0.82); x.lineTo(Math.cos(g) * R * 0.95, Math.sin(g) * R * 0.95); x.stroke(); }
+    const quay = eo(clamp(loc / (dai * 0.85), 0, 1)), gp = quay * Math.PI * 2 * 7 - Math.PI / 2, gg = quay * Math.PI * 1.2 - Math.PI / 2;
+    x.lineCap = 'round'; x.strokeStyle = '#fff'; x.lineWidth = 0.9 * u; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(gg) * R * 0.5, Math.sin(gg) * R * 0.5); x.stroke();
+    x.strokeStyle = CFG.mau; x.lineWidth = 0.6 * u; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(gp) * R * 0.78, Math.sin(gp) * R * 0.78); x.stroke();
+    x.fillStyle = CFG.mau; x.beginPath(); x.arc(0, 0, 1.1 * u, 0, Math.PI * 2); x.fill(); x.restore();
+    const pt = back(clamp((loc - 0.3) / 0.35, 0, 1));
+    if (pt > 0) { const a = thoiThat(), b = Math.round(tong()) + ' giây'; x.save(); x.translate(cx0, cy0 + R + 9 * u); x.scale(pt, pt); x.textAlign = 'left'; x.textBaseline = 'middle'; x.font = `900 ${6.6 * u}px ${F()}`;
+      const mui = '  →  ', wa = x.measureText(a).width, wm = x.measureText(mui).width, wb = x.measureText(b).width; let cx = -(wa + wm + wb) / 2;
+      x.lineWidth = 1.5 * u; x.lineJoin = 'round'; x.strokeStyle = 'rgba(0,0,0,.85)';
+      [[a, '#fff', wa], [mui, CFG.mau, wm], [b, CFG.mau, wb]].forEach(([t2, m2, w2]) => { x.strokeText(t2, cx, 0); x.fillStyle = m2; x.fillText(t2, cx, 0); cx += w2; }); x.restore(); }
   } else {
     const DAP = 0.12, e = loc < DAP ? eo(loc / DAP) : 1, sau = Math.max(0, loc - DAP), giam = loc < DAP ? 0 : Math.max(0, 1 - sau / 0.45);
     const z = 1 + 0.3 * e + 0.03 * sau, dx = (hash(f) - 0.5) * 3 * u * giam, dy = (hash(f + 9) - 0.5) * 3 * u * giam;
@@ -1649,6 +1749,12 @@ async function lamTieng(T, sr) {
         else if (CFG.hook === 'chia') hu.ting(m.s + 0.9);
         else if (CFG.hook === 'kq' && tn) hu.chuong(m.s + 0.1);
         else if (CFG.hook === 'kq') { const P1 = Math.min(1, m.d.giay * 0.56); hu.ting(m.s + 0.15); hu.tua(m.s + P1, m.d.giay - P1); }
+        else if (CFG.hook === 'phim') hu.chuong(m.s + 0.3);
+        else if (CFG.hook === 'mau') hu.chuong(m.s + 0.55);
+        else if (CFG.hook === 'lau') { if (!tn) hu.vut(m.s + 0.3); sang(m.s + 1.45); }
+        else if (CFG.hook === 'sosanh') { if (!tn) [0.4, 0.9, 1.5].forEach(t => hu.vut(m.s + t)); sang(m.s + 2.0); }
+        else if (CFG.hook === 'khoanh') { hu.poc(m.s + 0.2); hu.poc(m.s + 0.75); if (!tn) hu.bup(m.s + 1.15); else hu.chuong(m.s + 1.15); }
+        else if (CFG.hook === 'dongho') { for (let k = 0; k < 18; k++) hu.tach(m.s + 0.1 + k * 0.11); sang(m.s + 2.05); }
         else hu.vut(m.s);
       }
       if (!m.d.loai && m.d.chu && !tn) hu.poc(m.s + 0.02);
@@ -1771,14 +1877,14 @@ const chu = (id, k) => { const e = $(id); e.oninput = () => { CFG[k] = k === 'ta
 const keo = (id, k, so) => { const e = $(id); e.oninput = () => { CFG[k] = +e.value; $(so).textContent = CFG[k] + '%'; luu(); }; };
 const sel = (id, k) => { const e = $(id); e.onchange = () => { CFG[k] = e.value; luu(); veLai(); }; };
 [['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-vien2', 'vien2'], ['#o-cansang', 'canSang'], ['#o-nhip', 'theoNhip'], ['#o-antoan', 'anToan'], ['#o-hienvung', 'hienVung'], ['#o-ketbat', 'ketBat']].forEach(a => hop(...a));
-[['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu'], ['#o-kettd', 'ketTieuDe']].forEach(a => chu(...a));
+[['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu'], ['#o-kettd', 'ketTieuDe'], ['#o-thoithat', 'thoiThat']].forEach(a => chu(...a));
 [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so'], ['#o-amgiong', 'amGiong', '#am-giong-so']].forEach(a => keo(...a));
 sel('#o-chuyen', 'chuyen'); sel('#o-ts', 'ts');
 $('#o-kieudoan').innerHTML = Object.entries(KIEU_DOAN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 $('#o-kieudoan').onchange = e => { CFG.kieuChuDoan = e.target.value; luu(); const z = S.doan.findIndex(d => !d.loai && d.chu); if (z >= 0 && !TG.chay) { TG.t = mocDoan()[z].s + Math.min(0.9, dodai(S.doan[z]) / 2); veKhung(); } };
 $('#o-kieuchu').innerHTML = Object.entries(KIEU_CHU).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 $('#o-kieuchu').onchange = e => { CFG.kieuChu = e.target.value; luu(); dungXem(); if (buHook()) { TG.t = 0.45; veKhung(); } else bao('Đang tắt hook — chọn kiểu hook trước để thấy chữ'); };
-$('#o-hook').onchange = e => { CFG.hook = e.target.value; luu(); dungXem(); datHook(); khopNhip(); veDoan(); TG.t = 0.5; veKhung(); };
+$('#o-hook').onchange = e => { CFG.hook = e.target.value; $('#o-thoithat-o').hidden = CFG.hook !== 'dongho'; luu(); dungXem(); datHook(); khopNhip(); veDoan(); TG.t = 0.5; veKhung(); };
 $('#o-hookchu').oninput = e => { CFG.hookChu = nfc(e.target.value.trim()); luu(); veKhoHook(); if (buHook()) { TG.t = 0.5; veLai(); } };
 function veKhoHook() {
   const daDung = new Set(CFG.daDung || []), ds = dsHook(CFG.chuDe), rieng = CFG.chuDe === 'cuaanh';
@@ -1833,7 +1939,7 @@ $('#mau-nhanh').onclick = e => { const b = e.target.closest('[data-m]'); if (!b)
 function napO() {   // đổ cài đặt lên giao diện
   vePhong(); veMau(); veSeries();
   [['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-vien2', 'vien2'], ['#o-cansang', 'canSang'], ['#o-nhip', 'theoNhip'], ['#o-antoan', 'anToan'], ['#o-hienvung', 'hienVung'], ['#o-ketbat', 'ketBat']].forEach(([id, k]) => $(id).checked = !!CFG[k]);
-  [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu'], ['#o-kettd', 'ketTieuDe']].forEach(([id, k]) => $(id).value = CFG[k] ?? '');
+  [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu'], ['#o-kettd', 'ketTieuDe'], ['#o-thoithat', 'thoiThat']].forEach(([id, k]) => $(id).value = CFG[k] ?? ''); $('#o-thoithat-o').hidden = CFG.hook !== 'dongho';
   [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so'], ['#o-amgiong', 'amGiong', '#am-giong-so']].forEach(([id, k, so]) => { $(id).value = CFG[k]; $(so).textContent = CFG[k] + '%'; });
   $('#o-chuyen').value = CFG.chuyen; $('#o-kieudoan').value = CFG.kieuChuDoan || 'nhan'; $('#o-ts').value = CFG.ts; $('#o-hook').value = CFG.hook; $('#o-kieuchu').value = CFG.kieuChu || 'dau'; $('#o-hookchu').value = CFG.hookChu || ''; veKhoHook();
   chips($('#dai'), { 15: '15 giây', 30: '30 giây', 45: '45 giây', 60: '60 giây', 90: '90 giây' }, 'dai');
