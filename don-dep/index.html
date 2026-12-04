@@ -100,6 +100,17 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 .tl-sua .hang{gap:5px}
 .tl-sua input[type=text]{padding:5px 8px;font-size:13px}
 .tl-sua select,.tl-sua input[type=number]{width:auto;padding:4px 6px;font-size:13px}
+.kh{border-color:rgba(250,204,21,.35)}
+.kh h4{margin:12px 0 4px}
+.kh-canh{margin:4px 0 0;padding-left:22px}
+.kh-canh li{margin:0 0 10px;font-size:13.5px;line-height:1.45}
+.kh-canh li small{color:var(--mo)}
+.kh-canh li.xong b{color:var(--nhan)}
+.kh-loi{color:#c4b5fd}
+.kh-cb label.c{margin-top:4px;font-size:13.5px}
+.kh-dang{margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(34,195,166,.12);border:1px solid rgba(34,195,166,.4);font-size:13.5px}
+.o-the .huong{display:block;margin-top:4px;color:#fde68a;font-size:12px;line-height:1.4}
+.o-the .loi{display:block;margin-top:2px;color:#c4b5fd;font-size:12px}
 .dk{display:flex;gap:8px;align-items:center;margin-top:10px}
 .dk .tg{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mo);white-space:nowrap}
 .tom{font-size:13px;color:var(--mo);margin-top:6px;text-align:center}
@@ -142,7 +153,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.9 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.0 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -166,6 +177,14 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
   </div>
 
   <div>
+    <div class="khoi kh" id="khoi-kh">
+      <h3>📋 Hôm nay quay gì?</h3>
+      <p class="phu" style="margin:0 0 8px">Trước khi ra hiện trường: chọn chủ đề → app gợi ý tên tập, câu hook, <b>6 cảnh cần quay và cách quay</b>, câu nói để lồng tiếng, việc cần chuẩn bị. Bấm <b>Bắt đầu dự án</b> là 6 ô bên dưới có sẵn hướng dẫn + nút 📹 Quay.</p>
+      <div class="hang" id="kh-cd"></div>
+      <div class="hang" style="margin-top:8px"><input type="text" id="kh-noi" maxlength="60" placeholder="Nơi quay / cho ai (không bắt buộc)" style="flex:1;width:auto;min-width:180px"><button class="nut chinh" id="kh-tao">✨ Lên kế hoạch</button></div>
+      <div id="kh-kq"></div>
+    </div>
+
     <div class="khoi">
       <h3><span class="so">1</span>Video thô anh quay</h3>
       <div class="hang" id="che-do"><button class="chip" data-cd2="tu">🪄 App tự cắt clip dài</button><button class="chip" data-cd2="o">🧩 Anh tự cắt, thả theo ô</button></div>
@@ -647,6 +666,7 @@ function napKB() {   // dựng danh sách ô theo kịch bản, giữ đoạn đ
   const kb = KICH_BAN[kbHienTai()], cu = S.o;
   S.o = kb.o.map((m, i) => ({ ...m, cid: cu[i] ? cu[i].cid : null, chu: cu[i] && cu[i].sua ? cu[i].chu : m.chu, sua: !!(cu[i] && cu[i].sua) }));
   cu.slice(kb.o.length).forEach(z => { if (z.cid && !S.o.some(o => o.cid === z.cid)) boClip(z.cid); });
+  apKHVaoO();
 }
 function veCheDo() {
   $$('[data-cd2]').forEach(b => b.classList.toggle('on', (b.dataset.cd2 === 'o') === !!CFG.cheDoO));
@@ -662,9 +682,11 @@ function veO() {
       <div class="anh"${c ? ` style="background-image:url('${c.thumb}')"` : ''}>${c ? '' : '🎬'}</div>
       <div><b>${esc(o.ten)}</b>${o.vai ? `<span class="vai" style="background:${o.vai === 'truoc' ? 'rgba(239,68,68,.2);color:#fca5a5' : 'rgba(16,185,129,.2);color:#6ee7b7'}">${o.vai === 'truoc' ? 'TRƯỚC' : 'SAU'}</span>` : ''}
         <small>${c ? `✓ ${esc(c.ten)} · ${gio2(c.dur)} — ` : ''}${esc(o.goi)} · ${KIEU_O[o.kieu]}</small>
+        ${o.huong ? `<span class="huong">🎥 ${esc(o.huong)}</span>` : ''}${o.loi ? `<span class="loi">🎙 Gợi ý nói: “${esc(o.loi)}”</span>` : ''}
         <input type="text" maxlength="60" placeholder="Chữ trên đoạn này (để trống = không chữ)" value="${esc(o.chu)}" data-ochu="${i}">
         ${c ? `<div class="hang" style="margin-top:5px;gap:4px" data-oi="${i}">${nutTieng(o, 'o')}</div>` : ''}</div>
-      <div class="hang" style="flex-direction:column;gap:4px"><label class="nut nho">${c ? 'Đổi' : '＋ Chọn'}<input type="file" accept="video/*" hidden data-ofile="${i}"></label>${c ? `<button class="nut nho do" data-oxoa="${i}" title="Bỏ đoạn khỏi ô">✕</button>` : ''}</div></div>`; }).join('');
+      <div class="hang" style="flex-direction:column;gap:4px"><label class="nut nho${c ? '' : ' chinh'}" title="Mở camera quay luôn đoạn này">📹 ${c ? 'Quay lại' : 'Quay'}<input type="file" accept="video/*" capture="environment" hidden data-ofile="${i}"></label><label class="nut nho" title="Chọn đoạn đã quay trong thư viện">${c ? 'Đổi' : '＋ Chọn'}<input type="file" accept="video/*" hidden data-ofile="${i}"></label>${c ? `<button class="nut nho do" data-oxoa="${i}" title="Bỏ đoạn khỏi ô">✕</button>` : ''}</div></div>`; }).join('');
+  if (typeof veKH === 'function' && KH) veKH();
 }
 function boClip(id) { const i = S.clips.findIndex(c => c.id === id); if (i < 0) return; const c = S.clips[i]; S.clips.splice(i, 1); try { c.el.remove(); URL.revokeObjectURL(c.url); } catch (e) {} veClip(); capNut(); }
 function datVaoO(i, c) { const cu = S.o[i].cid; S.o[i].cid = c.id; if (cu && cu !== c.id && !S.o.some(z => z.cid === cu)) boClip(cu); veO(); dungTheoO(); }
@@ -1822,7 +1844,7 @@ async function xuat() {
     tien.firstChild.style.width = '100%';
     tt.textContent = `Xong trong ${Math.round((performance.now() - t0) / 1000)} giây · ${(blob.size / 1048576).toFixed(1)} MB · ${T.toFixed(1)} giây · ${W}×${H}${ac ? '' : ' · (máy không mã hoá được tiếng — video không có tiếng)'}`;
     $('#kq').innerHTML = `<video src="${url}" controls playsinline></video><div class="hang" style="margin-top:10px"><a class="nut chinh" href="${url}" download="${ten}">⬇ Tải video về máy</a><button class="nut" id="b-taptoi">➡ Chuyển sang tập ${(+CFG.tap || 1) + 1}</button></div><small class="phu">Điện thoại: bấm tải, hoặc mở video rồi giữ tay để lưu</small>`;
-    $('#b-taptoi').onclick = () => { if (CFG.dem && CFG.dem.bat) CFG.dem = { ...CFG.dem, n: (+CFG.dem.n || 0) + (+CFG.dem.k || 0) }; CFG.tap = (+CFG.tap || 1) + 1; CFG.tenTap = ''; CFG.tieuDe = ''; CFG.hookChu = ''; luu(); napO(); bao('Đã chuyển sang tập ' + CFG.tap + ' — thả video mới vào là làm tiếp, phong cách giữ nguyên'); };
+    $('#b-taptoi').onclick = () => { if (KH && KH.bat) { KH.bat = false; luuKH(); } if (CFG.dem && CFG.dem.bat) CFG.dem = { ...CFG.dem, n: (+CFG.dem.n || 0) + (+CFG.dem.k || 0) }; CFG.tap = (+CFG.tap || 1) + 1; CFG.tenTap = ''; CFG.tieuDe = ''; CFG.hookChu = ''; luu(); napO(); bao('Đã chuyển sang tập ' + CFG.tap + ' — thả video mới vào là làm tiếp, phong cách giữ nguyên'); };
     window.__kq = { blob, ten, giay: T }; ghiDaDung(); veKhoHook();
   } catch (e) { tt.textContent = 'Lỗi khi xuất: ' + (e && e.message || e); console.error(e); }
   S.ban = false; capNut(); setTimeout(() => tien.hidden = true, 1200); veKhung();
@@ -1963,7 +1985,159 @@ $('#o-nhip').addEventListener('change', e => { if (e.target.checked && S.doan.le
 $('#b-dung').onclick = () => dungLai();
 $('#b-xuat').onclick = xuat;
 $('#b-bia').onclick = anhBia;
-napO(); veClip(); capNut(); veKhung(); napFont().then(veLai);
+/* ---------- 📋 Hôm nay quay gì? — kế hoạch buổi quay: ý tưởng, 6 cảnh cần quay + cách quay, câu lồng tiếng, việc chuẩn bị ---------- */
+/* Kho mẫu soạn sẵn (không dùng AI trả phí); {noi} = nơi anh gõ. Việc thiện nguyện: không nhắc tiền / miễn phí. */
+const CHUNG_CB = ['Sạc đầy pin, dọn bộ nhớ điện thoại', 'Lau ống kính camera', 'Quay DỌC, bật chống rung (Cài đặt → Camera → Ghi video)', 'Mỗi cảnh: cầm máy đứng yên 1–2 giây ở đầu và cuối'];
+const CANH_MO = [   // cảnh nghĩa trang dùng chung cho liệt sĩ / nghĩa trang
+  { huong: ['Đứng ở cổng hoặc lối vào chính, quay ngang tầm mắt, cầm máy đứng yên 5 giây. NHỚ chỗ đứng này — ô 6 quay lại đúng chỗ.', 'Đứng đầu hàng mộ nhìn dọc lối đi, máy ngang ngực, đứng yên 5 giây. Đánh dấu chỗ đứng để ô 6 quay lại.'] },
+  { huong: ['Ngồi thấp, quay cận cỏ dại và rêu trên bia (không quay rõ tên), 3 giây, giữ máy yên.', 'Quay lướt thật chậm từ chân bia lên, thấy rõ rêu và lá khô, khoảng 3 giây.'] },
+  { huong: ['Tựa máy vào túi đồ hoặc chân máy, góc chéo 45°, bấm quay rồi cứ làm việc — dài bao lâu cũng được, app tự tua nhanh.', 'Nhờ người quay từ sau lưng chéo sang, thấy rõ tay nhổ cỏ và chổi quét.'] },
+  { huong: ['Quay cận tay cầm khăn lau bia, 3–4 giây. Có thể bật Quay chậm của iPhone.', 'Quay ngang tầm tấm bia lúc lau, thấy chỗ rêu được lau sạch.'] },
+  { huong: ['Quay cận tay cắm hoa rồi thắp nhang, 3–4 giây, giữ máy thật yên — cảnh lắng đọng nhất.', 'Quay ngang tầm khói nhang bay lên, phía sau là tấm bia, 4 giây.'] },
+  { huong: ['Về ĐÚNG chỗ đứng ở ô 1, cùng góc máy, đứng yên 5 giây.', 'Quay lại từ chỗ ô 1; có nắng thì hơi ngược sáng cho đẹp, đứng yên 5 giây.'] }
+];
+const KE_HOACH = {
+  lietsy: { ten: '⭐ Nghĩa trang liệt sĩ', bo: 'lietsy', kb: 'nghiatrang', chuDe: 'lietsy', series: 'Tri ân liệt sĩ', noiMau: 'Nơi quay — VD: xã Yên Phong',
+    tenTap: ['Tri ân các anh hùng liệt sĩ', 'Chăm sóc mộ liệt sĩ ở {noi}', 'Một ngày ở nghĩa trang liệt sĩ {noi}', 'Lau sạch tấm bia ghi công', 'Uống nước nhớ nguồn', 'Những ngôi mộ chưa biết tên', 'Về {noi} thăm các anh'],
+    canh: CANH_MO, loi: [
+      ['Hôm nay mình về {noi}.', 'Sáng nay mình đến thăm các anh.', 'Nơi đây có những người đã nằm xuống vì Tổ quốc.'],
+      ['Cỏ mọc kín, rêu phủ cả tấm bia.', 'Lâu lắm rồi chưa ai chăm sóc nơi này.', 'Có những ngôi mộ đã lâu không người thăm.'],
+      ['Nhổ từng ngọn cỏ, quét từng chiếc lá.', 'Việc nhỏ thôi, nhưng làm bằng cả tấm lòng.', 'Cứ từ từ, chậm mà chắc.'],
+      ['Lau sạch tấm bia ghi công.', 'Để ngôi sao đỏ trên bia sáng lại.', 'Từng nét chữ dần hiện rõ.'],
+      ['Thắp nén nhang tri ân các anh.', 'Cầu mong các anh yên nghỉ.', 'Một bó hoa cúc vàng, thay lời cảm ơn.'],
+      ['Các anh không cô đơn đâu.', 'Đời đời nhớ ơn các anh hùng liệt sĩ.', 'Hẹn gặp lại các anh lần sau.']],
+    chuanBi: ['Xin phép ban quản trang trước khi quay', 'Găng tay, kéo cắt cỏ, chổi, khăn lau, xô nước', 'Hoa cúc vàng, nhang, bật lửa', 'Không quay cận tên, ảnh trên bia', 'Ăn mặc gọn gàng, nói nhỏ nhẹ'] },
+  nghiatrang: { ten: '🌼 Dọn nghĩa trang', bo: 'nghiatrang', kb: 'nghiatrang', chuDe: 'nghiatrang', series: 'Dọn nghĩa trang', noiMau: 'Nơi quay — VD: thôn Đông',
+    tenTap: ['Chăm sóc những ngôi mộ bị lãng quên', 'Một buổi dọn nghĩa trang ở {noi}', 'Dọn mộ trước Thanh minh', 'Từ phủ rêu thành sạch sẽ', 'Về {noi} dọn mộ'],
+    canh: CANH_MO, loi: [
+      ['Hôm nay mình về {noi}.', 'Có những ngôi mộ lâu rồi không ai ghé.', 'Sáng nay mình đi dọn mộ.'],
+      ['Cỏ mọc kín cả lối đi.', 'Rêu phủ dày trên mặt bia.', 'Lá khô rụng đầy.'],
+      ['Nhổ cỏ, quét lá, từng chút một.', 'Làm chậm thôi, cho cẩn thận.', 'Việc nhỏ cho người đã khuất.'],
+      ['Lau sạch tấm bia.', 'Cho từng nét chữ hiện rõ lại.', 'Nước sạch, khăn mềm, lau thật nhẹ.'],
+      ['Thắp nén nhang, cắm bó hoa.', 'Mong người nằm đây được yên nghỉ.', 'Sạch sẽ, khang trang rồi.'],
+      ['Xong rồi, sạch sẽ, khang trang.', 'Hẹn gặp lại lần sau.', 'Một buổi sáng thật bình yên.']],
+    chuanBi: ['Hỏi ý gia đình / người trông coi nghĩa trang', 'Găng tay, kéo cắt cỏ, chổi, khăn, xô nước', 'Hoa, nhang', 'Không quay cận tên, ảnh trên bia'] },
+  baolu: { ten: '🌊 Khắc phục bão lũ', bo: 'baolu', kb: 'baolu', chuDe: 'baolu', series: 'Cùng bà con sau lũ', noiMau: 'Nơi / nhà ai — VD: nhà bác Hùng, thôn Bắc',
+    tenTap: ['Cùng bà con dọn nhà sau lũ', 'Dọn bùn ở {noi}', 'Nước rút rồi, dọn thôi', 'Một ngày ở vùng lũ', 'Giúp {noi} dọn dẹp sau bão'],
+    canh: [
+      { huong: ['Đứng ở cửa hoặc sân, quay toàn cảnh lúc nước vừa rút, đứng yên 5 giây. NHỚ chỗ đứng cho ô 6.', 'Quay từ ngoài nhìn vào nhà, thấy vạch nước trên tường, đứng yên 5 giây.'] },
+      { huong: ['Quay cận lớp bùn trên sàn và đồ đạc ngập, 3 giây.', 'Lia chậm theo vạch nước trên tường xuống nền bùn, 3 giây.'] },
+      { huong: ['Tựa máy cố định ở góc phòng, bấm quay rồi làm — dài bao lâu cũng được, app tự tua.', 'Nhờ người quay cảnh xúc bùn, khiêng đồ, thấy cả nhóm làm cùng nhau.'] },
+      { huong: ['Quay cận vòi nước xịt rửa sàn, tường, 3–4 giây.', 'Quay ngang tầm chổi chà sàn, nước bùn chảy đi.'] },
+      { huong: ['Quay bà con khiêng đồ về lại nhà (hỏi ý trước khi quay mặt), 3–4 giây.', 'Quay tay hai người cùng khiêng đồ, không cần thấy mặt.'] },
+      { huong: ['Về ĐÚNG chỗ ô 1, quay lại toàn cảnh đã sạch, đứng yên 5 giây.', 'Quay lại góc ô 1, có người nhà đứng trong khung nếu họ đồng ý.'] }],
+    loi: [
+      ['Nước vừa rút, mình về {noi}.', 'Đây là ngôi nhà sau trận lũ.', 'Lũ đi rồi, giờ mới là lúc vất vả nhất.'],
+      ['Bùn ngập đến mắt cá chân.', 'Đồ đạc ngâm nước cả mấy ngày.', 'Nhìn mà thương bà con quá.'],
+      ['Cả nhóm cùng xúc bùn.', 'Mỗi người một tay, nhanh lắm.', 'Mệt nhưng ai cũng cười.'],
+      ['Rửa sạch từng góc nhà.', 'Nước sạch tới đâu, nhà sáng tới đó.', 'Chà thêm lần nữa cho sạch hẳn.'],
+      ['Bà con dọn đồ về lại.', 'Nhà đã ở lại được rồi.', 'Thấy bà con vui là mình vui.'],
+      ['Cùng nhau vượt qua.', 'Sạch sẽ rồi, bà con yên tâm nhé.', 'Hẹn gặp ở nhà tiếp theo.']],
+    chuanBi: ['NGẮT CẦU DAO ĐIỆN trước khi dọn', 'Ủng, găng tay, khẩu trang, xẻng, xô, chổi cứng', 'Xin phép chủ nhà trước khi quay', 'Không quay cận mặt bà con nếu họ chưa đồng ý', 'Bọc điện thoại chống nước'] },
+  dondep: { ten: '🧹 Dọn nhà', bo: 'dondep', kb: 'dondep', chuDe: 'chung', series: 'Dọn nhà cùng mình', noiMau: 'Dọn chỗ nào — VD: căn bếp, phòng trọ',
+    tenTap: ['Dọn {noi} bừa nhất từ trước tới giờ', 'Biến hoá {noi} trong 1 buổi', 'Cuối tuần dọn {noi}', 'Từ bãi chiến trường thành thế này', 'Dọn {noi} cho đã mắt'],
+    canh: [
+      { huong: ['Đứng ở cửa, quay toàn cảnh lúc còn bừa, đứng yên 5 giây. NHỚ chỗ đứng cho ô 6.', 'Quay từ góc phòng chéo sang, thấy được nhiều đồ bừa nhất, đứng yên 5 giây.'] },
+      { huong: ['Quay cận chỗ bẩn nhất (bồn rửa, sàn, góc tủ), 3 giây.', 'Lia chậm qua đống đồ bừa, 3 giây.'] },
+      { huong: ['Tựa máy cố định góc cao, bấm quay rồi dọn — dài bao lâu cũng được, app tự tua.', 'Quay từ trên xuống (tựa máy lên kệ), thấy cả khu đang dọn.'] },
+      { huong: ['Quay cận tay lau, chà chỗ bẩn nhất, 3–4 giây — cảnh "đã mắt" nhất.', 'Quay cận bọt xà phòng, giẻ lau lướt qua, có thể quay chậm.'] },
+      { huong: ['Quay cảnh xếp đồ vào chỗ, gấp quần áo, dài bao lâu cũng được.', 'Quay cận tay đặt từng món vào đúng chỗ.'] },
+      { huong: ['Về ĐÚNG chỗ ô 1, quay toàn cảnh đã gọn, đứng yên 5 giây.', 'Quay lại góc ô 1, bật đèn cho sáng, đứng yên 5 giây.'] }],
+    loi: [
+      ['Đây là {noi} của mình.', 'Bừa thế này dọn sao đây.', 'Bắt đầu thôi!'],
+      ['Bẩn nhất là chỗ này.', 'Nhìn mà nản luôn.', 'Bao lâu rồi chưa dọn chỗ này?'],
+      ['Từng món một, từ từ thôi.', 'Bỏ bớt đồ không dùng nữa.', 'Bật nhạc lên cho có động lực.'],
+      ['Lau tới đâu sạch tới đó.', 'Chà thêm chút nữa…', 'Đã tay ghê!'],
+      ['Xếp lại cho gọn gàng.', 'Mỗi thứ một chỗ.', 'Sắp xong rồi.'],
+      ['Xong rồi! Khác hẳn luôn.', 'Nhìn thích chưa?', 'Hẹn tập sau nha.']],
+    chuanBi: ['Găng tay, giẻ lau, nước tẩy, túi rác', 'Mở cửa cho sáng, bật hết đèn', 'Dọn sơ lối đi để đặt máy quay'] },
+  khoinghiep: { ten: '💼 Khởi nghiệp vệ sinh', bo: 'khoinghiep', kb: 'dondep', chuDe: 'khoinghiep', series: 'Hành trình khởi nghiệp vệ sinh', noiMau: 'Ca ở đâu — VD: căn hộ chung cư',
+    tenTap: ['Ca dọn {noi} hôm nay', 'Một ngày làm nghề vệ sinh', 'Khách gọi dọn {noi}', 'Ca khó nhất tuần này', 'Hành trình khởi nghiệp — {noi}'],
+    canh: null, loi: [
+      ['Ca hôm nay là {noi}.', 'Khách vừa gọi, mình tới liền.', 'Nhìn qua là biết ca này không dễ.'],
+      ['Khó nhất là chỗ này.', 'Vết bẩn bám lâu ngày rồi.', 'Phải dùng đồ nghề chuyên dụng.'],
+      ['Làm theo quy trình, từ trên xuống dưới.', 'Từng khu một, không bỏ sót.', 'Đồ nghề tốt thì làm nhanh hơn.'],
+      ['Chà kỹ từng góc.', 'Mẹo nhỏ: lau theo một chiều.', 'Sạch bóng luôn.'],
+      ['Sắp xếp lại cho khách.', 'Kiểm tra lần cuối.', 'Gọn gàng như mới.'],
+      ['Khách về chắc bất ngờ lắm.', 'Xong ca hôm nay!', 'Theo dõi hành trình của mình nha.']],
+    chuanBi: ['Kiểm tra đủ đồ nghề, hoá chất', 'Hỏi ý khách trước khi quay nhà họ', 'Không quay giấy tờ, ảnh gia đình, đồ riêng tư của khách', 'Mặc đồng phục / áo có tên nhóm'] },
+  nauvo: { ten: '🍳 Nấu sáng cho vợ', bo: 'nauvo', kb: 'nauvo', chuDe: 'nauvo', series: 'Nấu sáng cho vợ', noiMau: 'Nấu món gì — VD: phở bò',
+    tenTap: ['Sáng nay nấu {noi} cho vợ', 'Vợ dậy thấy {noi} trên bàn', 'Bữa sáng thứ mấy rồi nhỉ?', 'Chồng nấu, vợ chấm điểm', '15 phút có ngay bữa sáng'],
+    canh: [
+      { huong: ['Bật đèn bếp, quay toàn cảnh bếp lúc mới vào, đứng yên 3 giây.', 'Quay từ cửa bếp vào, trời còn tối càng có không khí.'] },
+      { huong: ['Quay từ trên xuống thớt (tựa máy lên kệ), dài bao lâu cũng được.', 'Quay cận tay thái, rửa nguyên liệu.'] },
+      { huong: ['Quay cận chảo / nồi lúc đang sôi, xèo xèo, dài bao lâu cũng được.', 'Tựa máy ngang bếp, thấy lửa và hơi bốc lên.'] },
+      { huong: ['Quay cận tay bày món ra đĩa, 3–4 giây, có thể quay chậm.', 'Quay từ trên xuống lúc rưới nước dùng / rắc hành.'] },
+      { huong: ['Quay vợ ăn miếng đầu tiên (nhớ hỏi vợ trước 😄), 3–5 giây.', 'Quay tay vợ gắp món, không cần thấy mặt.'] },
+      { huong: ['Quay toàn bộ mâm / bàn ăn hoàn chỉnh từ trên xuống, đứng yên 3 giây.', 'Quay ngang bàn ăn có nắng sớm, đứng yên 3 giây.'] }],
+    loi: [
+      ['Vợ còn ngủ, mình vào bếp.', 'Sáng nay nấu {noi} cho vợ.', '6 giờ sáng, bắt đầu thôi.'],
+      ['Sơ chế cho gọn đã.', 'Nguyên liệu tươi mới ngon.', 'Thái mỏng một chút.'],
+      ['Thơm quá rồi đây.', 'Lửa vừa thôi kẻo cháy.', 'Nêm nếm cho vừa miệng vợ.'],
+      ['Bày ra cho đẹp.', 'Ăn bằng mắt trước đã.', 'Thêm chút hành cho thơm.'],
+      ['Vợ ơi dậy ăn sáng!', 'Vợ chấm mấy điểm đây?', 'Nhìn vợ ăn là vui rồi.'],
+      ['Bữa sáng của nhà mình.', 'Mai nấu món gì nữa nhỉ?', 'Hẹn sáng mai nha.']],
+    chuanBi: ['Chuẩn bị nguyên liệu từ tối hôm trước', 'Lau sạch bếp, mặt bàn trước khi quay', 'Hỏi ý vợ trước khi quay mặt'] }
+};
+KE_HOACH.khoinghiep.canh = KE_HOACH.dondep.canh;
+const KH_KHOA = 'ddv-kehoach';
+let KH = (() => { try { return JSON.parse(nho.lay(KH_KHOA) || 'null'); } catch (e) { return null; } })();
+const luuKH = () => { try { nho.dat(KH_KHOA, JSON.stringify(KH)); } catch (e) {} };
+const chon1 = a => a[Math.floor(Math.random() * a.length)];
+const tron3 = (a, n) => [...a].sort(() => Math.random() - 0.5).slice(0, n);
+function lenKeHoach(chuDe, noi) {   // ghép kế hoạch ngẫu nhiên từ kho mẫu
+  const k = KE_HOACH[chuDe], n = nfc(noi || '').trim(), dien = t => t.replace(/\{noi\}/g, n), co = t => n || !t.includes('{noi}');
+  const kb = KICH_BAN[k.kb].o, dung = new Set(CFG.daDung || []), hk = dsHook(k.chuDe);
+  return { chuDe, noi: n, kb: k.kb, bat: false,
+    ten: tron3(k.tenTap.filter(co), 3).map(dien), hook: tron3(hk.filter(t => !dung.has(t)).length >= 3 ? hk.filter(t => !dung.has(t)) : hk, 3),
+    canh: kb.map((o, i) => ({ ten: o.ten, vai: o.vai || '', goi: o.goi, huong: chon1(k.canh[i].huong), loi: dien(chon1(k.loi[i].filter(co))) })),
+    chuanBi: [...k.chuanBi, ...CHUNG_CB].map(t => ({ t, xong: false })), chonTen: 0, chonHook: 0 };
+}
+function veKH() {
+  const o = $('#kh-kq'); $$('[data-khcd]').forEach(b => b.classList.toggle('on', !!KH && b.dataset.khcd === KH.chuDe));
+  if (KH && $('#kh-noi') !== document.activeElement) $('#kh-noi').value = KH.noi || '';
+  if (KH && KE_HOACH[KH.chuDe]) $('#kh-noi').placeholder = KE_HOACH[KH.chuDe].noiMau;
+  if (!KH) { o.innerHTML = '<p class="phu" style="margin:8px 0 0">Chọn chủ đề, gõ nơi quay (không bắt buộc) rồi bấm ✨ Lên kế hoạch.</p>'; return; }
+  const daQuay = S.o.filter(z => z.cid).length, dangLam = KH.bat && kbHienTai() === KH.kb && CFG.cheDoO;
+  o.innerHTML = `
+    ${dangLam ? `<div class="kh-dang">🎬 Đang làm dự án này · đã có <b>${daQuay}/${S.o.length}</b> cảnh — quay / chọn đoạn ở các ô bên dưới (mục 1)</div>` : ''}
+    <h4>Tên tập</h4><div class="hang">${KH.ten.map((t, i) => `<button class="chip${i === KH.chonTen ? ' on' : ''}" data-khten="${i}">${esc(t)}</button>`).join('')}</div>
+    <h4>Câu hook</h4><div class="hang">${KH.hook.map((t, i) => `<button class="chip${i === KH.chonHook ? ' on' : ''}" data-khhook="${i}">${esc(t)}</button>`).join('')}</div>
+    <h4>6 cảnh cần quay</h4>
+    <ol class="kh-canh">${KH.canh.map((c, i) => { const xong = dangLam && S.o[i] && S.o[i].cid;
+      return `<li class="${xong ? 'xong' : ''}"><b>${xong ? '✓ ' : ''}${esc(c.ten)}</b>${c.vai ? `<span class="vai" style="background:${c.vai === 'truoc' ? 'rgba(239,68,68,.2);color:#fca5a5' : 'rgba(16,185,129,.2);color:#6ee7b7'}">${c.vai === 'truoc' ? 'TRƯỚC' : 'SAU'}</span>` : ''} <small>· ${esc(c.goi)}</small>
+        <div>🎥 ${esc(c.huong)}</div><div class="kh-loi">🎙 Gợi ý nói: “${esc(c.loi)}”</div></li>`; }).join('')}</ol>
+    <h4>Chuẩn bị trước khi đi</h4>
+    <div class="kh-cb">${KH.chuanBi.map((c, i) => `<label class="c"><input type="checkbox" data-khcb="${i}"${c.xong ? ' checked' : ''}> ${esc(c.t)}</label>`).join('')}</div>
+    <div class="hang" style="margin-top:12px"><button class="nut" id="kh-lai">🎲 Ý khác</button><button class="nut chinh" id="kh-bat">${dangLam ? '✓ Đang làm dự án này' : '🎬 Bắt đầu dự án này'}</button>${KH.bat ? '<button class="nut nho do" id="kh-xoa">Xoá kế hoạch</button>' : ''}</div>`;
+}
+function apKHVaoO() {   // ghi hướng dẫn quay + câu gợi ý nói vào từng ô của dự án
+  if (!KH || !KH.bat || KH.kb !== kbHienTai()) { S.o.forEach(o => { delete o.huong; delete o.loi; }); return; }
+  S.o.forEach((o, i) => { const c = KH.canh[i]; if (c) { o.huong = c.huong; o.loi = c.loi; } });
+}
+function batDauKH() {
+  const k = KE_HOACH[KH.chuDe]; if (!k) return;
+  const nut = document.querySelector(`[data-bo="${k.bo}"]`); if (nut) nut.click();   // áp bộ gợi ý hợp chủ đề (phong cách, hook, nhạc, bộ đếm…)
+  CFG.cheDoO = true; CFG.kichBan = k.kb; CFG.tenTap = KH.ten[KH.chonTen] || ''; CFG.tieuDe = ''; CFG.hookChu = KH.hook[KH.chonHook] || '';
+  if (!CFG.series) CFG.series = k.series;
+  KH.bat = true; luuKH(); luu(); napO(); veKH(); if (S.doan.length) dungTheoO();
+  $('#vung-o').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  bao('Đã mở dự án: 6 ô có sẵn hướng dẫn quay — bấm 📹 Quay ở từng ô khi ra hiện trường', 5000);
+}
+$('#kh-cd').innerHTML = Object.entries(KE_HOACH).map(([k, v]) => `<button class="chip" data-khcd="${k}">${v.ten}</button>`).join('');
+$('#kh-cd').onclick = e => { const b = e.target.closest('[data-khcd]'); if (!b) return; const noi = $('#kh-noi').value; KH = lenKeHoach(b.dataset.khcd, noi); luuKH(); veKH(); };
+$('#kh-tao').onclick = () => { const cd = KH ? KH.chuDe : ({ lietsy: 'lietsy', nghiatrang: 'nghiatrang', baolu: 'baolu', khoinghiep: 'khoinghiep', nauvo: 'nauvo' }[CFG.chuDe] || 'dondep'); KH = lenKeHoach(cd, $('#kh-noi').value); luuKH(); veKH(); };
+$('#kh-kq').addEventListener('click', e => {
+  const t = e.target.closest('[data-khten]'), h = e.target.closest('[data-khhook]');
+  if (t) { KH.chonTen = +t.dataset.khten; luuKH(); if (KH.bat) { CFG.tenTap = KH.ten[KH.chonTen]; luu(); napO(); veLai(); } return veKH(); }
+  if (h) { KH.chonHook = +h.dataset.khhook; luuKH(); if (KH.bat) { CFG.hookChu = KH.hook[KH.chonHook]; luu(); napO(); veLai(); } return veKH(); }
+  if (e.target.closest('#kh-lai')) { const bat = KH.bat; KH = lenKeHoach(KH.chuDe, $('#kh-noi').value); KH.bat = bat; luuKH(); if (bat) { apKHVaoO(); veO(); } return veKH(); }
+  if (e.target.closest('#kh-bat')) return batDauKH();
+  if (e.target.closest('#kh-xoa')) { KH = null; luuKH(); apKHVaoO(); if (CFG.cheDoO) veO(); return veKH(); }
+});
+$('#kh-kq').addEventListener('change', e => { const c = e.target.closest('[data-khcb]'); if (c) { KH.chuanBi[+c.dataset.khcb].xong = c.checked; luuKH(); } });
+
+napO(); veClip(); capNut(); veKhung(); napFont().then(veLai); veKH();
 window.addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); TG.chay ? dungXem() : xem(); } });
 </script>
 </body>
