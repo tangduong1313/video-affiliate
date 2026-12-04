@@ -85,6 +85,10 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 .goi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}
 .goi button{text-align:left;font-size:13px;border:1px solid var(--vien);background:var(--the2);border-radius:10px;padding:7px 9px}
 .goi button:hover{border-color:var(--nhan)}
+.goi button.dung{opacity:.55}
+.goi button.dung::before{content:"✓ ";color:var(--nhan);font-weight:800}
+.goi button.chon{border-color:var(--nhan);background:rgba(34,195,166,.15)}
+.goi .xoa-rieng{float:right;color:var(--do);font-weight:800;padding-left:6px}
 .pc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .pc button{text-align:left;border:1px solid var(--vien);background:var(--the2);border-radius:12px;padding:10px 11px}
 .pc button b{display:block;font-size:14.5px}
@@ -99,7 +103,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 </head>
 <body>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.1 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.2 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -133,6 +137,9 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
       <p class="phu" style="margin:0">Cái giữ người xem không lướt qua. Đổi ở đây là video đang dựng tự cập nhật.</p>
       <label class="o"><span>Kiểu hook</span><select id="o-hook"><option value="kq">Khoe kết quả sạch trước → tua ngược về cảnh bừa (khuyên dùng)</option><option value="chu">Zoom giật vào cảnh bừa + chữ to</option><option value="tat">Không hook</option></select></label>
       <label class="o"><span>Câu hook (chữ to giữa màn hình) — để trống thì app tự chọn</span><input type="text" id="o-hookchu" maxlength="50" placeholder="VD: 3 tháng chưa dọn 😱"></label>
+      <label class="o"><span>Kho câu hook theo chủ đề — câu đã dùng ở tập trước có dấu ✓ (tránh lặp trong series)</span></label>
+      <div class="hang" id="cd-hook"></div>
+      <div class="hang" style="margin-top:8px"><button class="nut nho" id="b-hook-ngau">🎲 Chọn ngẫu nhiên (câu chưa dùng)</button><button class="nut nho" id="b-hook-luu">⭐ Lưu câu đang gõ vào kho của anh</button></div>
       <div class="goi" id="goi-hook"></div>
       <label class="o"><span>Tiêu đề 3 giây đầu (để người xem dừng lại) — để trống thì dùng tên tập</span><input type="text" id="o-tieude" maxlength="80" placeholder="VD: Dọn căn bếp bừa nhất từ trước tới giờ 😳"></label>
       <div class="goi" id="goi-td"></div>
@@ -228,19 +235,35 @@ const FONTS = { 'Be Vietnam Pro': 'Hiện đại', 'Nunito': 'Mềm mại', 'Bal
 const MAU_NHANH = ['#22c3a6', '#38bdf8', '#f4b183', '#facc15', '#f472b6', '#a78bfa', '#e5e7eb'];
 const LOC = { goc: ['Gốc', 'none'], sang: ['Sáng trong', 'brightness(1.08) contrast(1.06) saturate(1.12)'], trang: ['Trắng sạch', 'brightness(1.14) contrast(1.04) saturate(.92)'], am: ['Ấm áp', 'brightness(1.05) sepia(.14) saturate(1.18)'], dienanh: ['Điện ảnh', 'contrast(1.16) saturate(.86) brightness(.98)'] };
 const NHAC = { nhe: 'Chill nhẹ', soi: 'Sôi động', file: 'File của anh', tat: 'Không nhạc' };
-const HOOKCHU = ['Từ bãi chiến trường thành thế này 😳', '3 tháng chưa dọn 😱', 'Xem tới cuối nha 👀', 'Đoán xem mất bao lâu? ⏱', 'Phòng bừa nhất từng gặp 🫣', 'Kết quả cuối làm mình bất ngờ ✨'];
+/* kho câu hook theo chủ đề — "cuaanh" là câu anh tự lưu (localStorage) */
+const KHO_HOOK = {
+  chung: { ten: '✨ Chung', ds: ['Từ bãi chiến trường thành thế này 😳', '3 tháng chưa dọn 😱', 'Xem tới cuối nha 👀', 'Đoán xem mất bao lâu? ⏱', 'Phòng bừa nhất từng gặp 🫣', 'Kết quả cuối làm mình bất ngờ ✨', 'Ai xem cũng thấy đã mắt 😌', 'Không tin nổi là cùng 1 chỗ 🤯', 'Dọn xong muốn khóc luôn 🥹', 'Chỉ cần 1 buổi chiều thôi ⏳'] },
+  bep: { ten: '🍳 Bếp', ds: ['Căn bếp sau 1 tuần không ai rửa bát 😱', 'Dầu mỡ bám thế này thì ai chịu nổi 🫠', 'Bếp sạch thì nấu mới ngon 🍳', 'Mẹo tẩy dầu mỡ ai cũng nên biết ✨', 'Bồn rửa bát đầy ứ… dọn thôi 🧽', 'Bếp sau tiệc nhìn mà sợ 😵', 'Tủ lạnh bao lâu rồi chưa dọn? 🥶', 'Từ bếp ám khói thành bếp sáng bóng ✨', 'Đoán xem mất bao lâu để dọn cái bếp này ⏱', 'Mở tủ lạnh ra là muốn đóng lại 🙈'] },
+  phongngu: { ten: '🛏 Phòng ngủ', ds: ['Phòng ngủ hay bãi chiến trường? 🫣', 'Bừa thế này ngủ sao nổi 😴', 'Dọn phòng ngủ cho giấc ngủ ngon hơn 🌙', 'Quần áo chất thành núi trên giường 😩', 'Thay ga gối, dọn phòng chill chill 🛏', 'Ai cũng có 1 cái ghế chất quần áo đúng không 🪑', 'Phòng ngủ sạch thì sáng dậy cũng vui ☀️', 'Dọn phòng cho người lười như mình 🐢', 'Gầm giường của bạn có như này không? 👀', 'Từ phòng bừa thành phòng đẹp như khách sạn 🏨'] },
+  nhatam: { ten: '🛁 Nhà tắm', ds: ['Nhà tắm này bao lâu chưa cọ rồi? 🫣', 'Cặn vôi bám kín vòi sen 😱', 'Cọ nhà tắm xem đã tay ghê 🧽', 'Gạch ố vàng thành trắng tinh ✨', 'Kẽ gạch đen sì… cứu với 😵', 'Bồn cầu sạch bóng chỉ với mẹo này 🚽', 'Gương mờ thành gương trong veo 🪞', 'Nhà tắm thơm tho cả tuần 🌸', 'Ai sợ dọn nhà tắm giống mình không 🙋', 'Cọ xong muốn ở trong này luôn 🛁'] },
+  tuquanao: { ten: '👕 Tủ đồ', ds: ['Mở tủ ra là quần áo đổ ào ra 😱', 'Tủ quần áo hay cái hố đen? 🕳', 'Gấp đồ kiểu này tiết kiệm gấp đôi chỗ 👕', 'Có bao nhiêu đồ mà không có gì để mặc 🤷', 'Sắp xếp tủ đồ gọn như shop ✨', 'Dọn tủ phát hiện đồ mua chưa mặc lần nào 🫢', 'Tủ đồ sau Tết nhìn mà ngán 😩', 'Thanh lý đồ cũ, tủ nhẹ hẳn 🧺', 'Gấp quần áo xem cho đã mắt 😌', 'Từ tủ lộn xộn thành tủ đồ trong mơ 💭'] },
+  banlamviec: { ten: '💻 Bàn làm việc', ds: ['Bàn làm việc của bạn có bừa như này không? 💻', 'Dây điện rối như tơ vò 😵', 'Góc làm việc sạch thì làm gì cũng hăng 💪', 'Dọn bàn học cho mùa thi 📚', 'Setup lại góc làm việc chill chill ☕', 'Bàn này mà làm việc được thì hay 🫠', 'Từ bàn bừa thành góc làm việc đẹp như Pinterest 📌', 'Dọn bàn 15 phút, làm việc cả ngày vui 😊', 'Giấy tờ, cốc chén chất đầy bàn 😩', 'Bàn sạch, đầu óc cũng sạch ✨'] },
+  xe: { ten: '🚗 Xe', ds: ['Trong xe bừa còn hơn trong nhà 😱', 'Xe bao lâu chưa rửa rồi? 🚗', 'Vệ sinh xe cho đã mắt ✨', 'Thảm xe bẩn đến mức này 🫣', 'Xe máy bám bùn thành xe như mới 🛵', 'Dọn xe sau chuyến đi chơi 🧳', 'Rửa xe xem đã tay ghê 🧽', 'Ai lái xe cũng nên xem cái này 👀', 'Nội thất xe sạch bóng như xe mới mua ✨', 'Đoán xem xe này bao lâu chưa dọn ⏱'] },
+  ngoaitroi: { ten: '🌿 Sân / ban công', ds: ['Ban công bỏ hoang thành góc chill ☕', 'Sân nhà cỏ mọc um tùm 🌿', 'Lá rụng đầy sân… quét thôi 🍂', 'Từ ban công bụi bặm thành góc cà phê ✨', 'Rửa sân bằng máy xịt xem đã mắt 💦', 'Dọn sân thượng đón hè ☀️', 'Góc nhỏ này giờ đẹp không tưởng 🪴', 'Rêu bám sân trơn trượt 😵', 'Hồi sinh khu vườn bị bỏ quên 🌱', 'Cuối tuần dọn sân cùng mình nha 🧹'] },
+  chuyennha: { ten: '📦 Chuyển nhà / phòng trọ', ds: ['Phòng trọ người cũ để lại 😱', 'Nhận phòng trọ mới, dọn từ A tới Z 🧹', 'Dọn nhà trước khi chuyển đi 📦', 'Phòng trọ 15m² cũng đẹp được ✨', 'Chủ nhà nhìn chắc không nhận ra 😆', 'Từ phòng trọ cũ kĩ thành tổ ấm 🏠', 'Chuyển nhà mệt nhưng xứng đáng 💪', 'Đồ đạc nhiều thế này ai chuyển nổi 😩', 'Trả phòng sạch như lúc nhận 🫶', 'Ngày đầu ở nhà mới 🔑'] },
+  sukien: { ten: '🎉 Sau Tết / tiệc', ds: ['Nhà sau Tết nhìn mà sợ 🧧', 'Tổng vệ sinh đón Tết 🌸', 'Sau bữa tiệc là… đống này 😵', 'Dọn nhà cuối năm, đón vận may ✨', 'Khách về rồi, giờ mới khổ 😩', 'Dọn sau sinh nhật con 🎂', 'Nhà sau 3 ngày nghỉ lễ 🫠', 'Năm mới nhà mới, dọn thôi 🎉', 'Bát đĩa sau cỗ chất thành núi 🍽', 'Dọn xong mới thấy Tết thật sự 🧧'] },
+  cuaanh: { ten: '⭐ Câu của anh', ds: [] }
+};
+const KHO_RIENG = 'ddv-hook-rieng';
+const hookRieng = () => { try { return JSON.parse(nho.lay(KHO_RIENG) || '[]'); } catch (e) { return []; } };
+const dsHook = k => k === 'cuaanh' ? hookRieng() : (KHO_HOOK[k] || KHO_HOOK.chung).ds;
 const HOOK_GIAY = { kq: 1.8, chu: 1.3 };
 const TIEUDE = ['Dọn căn phòng bừa nhất từ trước tới giờ 😳', 'Trước và sau khi dọn — khác hẳn luôn ✨', 'Cuối tuần dọn nhà cùng mình 🧹', 'Biến hoá căn bếp trong 1 buổi 🍳', 'Dọn tủ quần áo chill chill 👕', 'Xem dọn dẹp cho đã mắt 😌'];
 
 /* ---------- Trạng thái ---------- */
-const GOC = { phong: 'dama', ...PHONG.dama.dat, dai: 30, moDau: true, ket: true, bo: true, tieuDe: '', kenh: '', series: '', tap: 1, tenTap: '', ketChu: 'Follow để xem tập sau nha 🫶', ketBat: true, goc: true, cl: '1080', hook: 'kq', hookChu: '' };
+const GOC = { phong: 'dama', ...PHONG.dama.dat, dai: 30, moDau: true, ket: true, bo: true, tieuDe: '', kenh: '', series: '', tap: 1, tenTap: '', ketChu: 'Follow để xem tập sau nha 🫶', ketBat: true, goc: true, cl: '1080', hook: 'kq', hookChu: '', chuDe: 'chung', daDung: [] };
 let CFG = (() => { try { return { ...GOC, ...JSON.parse(nho.lay('ddv-cfg') || '{}') }; } catch (e) { return { ...GOC }; } })();
 const luu = () => nho.dat('ddv-cfg', JSON.stringify(CFG));
 const S = { clips: [], doan: [], ban: false, nhacFile: null, ts: null };
 let uidN = 0; const uid = () => 'c' + (++uidN) + Math.random().toString(36).slice(2, 6);
 const clipCua = id => S.clips.find(c => c.id === id);
 const tieuDe = () => nfc(CFG.tieuDe || CFG.tenTap);
-const hookChu = () => nfc(CFG.hookChu || (CFG.hook === 'chu' ? 'Bừa thế này dọn sao đây 😱' : 'Từ bãi chiến trường thành thế này 😳'));
+const hookChu = () => nfc(CFG.hookChu || dsHook(CFG.chuDe).find(t => !(CFG.daDung || []).includes(t)) || (CFG.hook === 'chu' ? 'Bừa thế này dọn sao đây 😱' : 'Từ bãi chiến trường thành thế này 😳'));
 const buHook = () => S.doan[0] && S.doan[0].loai === 'hook' ? dodai(S.doan[0]) : 0;   // giây hook trước clip đầu
 function datHook() {   // thêm / bỏ / đổi đoạn hook ở đầu danh sách theo cài đặt
   S.doan = S.doan.filter(d => d.loai !== 'hook');
@@ -863,8 +886,8 @@ async function xuat() {
     tien.firstChild.style.width = '100%';
     tt.textContent = `Xong trong ${Math.round((performance.now() - t0) / 1000)} giây · ${(blob.size / 1048576).toFixed(1)} MB · ${T.toFixed(1)} giây · ${W}×${H}${ac ? '' : ' · (máy không mã hoá được tiếng — video không có tiếng)'}`;
     $('#kq').innerHTML = `<video src="${url}" controls playsinline></video><div class="hang" style="margin-top:10px"><a class="nut chinh" href="${url}" download="${ten}">⬇ Tải video về máy</a><button class="nut" id="b-taptoi">➡ Chuyển sang tập ${(+CFG.tap || 1) + 1}</button></div><small class="phu">Điện thoại: bấm tải, hoặc mở video rồi giữ tay để lưu</small>`;
-    $('#b-taptoi').onclick = () => { CFG.tap = (+CFG.tap || 1) + 1; CFG.tenTap = ''; CFG.tieuDe = ''; luu(); napO(); bao('Đã chuyển sang tập ' + CFG.tap + ' — thả video mới vào là làm tiếp, phong cách giữ nguyên'); };
-    window.__kq = { blob, ten, giay: T };
+    $('#b-taptoi').onclick = () => { CFG.tap = (+CFG.tap || 1) + 1; CFG.tenTap = ''; CFG.tieuDe = ''; CFG.hookChu = ''; luu(); napO(); bao('Đã chuyển sang tập ' + CFG.tap + ' — thả video mới vào là làm tiếp, phong cách giữ nguyên'); };
+    window.__kq = { blob, ten, giay: T }; ghiDaDung(); veKhoHook();
   } catch (e) { tt.textContent = 'Lỗi khi xuất: ' + (e && e.message || e); console.error(e); }
   S.ban = false; capNut(); setTimeout(() => tien.hidden = true, 1200); veKhung();
 }
@@ -912,9 +935,32 @@ const sel = (id, k) => { const e = $(id); e.onchange = () => { CFG[k] = e.value;
 [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so']].forEach(a => keo(...a));
 sel('#o-chuyen', 'chuyen'); sel('#o-ts', 'ts');
 $('#o-hook').onchange = e => { CFG.hook = e.target.value; luu(); dungXem(); datHook(); veDoan(); TG.t = 0.5; veKhung(); };
-$('#o-hookchu').oninput = e => { CFG.hookChu = nfc(e.target.value.trim()); luu(); if (buHook()) { TG.t = 0.5; veLai(); } };
-$('#goi-hook').innerHTML = HOOKCHU.map(t => `<button>${esc(t)}</button>`).join('');
-$('#goi-hook').onclick = e => { const b = e.target.closest('button'); if (!b) return; CFG.hookChu = nfc(b.textContent); $('#o-hookchu').value = CFG.hookChu; luu(); if (buHook()) { TG.t = 0.5; veKhung(); } };
+$('#o-hookchu').oninput = e => { CFG.hookChu = nfc(e.target.value.trim()); luu(); veKhoHook(); if (buHook()) { TG.t = 0.5; veLai(); } };
+function veKhoHook() {
+  const daDung = new Set(CFG.daDung || []), ds = dsHook(CFG.chuDe), rieng = CFG.chuDe === 'cuaanh';
+  $('#cd-hook').innerHTML = Object.entries(KHO_HOOK).map(([k, v]) => `<button class="chip${CFG.chuDe === k ? ' on' : ''}" data-cd="${k}">${v.ten}${k === 'cuaanh' ? ` (${hookRieng().length})` : ''}</button>`).join('');
+  $('#goi-hook').innerHTML = ds.length ? ds.map((t, i) => `<button data-h="${i}" class="${daDung.has(t) ? 'dung' : ''}${CFG.hookChu === t ? ' chon' : ''}">${rieng ? `<span class="xoa-rieng" data-xoa="${i}" title="Xoá khỏi kho">✕</span>` : ''}${esc(t)}</button>`).join('')
+    : '<p class="phu" style="margin:0">Kho của anh còn trống — gõ câu hook ở ô trên rồi bấm ⭐ Lưu.</p>';
+}
+function chonHook(t) { CFG.hookChu = nfc(t); $('#o-hookchu').value = CFG.hookChu; luu(); veKhoHook(); if (buHook()) { TG.t = 0.5; veKhung(); } }
+$('#cd-hook').onclick = e => { const b = e.target.closest('[data-cd]'); if (!b) return; CFG.chuDe = b.dataset.cd; luu(); veKhoHook(); };
+$('#goi-hook').onclick = e => {
+  const x = e.target.closest('[data-xoa]');
+  if (x) { const r = hookRieng(); r.splice(+x.dataset.xoa, 1); nho.dat(KHO_RIENG, JSON.stringify(r)); veKhoHook(); return; }
+  const b = e.target.closest('[data-h]'); if (b) chonHook(dsHook(CFG.chuDe)[+b.dataset.h]);
+};
+$('#b-hook-ngau').onclick = () => {
+  const ds = dsHook(CFG.chuDe); if (!ds.length) return bao('Kho này còn trống');
+  const daDung = new Set(CFG.daDung || []); let con = ds.filter(t => !daDung.has(t) && t !== CFG.hookChu);
+  if (!con.length) { con = ds.filter(t => t !== CFG.hookChu); bao('Đã dùng hết câu trong chủ đề này — chọn lại từ đầu'); }
+  chonHook(con[Math.floor(Math.random() * con.length)] || ds[0]);
+};
+$('#b-hook-luu').onclick = () => {
+  const t = nfc($('#o-hookchu').value.trim()); if (!t) return bao('Gõ câu hook vào ô trên trước đã');
+  const r = hookRieng(); if (!r.includes(t)) { r.push(t); nho.dat(KHO_RIENG, JSON.stringify(r)); }
+  CFG.chuDe = 'cuaanh'; luu(); veKhoHook(); bao('Đã lưu vào ⭐ Câu của anh');
+};
+const ghiDaDung = () => { if (!buHook()) return; const t = hookChu(); CFG.daDung = [...(CFG.daDung || []).filter(z => z !== t), t].slice(-300); luu(); };
 $('#o-mau').oninput = e => { CFG.mau = e.target.value; luu(); veMau(); veLai(); };
 function veMau() { $('#mau-nhanh').innerHTML = MAU_NHANH.map(m => `<button style="background:${m}" data-m="${m}" class="${CFG.mau === m ? 'on' : ''}" title="${m}"></button>`).join(''); $('#o-mau').value = CFG.mau; }
 $('#mau-nhanh').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; CFG.mau = b.dataset.m; luu(); veMau(); veLai(); };
@@ -923,7 +969,7 @@ function napO() {   // đổ cài đặt lên giao diện
   [['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-ketbat', 'ketBat']].forEach(([id, k]) => $(id).checked = !!CFG[k]);
   [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu']].forEach(([id, k]) => $(id).value = CFG[k] ?? '');
   [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so']].forEach(([id, k, so]) => { $(id).value = CFG[k]; $(so).textContent = CFG[k] + '%'; });
-  $('#o-chuyen').value = CFG.chuyen; $('#o-ts').value = CFG.ts; $('#o-hook').value = CFG.hook; $('#o-hookchu').value = CFG.hookChu || '';
+  $('#o-chuyen').value = CFG.chuyen; $('#o-ts').value = CFG.ts; $('#o-hook').value = CFG.hook; $('#o-hookchu').value = CFG.hookChu || ''; veKhoHook();
   chips($('#dai'), { 15: '15 giây', 30: '30 giây', 45: '45 giây', 60: '60 giây', 90: '90 giây' }, 'dai');
   chips($('#loc'), LOC, 'loc', veLai);
   chips($('#font'), FONTS, 'font', async () => { await napFont(); veLai(); });
