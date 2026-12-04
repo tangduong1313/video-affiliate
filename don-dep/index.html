@@ -99,7 +99,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 </head>
 <body>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.0 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.1 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -129,6 +129,11 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
         <label class="o"><span>Tập số</span><input type="number" id="o-tap" min="1" max="999"></label>
         <label class="o"><span>Tên tập này</span><input type="text" id="o-tentap" maxlength="40" placeholder="VD: Dọn bếp sau Tết"></label>
       </div>
+      <h4>⚡ Hook 1–2 giây đầu</h4>
+      <p class="phu" style="margin:0">Cái giữ người xem không lướt qua. Đổi ở đây là video đang dựng tự cập nhật.</p>
+      <label class="o"><span>Kiểu hook</span><select id="o-hook"><option value="kq">Khoe kết quả sạch trước → tua ngược về cảnh bừa (khuyên dùng)</option><option value="chu">Zoom giật vào cảnh bừa + chữ to</option><option value="tat">Không hook</option></select></label>
+      <label class="o"><span>Câu hook (chữ to giữa màn hình) — để trống thì app tự chọn</span><input type="text" id="o-hookchu" maxlength="50" placeholder="VD: 3 tháng chưa dọn 😱"></label>
+      <div class="goi" id="goi-hook"></div>
       <label class="o"><span>Tiêu đề 3 giây đầu (để người xem dừng lại) — để trống thì dùng tên tập</span><input type="text" id="o-tieude" maxlength="80" placeholder="VD: Dọn căn bếp bừa nhất từ trước tới giờ 😳"></label>
       <div class="goi" id="goi-td"></div>
       <div class="luoi2">
@@ -223,16 +228,24 @@ const FONTS = { 'Be Vietnam Pro': 'Hiện đại', 'Nunito': 'Mềm mại', 'Bal
 const MAU_NHANH = ['#22c3a6', '#38bdf8', '#f4b183', '#facc15', '#f472b6', '#a78bfa', '#e5e7eb'];
 const LOC = { goc: ['Gốc', 'none'], sang: ['Sáng trong', 'brightness(1.08) contrast(1.06) saturate(1.12)'], trang: ['Trắng sạch', 'brightness(1.14) contrast(1.04) saturate(.92)'], am: ['Ấm áp', 'brightness(1.05) sepia(.14) saturate(1.18)'], dienanh: ['Điện ảnh', 'contrast(1.16) saturate(.86) brightness(.98)'] };
 const NHAC = { nhe: 'Chill nhẹ', soi: 'Sôi động', file: 'File của anh', tat: 'Không nhạc' };
+const HOOKCHU = ['Từ bãi chiến trường thành thế này 😳', '3 tháng chưa dọn 😱', 'Xem tới cuối nha 👀', 'Đoán xem mất bao lâu? ⏱', 'Phòng bừa nhất từng gặp 🫣', 'Kết quả cuối làm mình bất ngờ ✨'];
+const HOOK_GIAY = { kq: 1.8, chu: 1.3 };
 const TIEUDE = ['Dọn căn phòng bừa nhất từ trước tới giờ 😳', 'Trước và sau khi dọn — khác hẳn luôn ✨', 'Cuối tuần dọn nhà cùng mình 🧹', 'Biến hoá căn bếp trong 1 buổi 🍳', 'Dọn tủ quần áo chill chill 👕', 'Xem dọn dẹp cho đã mắt 😌'];
 
 /* ---------- Trạng thái ---------- */
-const GOC = { phong: 'dama', ...PHONG.dama.dat, dai: 30, moDau: true, ket: true, bo: true, tieuDe: '', kenh: '', series: '', tap: 1, tenTap: '', ketChu: 'Follow để xem tập sau nha 🫶', ketBat: true, goc: true, cl: '1080' };
+const GOC = { phong: 'dama', ...PHONG.dama.dat, dai: 30, moDau: true, ket: true, bo: true, tieuDe: '', kenh: '', series: '', tap: 1, tenTap: '', ketChu: 'Follow để xem tập sau nha 🫶', ketBat: true, goc: true, cl: '1080', hook: 'kq', hookChu: '' };
 let CFG = (() => { try { return { ...GOC, ...JSON.parse(nho.lay('ddv-cfg') || '{}') }; } catch (e) { return { ...GOC }; } })();
 const luu = () => nho.dat('ddv-cfg', JSON.stringify(CFG));
 const S = { clips: [], doan: [], ban: false, nhacFile: null, ts: null };
 let uidN = 0; const uid = () => 'c' + (++uidN) + Math.random().toString(36).slice(2, 6);
 const clipCua = id => S.clips.find(c => c.id === id);
 const tieuDe = () => nfc(CFG.tieuDe || CFG.tenTap);
+const hookChu = () => nfc(CFG.hookChu || (CFG.hook === 'chu' ? 'Bừa thế này dọn sao đây 😱' : 'Từ bãi chiến trường thành thế này 😳'));
+const buHook = () => S.doan[0] && S.doan[0].loai === 'hook' ? dodai(S.doan[0]) : 0;   // giây hook trước clip đầu
+function datHook() {   // thêm / bỏ / đổi đoạn hook ở đầu danh sách theo cài đặt
+  S.doan = S.doan.filter(d => d.loai !== 'hook');
+  if (CFG.hook !== 'tat' && S.doan.some(d => !d.loai)) S.doan.unshift({ loai: 'hook', giay: HOOK_GIAY[CFG.hook] || 1.5 });
+}
 
 /* ---------- Tiện ích video ---------- */
 function seek(el, t) {
@@ -349,12 +362,12 @@ async function tuDung() {
     }
     // gộp đoạn quá ngắn vào đoạn kề (để chuyển cảnh không dồn dập)
     const gon = []; giua.forEach(d => { const p = gon[gon.length - 1]; if (p && p.cid === d.cid && d.a - p.b < 1.2) p.b = d.b; else gon.push({ ...d }); });
-    const nguon = gon.reduce((s, d) => s + d.b - d.a, 0), conLai = Math.max(3, T - moDau - ket - (CFG.ket ? 3 : 0) - (CFG.ketBat ? 2 : 0));
+    const nguon = gon.reduce((s, d) => s + d.b - d.a, 0), conLai = Math.max(3, T - moDau - ket - (CFG.ket ? 3 : 0) - (CFG.ketBat ? 2 : 0) - (CFG.hook !== 'tat' ? HOOK_GIAY[CFG.hook] || 1.5 : 0));
     let toc = nguon / conLai; toc = toc < 1.15 ? 1 : Math.round(toc * 10) / 10;
     gon.forEach(d => doan.push({ ...d, toc, chu: '' }));
     if (CFG.ket) { doan.push({ cid: cuoi.id, a: ketA, b: ketA + ket, toc: 1, chu: '' }); doan.push({ loai: 'ts', giay: 3 }); }
     if (CFG.ketBat) doan.push({ loai: 'ket', giay: 2.2 });
-    S.doan = doan.filter(d => d.loai || d.b - d.a > 0.05); S.ts = null;
+    S.doan = doan.filter(d => d.loai || d.b - d.a > 0.05); S.ts = null; datHook();
     tt.textContent = `Xong: bỏ ${Math.max(0, Math.round(tongDur - nguon - moDau - ket))} giây đứng yên, tua x${toc} phần dọn → video ${tong().toFixed(1)} giây.`;
     veDoan(); TG.t = 0; await veKhung();
   } catch (e) { tt.textContent = 'Lỗi: ' + e.message; console.error(e); }
@@ -377,6 +390,7 @@ function tim(t) { let s = 0; for (let i = 0; i < S.doan.length; i++) { const d =
 function kieuChuyen(i) {
   if (i <= 0) return 'cat';
   const d = S.doan[i];
+  if (S.doan[i - 1].loai === 'hook') return 'cat';   // hook tự kết bằng đúng khung đầu clip → nối thẳng
   if (d.loai === 'ts') return CFG.chuyen === 'cat' ? 'cat' : 'flash';
   if (d.loai === 'ket') return CFG.chuyen === 'cat' ? 'cat' : 'mo';
   if (CFG.chuyen !== 'tu') return CFG.chuyen;
@@ -414,7 +428,11 @@ function hatPhim() { if (HAT) return HAT; const c = document.createElement('canv
 async function veNen(x, W, H, kq, cheDo) {
   const d = kq.d;
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = 'none'; x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
-  if (d.loai === 'ts' || d.loai === 'ket') { await chuanBiTS(); if (!S.ts) return; return d.loai === 'ts' ? veTS(x, W, H, kq.loc, d.giay) : veKet(x, W, H, kq.loc, d.giay); }
+  if (d.loai) {
+    if (cheDo === 'xem') S.clips.forEach(o => { if (!o.el.paused) o.el.pause(); });
+    await chuanBiTS(); if (!S.ts) return;
+    return d.loai === 'ts' ? veTS(x, W, H, kq.loc, d.giay) : d.loai === 'hook' ? veHook(x, W, H, kq.loc, d.giay) : veKet(x, W, H, kq.loc, d.giay);
+  }
   const c = clipCua(d.cid); if (!c) return;
   const tgt = d.a + srcOff(d, kq.loc), el = c.el;
   if (cheDo === 'xem') {
@@ -477,6 +495,53 @@ function veKet(x, W, H, loc, dai) {
   x.restore();
   if (CFG.lap) lapLanh(x, W, H, 0.1, loc, H * 0.25, H * 0.75, 14);
 }
+/* hook: khoe cảnh sạch rồi tua ngược (kq) | zoom giật vào cảnh bừa (chu) */
+function veHook(x, W, H, loc, dai) {
+  const u = W / 100, ts = S.ts, f = Math.floor(loc * 30);
+  x.save(); x.filter = LOC[CFG.loc][1];
+  if (CFG.hook === 'kq') {
+    const P1 = Math.min(1, dai * 0.56);
+    if (loc < P1) {
+      phu(x, ts.b, ts.b.width, ts.b.height, 0, 0, W, H, 1.12 - 0.08 * eo(loc / P1), ts.x2); x.restore();
+      if (CFG.lap !== false) lapLanh(x, W, H, 0, loc, H * 0.1, H * 0.9, 20);
+      nhanTS(x, W, H, 'KẾT QUẢ ✨', 4 * u, H * 0.06, 'left', 'rgba(16,185,129,.95)', clamp(loc / 0.15, 0, 1));
+    } else {   // tua ngược: nháy giữa sạch ↔ bừa, rung ngang, vạch quét kiểu băng video
+      const p = clamp((loc - P1) / (dai - P1), 0, 1), dx = (hash(f) - 0.5) * 3.2 * u * (1 - p * 0.6);
+      const nguon = p > 0.82 ? ts.a : (f % 3 === 0 ? ts.a : ts.b), xo = nguon === ts.a ? ts.x1 : ts.x2, z = 1.04 + 0.06 * (1 - p);
+      phu(x, nguon, nguon.width, nguon.height, dx, 0, W, H, z, xo);
+      if (p < 0.82 && nguon === ts.b) { x.globalAlpha = p; phu(x, ts.a, ts.a.width, ts.a.height, -dx, 0, W, H, z, ts.x1); x.globalAlpha = 1; }
+      x.restore();
+      const mo = 1 - Math.pow(p, 3);
+      x.fillStyle = `rgba(0,0,0,${0.22 * mo})`; x.fillRect(0, 0, W, H);
+      x.fillStyle = `rgba(255,255,255,${0.07 * mo})`; for (let y = (f * 3.1 * u) % (2 * u); y < H; y += 2 * u) x.fillRect(0, y, W, 0.45 * u);
+      const vy = (hash(f + 5) * H) | 0; x.fillStyle = `rgba(255,255,255,${0.25 * mo})`; x.fillRect(0, vy, W, 1.6 * u);   // vạch nhiễu chạy
+      x.save(); x.globalAlpha = mo; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 3 * u;
+      const nhip = 1 + 0.08 * Math.sin(loc * 30); x.font = `900 ${18 * u * nhip}px ${F()}`; x.fillText('⏪', W / 2, H * 0.52);
+      x.font = `800 ${5 * u}px ${F()}`; x.fillText('Tua lại lúc đầu…', W / 2, H * 0.52 + 14 * u);
+      x.textAlign = 'left'; x.font = `800 ${4.2 * u}px ui-monospace, Consolas, monospace`; x.fillStyle = '#fff'; x.fillText('◀◀ REW', 5 * u, H * 0.08);
+      x.restore();
+    }
+  } else {
+    const DAP = 0.12, e = loc < DAP ? eo(loc / DAP) : 1, sau = Math.max(0, loc - DAP), giam = loc < DAP ? 0 : Math.max(0, 1 - sau / 0.45);
+    const z = 1 + 0.3 * e + 0.03 * sau, dx = (hash(f) - 0.5) * 3 * u * giam, dy = (hash(f + 9) - 0.5) * 3 * u * giam;
+    phu(x, ts.a, ts.a.width, ts.a.height, dx, dy, W, H, z, ts.x1); x.restore();
+    if (loc >= DAP) { x.fillStyle = `rgba(255,255,255,${0.75 * Math.max(0, 1 - sau / 0.18)})`; x.fillRect(0, 0, W, H); }
+  }
+}
+function veChuHook(x, W, H, loc, dai) {   // chữ hook đóng dấu giữa màn hình
+  const u = W / 100, td = hookChu(); if (!td) return;
+  const vao = 0.05, p = clamp((loc - vao) / 0.2, 0, 1), sc = p <= 0 ? 0 : 1 + 0.7 * (1 - eo(p)), a = clamp(p * 3, 0, 1) * clamp((dai - loc) / 0.15, 0, 1);
+  if (a <= 0) return;
+  x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = `900 ${8.6 * u}px ${F()}`; const dong = ngat(x, td, W * 0.82).slice(0, 3), lh = 11.4 * u, y0 = H * 0.3 - (dong.length - 1) * lh / 2;
+  x.translate(W / 2, y0 + (dong.length - 1) * lh / 2); x.rotate(-0.045); x.scale(sc, sc); x.translate(-W / 2, -(y0 + (dong.length - 1) * lh / 2));
+  dong.forEach((s, i) => {
+    const w = x.measureText(s).width + 5 * u, y = y0 + i * lh;
+    x.fillStyle = CFG.mau; x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 2.5 * u; rr(x, W / 2 - w / 2, y - 5.3 * u, w, 10.6 * u, 2.2 * u); x.fill(); x.shadowBlur = 0;
+    x.fillStyle = mauChu(CFG.mau); x.fillText(s, W / 2, y + 0.4 * u);
+  });
+  x.restore();
+}
 const mauChu = hex => { const n = parseInt(String(hex).slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return (r * 0.299 + g * 0.587 + b * 0.114) > 150 ? '#111' : '#fff'; };
 
 /* chữ, nhãn, thanh tiến trình */
@@ -486,6 +551,8 @@ function veLop(x, W, H, t, kq) {
   if (CFG.vig) { const g = x.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.72); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.42)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
   if (CFG.hat) { const h = hatPhim(); x.save(); x.globalCompositeOperation = 'overlay'; const ox = Math.floor(hash(Math.floor(t * 24)) * 192), oy = Math.floor(hash(Math.floor(t * 24) + 3) * 192); x.translate(-ox, -oy); x.fillStyle = x.createPattern(h, 'repeat'); x.fillRect(0, 0, W + 192, H + 192); x.restore(); }
   const laClip = kq && !kq.d.loai;
+  if (kq && kq.d.loai === 'hook') veChuHook(x, W, H, kq.loc, kq.l);
+  t -= buHook();   // nhãn tập + tiêu đề tính từ lúc vào clip (sau hook)
   // nhãn series + tập (đầu video)
   if ((CFG.series || CFG.tap) && t < 3.8 && laClip) {
     const vao = eo(clamp(t / 0.4, 0, 1)), ra = clamp((3.8 - t) / 0.3, 0, 1), dx = (1 - vao) * -30 * u;
@@ -528,7 +595,7 @@ function veLop(x, W, H, t, kq) {
     }
   }
   if (CFG.kenh) { x.font = `700 ${3.2 * u}px ${F()}`; x.globalAlpha = 0.75; x.textAlign = 'right'; x.lineWidth = 0.6 * u; x.strokeStyle = 'rgba(0,0,0,.6)'; const k = CFG.kenh.startsWith('@') ? CFG.kenh : '@' + CFG.kenh; x.strokeText(k, W - 4 * u, H * 0.945); x.fillStyle = '#fff'; x.fillText(k, W - 4 * u, H * 0.945); x.globalAlpha = 1; }
-  if (CFG.thanh && T > 0) { x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(0, H - 0.7 * u, W, 0.7 * u); x.fillStyle = CFG.mau; x.fillRect(0, H - 0.7 * u, W * clamp(t / T, 0, 1), 0.7 * u); }
+  if (CFG.thanh && T > 0) { x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(0, H - 0.7 * u, W, 0.7 * u); x.fillStyle = CFG.mau; x.fillRect(0, H - 0.7 * u, W * clamp((t + buHook()) / T, 0, 1), 0.7 * u); }
   x.restore();
 }
 
@@ -598,7 +665,7 @@ function veDoan() {
   if (!S.doan.length) { o.innerHTML = '<p class="phu" style="margin:0">Chưa có đoạn nào — bấm 🪄 Tự dựng ở trên.</p>'; $('#so-doan').textContent = ''; capTom(); return; }
   o.innerHTML = S.doan.map((d, i) => {
     const nut = `<span class="hang" style="gap:4px"><button class="nut nho" data-len title="Lên">↑</button><button class="nut nho" data-xuong title="Xuống">↓</button>${d.loai ? '' : '<button class="nut nho" data-tach title="Tách đôi đoạn này">✂</button>'}<button class="nut nho do" data-xoa title="Bỏ đoạn">✕</button></span>`;
-    if (d.loai) return `<div class="doan dacbiet" data-i="${i}"><div class="bieu">${d.loai === 'ts' ? '🔀' : '🎬'}</div><div><div class="dau"><b>${d.loai === 'ts' ? 'Màn trước / sau' : 'Màn kết “Follow”'}</b>${nut}</div>
+    if (d.loai) return `<div class="doan dacbiet" data-i="${i}"><div class="bieu">${{ ts: '🔀', hook: '⚡', ket: '🎬' }[d.loai]}</div><div><div class="dau"><b>${{ ts: 'Màn trước / sau', hook: 'Hook đầu video', ket: 'Màn kết “Follow”' }[d.loai]}</b>${nut}</div>
       <div class="luoi"><label><span>Dài (giây)</span><input type="number" min="1" max="8" step="0.5" value="${d.giay}" data-f="giay"></label></div></div></div>`;
     const c = clipCua(d.cid), tocs = TOC.includes(d.toc) ? TOC : [...TOC, d.toc].sort((a, b) => a - b);
     return `<div class="doan" data-i="${i}"><img src="${c ? c.thumb : ''}" alt=""><div><div class="dau"><b>Đoạn ${i + 1} <span class="the-toc">${d.toc === 1 ? 'thường' : 'x' + d.toc}</span></b><small>${c ? esc(c.ten) : ''} · ra ${dodai(d).toFixed(1)}s</small>${nut}</div>
@@ -627,7 +694,7 @@ $('#ds-doan').onclick = e => {
   else if (b.hasAttribute('data-tach')) { const g = (d.a + d.b) / 2; S.doan.splice(i + 1, 0, { ...d, a: g, chu: '' }); d.b = g; }
   S.ts = null; dungXem(); veDoan(); veKhung();
 };
-$('#b-them').onclick = () => { const c = clipCua($('#chon-them').value); if (!c) return; const k = S.doan.findIndex(d => d.loai); const d = { cid: c.id, a: 0, b: c.dur, toc: c.dur > 20 ? 8 : 1, chu: '' }; if (k >= 0) S.doan.splice(k, 0, d); else S.doan.push(d); S.ts = null; veDoan(); veKhung(); };
+$('#b-them').onclick = () => { const c = clipCua($('#chon-them').value); if (!c) return; const k = S.doan.findIndex(d => d.loai === 'ts' || d.loai === 'ket'); const d = { cid: c.id, a: 0, b: c.dur, toc: c.dur > 20 ? 8 : 1, chu: '' }; if (k >= 0) S.doan.splice(k, 0, d); else S.doan.push(d); S.ts = null; if (!S.doan.some(z => z.loai === 'hook')) datHook(); veDoan(); veKhung(); };
 
 /* ---------- Âm thanh ---------- */
 async function taoNhac(kieu, dur, sr) {
@@ -663,6 +730,20 @@ function hieuUngAm(oc, v) {   // vút / ting / póc, tự tổng hợp
   const sr = oc.sampleRate, nb = oc.createBuffer(1, sr, sr), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
   const out = oc.createGain(); out.gain.value = v; out.connect(oc.destination);
   return {
+    bup(t) {   // dậm bass + tiếng tách khi chữ hook đóng dấu
+      const o = oc.createOscillator(), g = oc.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.3);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.95, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42); o.connect(g).connect(out); o.start(t); o.stop(t + 0.45);
+      const s = oc.createBufferSource(), f = oc.createBiquadFilter(), g2 = oc.createGain(); s.buffer = nb; f.type = 'highpass'; f.frequency.value = 2500;
+      g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.4, t + 0.003); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.07); s.connect(f).connect(g2).connect(out); s.start(t); s.stop(t + 0.1);
+    },
+    tua(t, d) {   // tiếng tua băng ngược: rè + cao độ lượn nhanh
+      const s = oc.createBufferSource(), f = oc.createBiquadFilter(), g = oc.createGain(); s.buffer = nb; s.loop = true; f.type = 'bandpass'; f.Q.value = 3;
+      for (let k = 0; k <= 12; k++) f.frequency.setValueAtTime(k % 2 ? 2600 + k * 120 : 900 + k * 60, t + d * k / 12);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.45, t + 0.05); g.gain.setValueAtTime(0.45, t + d - 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + d + 0.05);
+      const o = oc.createOscillator(), g2 = oc.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(900, t); o.frequency.exponentialRampToValueAtTime(140, t + d);
+      g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.05, t + 0.05); g2.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g2).connect(out); o.start(t); o.stop(t + d + 0.05);
+    },
     vut(t) { const s = oc.createBufferSource(), f = oc.createBiquadFilter(), g = oc.createGain(); s.buffer = nb; f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(3500, t + 0.28);
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.16); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38); s.connect(f).connect(g).connect(out); s.start(t); s.stop(t + 0.4); },
     ting(t) { [1568, 2093, 2637, 3136].forEach((hz, k) => { const o = oc.createOscillator(), g = oc.createGain(), tt = t + k * 0.07; o.type = 'sine'; o.frequency.value = hz; g.gain.setValueAtTime(0.0001, tt); g.gain.exponentialRampToValueAtTime(0.16, tt + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, tt + 1.1); o.connect(g).connect(out); o.start(tt); o.stop(tt + 1.2); }); },
@@ -713,9 +794,14 @@ async function lamTieng(T, sr) {
       if (m.i > 0 && k !== 'cat') hu.vut(Math.max(0, m.s - 0.12));
       if (m.d.loai === 'ts') hu.ting(m.s + (CFG.ts === 'quet' ? 0.9 : 0.3));
       if (m.d.loai === 'ket') hu.ting(m.s + 0.1);
+      if (m.d.loai === 'hook') {
+        hu.bup(m.s + 0.06);
+        if (CFG.hook === 'kq') { const P1 = Math.min(1, m.d.giay * 0.56); hu.ting(m.s + 0.15); hu.tua(m.s + P1, m.d.giay - P1); }
+        else hu.vut(m.s);
+      }
       if (!m.d.loai && m.d.chu) hu.poc(m.s + 0.02);
     });
-    if (tieuDe()) hu.poc(0.03);
+    if (tieuDe()) hu.poc(buHook() + 0.03);
   }
   try { giaiMa.close(); } catch (e) {}
   return oc.startRendering();
@@ -825,6 +911,10 @@ const sel = (id, k) => { const e = $(id); e.onchange = () => { CFG[k] = e.value;
 [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu']].forEach(a => chu(...a));
 [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so']].forEach(a => keo(...a));
 sel('#o-chuyen', 'chuyen'); sel('#o-ts', 'ts');
+$('#o-hook').onchange = e => { CFG.hook = e.target.value; luu(); dungXem(); datHook(); veDoan(); TG.t = 0.5; veKhung(); };
+$('#o-hookchu').oninput = e => { CFG.hookChu = nfc(e.target.value.trim()); luu(); if (buHook()) { TG.t = 0.5; veLai(); } };
+$('#goi-hook').innerHTML = HOOKCHU.map(t => `<button>${esc(t)}</button>`).join('');
+$('#goi-hook').onclick = e => { const b = e.target.closest('button'); if (!b) return; CFG.hookChu = nfc(b.textContent); $('#o-hookchu').value = CFG.hookChu; luu(); if (buHook()) { TG.t = 0.5; veKhung(); } };
 $('#o-mau').oninput = e => { CFG.mau = e.target.value; luu(); veMau(); veLai(); };
 function veMau() { $('#mau-nhanh').innerHTML = MAU_NHANH.map(m => `<button style="background:${m}" data-m="${m}" class="${CFG.mau === m ? 'on' : ''}" title="${m}"></button>`).join(''); $('#o-mau').value = CFG.mau; }
 $('#mau-nhanh').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; CFG.mau = b.dataset.m; luu(); veMau(); veLai(); };
@@ -833,7 +923,7 @@ function napO() {   // đổ cài đặt lên giao diện
   [['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-ketbat', 'ketBat']].forEach(([id, k]) => $(id).checked = !!CFG[k]);
   [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu']].forEach(([id, k]) => $(id).value = CFG[k] ?? '');
   [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so']].forEach(([id, k, so]) => { $(id).value = CFG[k]; $(so).textContent = CFG[k] + '%'; });
-  $('#o-chuyen').value = CFG.chuyen; $('#o-ts').value = CFG.ts;
+  $('#o-chuyen').value = CFG.chuyen; $('#o-ts').value = CFG.ts; $('#o-hook').value = CFG.hook; $('#o-hookchu').value = CFG.hookChu || '';
   chips($('#dai'), { 15: '15 giây', 30: '30 giây', 45: '45 giây', 60: '60 giây', 90: '90 giây' }, 'dai');
   chips($('#loc'), LOC, 'loc', veLai);
   chips($('#font'), FONTS, 'font', async () => { await napFont(); veLai(); });
