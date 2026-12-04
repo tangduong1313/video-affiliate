@@ -108,7 +108,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v2.9 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v3.0 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -245,7 +245,7 @@ const PHONG = {
   chill: { ten: '🌿 Chill nhẹ nhàng', mo: 'Mờ dần, màu ấm, nhạc nhẹ, hạt phim', dat: { font: 'Be Vietnam Pro', mau: '#f4b183', loc: 'am', chuyen: 'tu', dsChuyen: ['mo', 'ro', 'lau', 'zoom'], ts: 'quet', nhac: 'nhe', amNhac: 60, amGoc: 70, vig: true, hat: true, kb: true, ramp: true, lap: true, badge: true, thanh: false, amHu: 55 } },
   dama: { ten: '✨ Đã mắt (satisfying)', mo: 'Trắng sạch, zoom + loé sáng, tiếng lau chà rõ', dat: { font: 'Nunito', mau: '#38bdf8', loc: 'trang', chuyen: 'tu', dsChuyen: ['lau', 'zoom', 'tron', 'flash'], ts: 'quet', nhac: 'nhe', amNhac: 40, amGoc: 95, vig: false, hat: false, kb: true, ramp: true, lap: true, badge: true, thanh: true, amHu: 70 } },
   soi: { ten: '⚡ Sôi động', mo: 'Lướt nhanh, chữ tròn to, nhạc mạnh', dat: { font: 'Baloo 2', mau: '#facc15', loc: 'sang', chuyen: 'tu', dsChuyen: ['truot', 'glitch', 'xoay', 'flash', 'zoom'], ts: 'chia', nhac: 'soi', amNhac: 70, amGoc: 75, vig: false, hat: false, kb: true, ramp: true, lap: true, badge: true, thanh: true, amHu: 80 } },
-  trangnghiem: { ten: '🙏 Trang nghiêm', mo: 'Chậm rãi, màu trầm, không lấp lánh — hợp thiện nguyện, nghĩa trang', dat: { font: 'Be Vietnam Pro', mau: '#d6b46a', loc: 'dienanh', chuyen: 'tu', dsChuyen: ['mo', 'ro', 'mo'], ts: 'quet', nhac: 'nhe', amNhac: 45, amGoc: 80, vig: true, hat: false, kb: true, ramp: true, lap: false, badge: true, thanh: true, amHu: 30 } },
+  trangnghiem: { ten: '🙏 Trang nghiêm', mo: 'Chậm rãi, màu trầm, không lấp lánh — hợp thiện nguyện, nghĩa trang', dat: { font: 'Be Vietnam Pro', mau: '#d6b46a', loc: 'dienanh', chuyen: 'tu', dsChuyen: ['mo', 'ro', 'mo'], ts: 'quet', nhac: 'tram', amNhac: 70, amGoc: 80, vig: true, hat: false, kb: true, ramp: true, lap: false, badge: false, thanh: true, amHu: 30 } },
   toigian: { ten: '◻ Tối giản', mo: 'Cắt gọn, ít chữ, màu gốc', dat: { font: 'Be Vietnam Pro', mau: '#e5e7eb', loc: 'goc', chuyen: 'tu', dsChuyen: ['cat', 'mo'], ts: 'chia', nhac: 'nhe', amNhac: 50, amGoc: 85, vig: false, hat: false, kb: false, ramp: true, lap: false, badge: false, thanh: false, amHu: 35 } }
 };
 const CHUYEN = { tu: 'Tự theo phong cách', tron2: '🎲 Trộn tất cả kiểu', lau: '🧽 Lau kính (vệt sáng chéo)', tron: '⭕ Mở tròn', xoay: '🌀 Xoay + zoom', ro: '🌅 Loé nắng (light leak)', glitch: '📺 Nhiễu sóng', lat: '🔄 Lật thẻ', mo: 'Mờ dần', flash: 'Loé sáng', zoom: 'Zoom', truot: 'Lướt nhanh', cat: 'Cắt thẳng' };
@@ -254,7 +254,7 @@ const TR = { mo: 0.45, flash: 0.32, zoom: 0.36, truot: 0.3, cat: 0, lau: 0.5, tr
 const FONTS = { 'Be Vietnam Pro': 'Hiện đại', 'Nunito': 'Mềm mại', 'Baloo 2': 'Tròn dễ thương' };
 const MAU_NHANH = ['#22c3a6', '#38bdf8', '#f4b183', '#facc15', '#f472b6', '#a78bfa', '#e5e7eb'];
 const LOC = { goc: ['Gốc', 'none'], sang: ['Sáng trong', 'brightness(1.08) contrast(1.06) saturate(1.12)'], trang: ['Trắng sạch', 'brightness(1.14) contrast(1.04) saturate(.92)'], am: ['Ấm áp', 'brightness(1.05) sepia(.14) saturate(1.18)'], dienanh: ['Điện ảnh', 'contrast(1.16) saturate(.86) brightness(.98)'] };
-const NHAC = { nhe: 'Chill nhẹ', soi: 'Sôi động', file: 'File của anh', tat: 'Không nhạc' };
+const NHAC = { tram: 'Trầm lắng', nhe: 'Chill nhẹ', soi: 'Sôi động', file: 'File của anh', tat: 'Không nhạc' };
 /* kho câu hook theo chủ đề — "cuaanh" là câu anh tự lưu (localStorage) */
 const KHO_HOOK = {
   chung: { ten: '✨ Chung', ds: ['Từ bãi chiến trường thành thế này 😳', '3 tháng chưa dọn 😱', 'Xem tới cuối nha 👀', 'Đoán xem mất bao lâu? ⏱', 'Phòng bừa nhất từng gặp 🫣', 'Kết quả cuối làm mình bất ngờ ✨', 'Ai xem cũng thấy đã mắt 😌', 'Không tin nổi là cùng 1 chỗ 🤯', 'Dọn xong muốn khóc luôn 🥹', 'Chỉ cần 1 buổi chiều thôi ⏳'] },
@@ -288,6 +288,9 @@ const KHO_RIENG = 'ddv-hook-rieng';
 const hookRieng = () => { try { return JSON.parse(nho.lay(KHO_RIENG) || '[]'); } catch (e) { return []; } };
 const dsHook = k => k === 'cuaanh' ? hookRieng() : (KHO_HOOK[k] || KHO_HOOK.chung).ds;
 const HOOK_GIAY = { kq: 1.8, chu: 1.3, nhanh: 1.7, chia: 1.9 }, NHIP_HOOK = 0.27;
+const TN = () => CFG.phong === 'trangnghiem';   // phong cách trang nghiêm: bớt hiệu ứng vui, nhãn không lấp lánh
+const hookGiay = () => CFG.hook === 'kq' && TN() ? 2.6 : HOOK_GIAY[CFG.hook] || 1.5;
+const nhanSau = () => TN() ? 'SAU' : 'SAU ✨';
 const TIEUDE = ['Dọn căn phòng bừa nhất từ trước tới giờ 😳', 'Trước và sau khi dọn — khác hẳn luôn ✨', 'Cuối tuần dọn nhà cùng mình 🧹', 'Biến hoá căn bếp trong 1 buổi 🍳', 'Dọn tủ quần áo chill chill 👕', 'Xem dọn dẹp cho đã mắt 😌'];
 
 /* ---------- Trạng thái ---------- */
@@ -316,7 +319,7 @@ const hookChu = () => nfc(CFG.hookChu || dsHook(CFG.chuDe).find(t => !(CFG.daDun
 const buHook = () => S.doan[0] && S.doan[0].loai === 'hook' ? dodai(S.doan[0]) : 0;   // giây hook trước clip đầu
 function datHook() {   // thêm / bỏ / đổi đoạn hook ở đầu danh sách theo cài đặt
   S.doan = S.doan.filter(d => d.loai !== 'hook');
-  if (CFG.hook !== 'tat' && S.doan.some(d => !d.loai)) S.doan.unshift({ loai: 'hook', giay: HOOK_GIAY[CFG.hook] || 1.5 });
+  if (CFG.hook !== 'tat' && S.doan.some(d => !d.loai)) S.doan.unshift({ loai: 'hook', giay: hookGiay() });
 }
 
 /* ---------- Tiện ích video ---------- */
@@ -443,7 +446,7 @@ async function tuDung() {
     }
     // gộp đoạn quá ngắn vào đoạn kề (để chuyển cảnh không dồn dập)
     const gon = []; giua.forEach(d => { const p = gon[gon.length - 1]; if (p && p.cid === d.cid && d.a - p.b < 1.2) p.b = d.b; else gon.push({ ...d }); });
-    const nguon = gon.reduce((s, d) => s + d.b - d.a, 0), conLai = Math.max(3, T - moDau - ket - (CFG.ket ? 3 : 0) - (CFG.ketBat ? 2 : 0) - (CFG.hook !== 'tat' ? HOOK_GIAY[CFG.hook] || 1.5 : 0));
+    const nguon = gon.reduce((s, d) => s + d.b - d.a, 0), conLai = Math.max(3, T - moDau - ket - (CFG.ket ? 3 : 0) - (CFG.ketBat ? 2 : 0) - (CFG.hook !== 'tat' ? hookGiay() : 0));
     let toc = nguon / conLai; toc = toc < 1.15 ? 1 : Math.round(toc * 10) / 10;
     gon.forEach(d => doan.push({ ...d, toc, chu: '' }));
     if (CFG.ket) { doan.push({ cid: cuoi.id, a: ketA, b: ketA + ket, toc: 1, chu: '' }); doan.push({ loai: 'ts', giay: 3 }); }
@@ -555,7 +558,7 @@ function veTS(x, W, H, loc, dai) {
       x.fillStyle = '#111'; x.font = `900 ${4 * u}px ${F()}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('◀ ▶', lx, H * 0.5 + 0.2 * u);
     }
     nhanTS(x, W, H, 'TRƯỚC', W - 4 * u, 6 * u, 'right', 'rgba(239,68,68,.92)', clamp(1 - p * 1.6, 0, 1));
-    nhanTS(x, W, H, 'SAU ✨', 4 * u, 6 * u, 'left', 'rgba(16,185,129,.95)', clamp((p - 0.4) * 3, 0, 1));
+    nhanTS(x, W, H, nhanSau(), 4 * u, 6 * u, 'left', 'rgba(16,185,129,.95)', clamp((p - 0.4) * 3, 0, 1));
     if (CFG.lap && p > 0.2) lapLanh(x, W, H, 0.6, loc, H * 0.08, H * 0.92, 22);
   } else {
     const hai = H / 2, z = 1 + 0.04 * Math.min(1, loc / dai), vao = eo(clamp((loc - 0.2) / 0.5, 0, 1));
@@ -564,7 +567,7 @@ function veTS(x, W, H, loc, dai) {
     x.restore();
     x.fillStyle = '#fff'; x.fillRect(0, hai - 0.4 * u, W, 0.8 * u);
     nhanTS(x, W, H, 'TRƯỚC', 4 * u, 5 * u, 'left', 'rgba(239,68,68,.92)', 1);
-    nhanTS(x, W, H, 'SAU ✨', 4 * u, hai + 5 * u, 'left', 'rgba(16,185,129,.95)', vao);
+    nhanTS(x, W, H, nhanSau(), 4 * u, hai + 5 * u, 'left', 'rgba(16,185,129,.95)', vao);
     if (CFG.lap && vao > 0.3) lapLanh(x, W, H, 0.5, loc, hai + 4 * u, H - 4 * u, 16);
   }
 }
@@ -595,7 +598,20 @@ function veKet(x, W, H, loc, dai) {
 function veHook(x, W, H, loc, dai) {
   const u = W / 100, ts = S.ts, f = Math.floor(loc * 30);
   x.save(); x.filter = LOC[CFG.loc][1];
-  if (CFG.hook === 'kq') {
+  if (CFG.hook === 'kq' && TN()) {   // trang nghiêm: khoe cảnh đã dọn, rồi hoà chậm về cảnh lúc đầu (không tua băng, không lấp lánh)
+    const P1 = Math.min(1.2, dai * 0.5);
+    if (loc < P1) {
+      phu(x, ts.b, ts.b.width, ts.b.height, 0, 0, W, H, 1.1 - 0.06 * eo(loc / P1), ts.x2); x.restore();
+      nhanTS(x, W, H, 'SAU KHI DỌN', 4 * u, H * 0.06, 'left', 'rgba(15,118,88,.92)', clamp(loc / 0.3, 0, 1));
+    } else {
+      const p = clamp((loc - P1) / (dai - P1), 0, 1), e = eio(clamp(p / 0.7, 0, 1));
+      phu(x, ts.b, ts.b.width, ts.b.height, 0, 0, W, H, 1.04, ts.x2);
+      x.globalAlpha = e; phu(x, ts.a, ts.a.width, ts.a.height, 0, 0, W, H, 1.04 + 0.03 * p, ts.x1); x.globalAlpha = 1; x.restore();
+      x.fillStyle = `rgba(0,0,0,${0.3 * Math.sin(clamp(p / 0.7, 0, 1) * Math.PI)})`; x.fillRect(0, 0, W, H);
+      nhanTS(x, W, H, 'TRƯỚC KHI DỌN', 4 * u, H * 0.06, 'left', 'rgba(120,53,15,.9)', e);
+      x.save(); x.globalAlpha = e; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `italic 700 ${4.8 * u}px ${F()}`; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 3 * u; x.fillText('Lúc chúng tôi mới đến…', W / 2, H * 0.62); x.restore();
+    }
+  } else if (CFG.hook === 'kq') {
     const P1 = Math.min(1, dai * 0.56);
     if (loc < P1) {
       phu(x, ts.b, ts.b.width, ts.b.height, 0, 0, W, H, 1.12 - 0.08 * eo(loc / P1), ts.x2); x.restore();
@@ -624,7 +640,7 @@ function veHook(x, W, H, loc, dai) {
     phu(x, nhip[i].cv, nhip[i].cv.width, nhip[i].cv.height, (hash(f) - 0.5) * rung, (hash(f + 3) - 0.5) * rung, W, H, z, nhip[i].x); x.restore();
     x.fillStyle = `rgba(255,255,255,${0.6 * Math.max(0, 1 - lb / 0.1)})`; x.fillRect(0, 0, W, H);
     if (i === 0) nhanTS(x, W, H, 'TRƯỚC', 4 * u, H * 0.06, 'left', 'rgba(239,68,68,.92)', 1);
-    else if (cu) { nhanTS(x, W, H, 'SAU ✨', 4 * u, H * 0.06, 'left', 'rgba(16,185,129,.95)', clamp(lb / 0.1, 0, 1)); if (CFG.lap !== false) lapLanh(x, W, H, i * BT, loc, H * 0.1, H * 0.9, 18); }
+    else if (cu) { nhanTS(x, W, H, nhanSau(), 4 * u, H * 0.06, 'left', 'rgba(16,185,129,.95)', clamp(lb / 0.1, 0, 1)); if (CFG.lap !== false) lapLanh(x, W, H, i * BT, loc, H * 0.1, H * 0.9, 18); }
     else nhanTS(x, W, H, 'ĐANG DỌN…', 4 * u, H * 0.06, 'left', 'rgba(0,0,0,.55)', 1);
     for (let k = 0; k < n; k++) { x.fillStyle = k <= i ? CFG.mau : 'rgba(255,255,255,.45)'; x.beginPath(); x.arc(W / 2 + (k - (n - 1) / 2) * 4 * u, H * 0.9, (k === i ? 1.2 : 0.8) * u, 0, Math.PI * 2); x.fill(); }
   } else if (CFG.hook === 'chia') {   // chia đôi: dưới che mờ + dấu "?", tới giữa thì lau lộ cảnh sạch
@@ -637,7 +653,7 @@ function veHook(x, W, H, loc, dai) {
     if (p > 0 && p < 1) { x.save(); x.fillStyle = '#fff'; x.shadowColor = 'rgba(255,255,255,.9)'; x.shadowBlur = 4 * u; x.fillRect(W * p - 0.5 * u, hai, u, hai); x.restore(); }
     const hoi = 1 - p; if (hoi > 0) { x.save(); x.globalAlpha = hoi; x.textAlign = 'center'; x.textBaseline = 'middle'; const nh = 1 + 0.1 * Math.sin(loc * 16); x.font = `900 ${30 * u * nh}px ${F()}`; x.fillStyle = CFG.mau; x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3 * u; x.fillText('?', W / 2, hai + hai / 2); x.font = `800 ${4.6 * u}px ${F()}`; x.fillStyle = '#fff'; x.fillText('Sau khi dọn sẽ ra sao…', W / 2, hai + hai / 2 + 18 * u); x.restore(); }
     nhanTS(x, W, H, 'TRƯỚC', 4 * u, hai - 13 * u, 'left', 'rgba(239,68,68,.92)', 1);
-    nhanTS(x, W, H, 'SAU ✨', 4 * u, hai + 4 * u, 'left', 'rgba(16,185,129,.95)', clamp((p - 0.3) * 3, 0, 1));
+    nhanTS(x, W, H, nhanSau(), 4 * u, hai + 4 * u, 'left', 'rgba(16,185,129,.95)', clamp((p - 0.3) * 3, 0, 1));
     if (CFG.lap !== false && p > 0.2) lapLanh(x, W, H, REV + 0.2, loc, hai + 4 * u, H - 4 * u, 14);
   } else {
     const DAP = 0.12, e = loc < DAP ? eo(loc / DAP) : 1, sau = Math.max(0, loc - DAP), giam = loc < DAP ? 0 : Math.max(0, 1 - sau / 0.45);
@@ -1031,7 +1047,17 @@ async function taoNhac(kieu, dur, sr) {
   const env = (g, t, a, v, r) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + r); };
   const kick = t => { const o = oc.createOscillator(), g = oc.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14); env(g, t, 0.004, 0.9, 0.3); o.connect(g).connect(out); o.start(t); o.stop(t + 0.4); };
   const nhieu = (t, loai, f, v, r) => { const s = oc.createBufferSource(); s.buffer = nb; const fl = oc.createBiquadFilter(); fl.type = loai; fl.frequency.value = f; const g = oc.createGain(); env(g, t, 0.002, v, r); s.connect(fl).connect(g).connect(out); s.start(t); s.stop(t + r + 0.05); };
-  const not = (t, f, ks, v, a, r, loc) => { const o = oc.createOscillator(), g = oc.createGain(), fl = oc.createBiquadFilter(); o.type = ks; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = loc; env(g, t, a, v, r); o.connect(fl).connect(g).connect(out); o.start(t); o.stop(t + a + r + 0.05); };
+  const not = (t, f, ks, v, a, r, loc) => { const o = oc.createOscillator(), g = oc.createGain(), fl = oc.createBiquadFilter(); o.type = ks; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = loc; env(g, t, a, v, r); o.connect(fl).connect(g).connect(out); o.start(t); o.stop(t + a + r + 0.05); return g; };
+  if (kieu === 'tram') {   // trầm lắng: không trống, hợp âm thứ ngân dài, vài nốt ngũ cung có tiếng vọng
+    const dl = oc.createDelay(1), fb = oc.createGain(), wet = oc.createGain(); dl.delayTime.value = 0.46; fb.gain.value = 0.4; wet.gain.value = 0.55; dl.connect(fb).connect(dl); dl.connect(wet).connect(out);
+    const hop = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], ngu5 = [69, 72, 74, 76, 79, 81];
+    for (let i = 0; i <= dur; i++) {   // 1 phách = 1 giây (60 bpm)
+      const t = i, ch = hop[Math.floor(i / 4) % hop.length];
+      if (i % 4 === 0) { ch.forEach((m, k) => not(t + k * 0.06, hz(m), 'triangle', 0.085, 1.2, 4.6, 1300)); not(t, hz(ch[0] - 24), 'sine', 0.32, 0.9, 4.8, 400); }
+      if (i % 2 === 1 || i % 8 === 6) { const m = ngu5[Math.floor(hash(i * 3.7) * ngu5.length)]; not(t + (i % 4 === 3 ? 0.5 : 0), hz(m), 'sine', 0.13, 0.01, 2.2, 3000).connect(dl); }
+    }
+    return oc.startRendering();
+  }
   for (let i = 0; i * b <= dur; i++) {
     const t = i * b, ch = prog[Math.floor(i / 4) % prog.length];
     if (kieu === 'nhe') {
@@ -1060,6 +1086,10 @@ function hieuUngAm(oc, v) {   // vút / ting / póc, tự tổng hợp
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.95, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42); o.connect(g).connect(out); o.start(t); o.stop(t + 0.45);
       const s = oc.createBufferSource(), f = oc.createBiquadFilter(), g2 = oc.createGain(); s.buffer = nb; f.type = 'highpass'; f.frequency.value = 2500;
       g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.4, t + 0.003); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.07); s.connect(f).connect(g2).connect(out); s.start(t); s.stop(t + 0.1);
+    },
+    chuong(t) {   // tiếng chuông ngân nhẹ (trang nghiêm)
+      [[1, 0.42, 3.4], [2.76, 0.12, 1.6], [5.4, 0.05, 0.8], [0.5, 0.22, 3.8]].forEach(([k, v, r]) => { const o = oc.createOscillator(), g = oc.createGain(); o.type = 'sine'; o.frequency.value = 392 * k;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + r); o.connect(g).connect(out); o.start(t); o.stop(t + r + 0.05); });
     },
     tach(t) {   // tiếng gõ phím
       const s = oc.createBufferSource(), f = oc.createBiquadFilter(), g = oc.createGain(); s.buffer = nb; f.type = 'bandpass'; f.frequency.value = 3200 + Math.random() * 1500; f.Q.value = 2;
@@ -1125,9 +1155,10 @@ async function lamTieng(T, sr) {
     const hu = hieuUngAm(oc, CFG.amHu / 100 * 0.9);
     mocDoan().forEach(m => {
       const k = kieuChuyen(m.i);
-      if (m.i > 0 && k !== 'cat') hu.vut(Math.max(0, m.s - 0.12));
-      if (m.d.loai === 'ts') hu.ting(m.s + (CFG.ts === 'quet' ? 0.9 : 0.3));
-      if (m.d.loai === 'ket') hu.ting(m.s + 0.1);
+      const tn = TN(), sang = tn ? hu.chuong : hu.ting;   // trang nghiêm: không tiếng vút, chuông thay tiếng ting
+      if (m.i > 0 && k !== 'cat' && !tn) hu.vut(Math.max(0, m.s - 0.12));
+      if (m.d.loai === 'ts') sang(m.s + (CFG.ts === 'quet' ? 0.9 : 0.3));
+      if (m.d.loai === 'ket') sang(m.s + 0.1);
       if (m.d.loai === 'hook') {
         const kc = CFG.kieuChu || 'dau', td = hookChu();
         if (kc === 'go') { const b = thoiGo(td, m.d.giay); [...td].forEach((ch, k) => { if (ch.trim() && k % 2 === 0) hu.tach(m.s + 0.05 + k * b); }); }
@@ -1137,10 +1168,11 @@ async function lamTieng(T, sr) {
         else hu.bup(m.s + 0.06);
         if (CFG.hook === 'nhanh') { const n = 2 + ((S.ts && S.ts.giua) || []).length; for (let k = 0; k < n; k++) hu.bup(m.s + k * NHIP_HOOK); hu.ting(m.s + (n - 1) * NHIP_HOOK + 0.05); }
         else if (CFG.hook === 'chia') hu.ting(m.s + 0.9);
+        else if (CFG.hook === 'kq' && tn) hu.chuong(m.s + 0.1);
         else if (CFG.hook === 'kq') { const P1 = Math.min(1, m.d.giay * 0.56); hu.ting(m.s + 0.15); hu.tua(m.s + P1, m.d.giay - P1); }
         else hu.vut(m.s);
       }
-      if (!m.d.loai && m.d.chu) hu.poc(m.s + 0.02);
+      if (!m.d.loai && m.d.chu && !tn) hu.poc(m.s + 0.02);
     });
     if (tieuDe()) hu.poc(buHook() + 0.03);
   }
@@ -1230,7 +1262,7 @@ async function anhBia() {
   if (ten) { x.font = `900 ${8 * u}px ${F()}`; ngat(x, ten, W * 0.86).slice(0, 2).forEach((s, i) => { x.lineWidth = 1.8 * u; x.lineJoin = 'round'; x.strokeStyle = 'rgba(0,0,0,.85)'; x.strokeText(s, W / 2, H / 2 + 12 * u + i * 9.6 * u); x.fillStyle = '#fff'; x.fillText(s, W / 2, H / 2 + 12 * u + i * 9.6 * u); }); }
   if (CFG.series) { x.font = `800 ${4.6 * u}px ${F()}`; const s = nfc(CFG.series), ws = x.measureText(s).width + 7 * u; x.fillStyle = 'rgba(0,0,0,.5)'; rr(x, (W - ws) / 2, 5 * u, ws, 9 * u, 4.5 * u); x.fill(); x.fillStyle = '#fff'; x.fillText(s, W / 2, 9.7 * u); }
   nhanTS(x, W, H, 'TRƯỚC', 4 * u, 18 * u, 'left', 'rgba(239,68,68,.92)', 1);
-  nhanTS(x, W, H, 'SAU ✨', 4 * u, H - 13 * u, 'left', 'rgba(16,185,129,.95)', 1);
+  nhanTS(x, W, H, nhanSau(), 4 * u, H - 13 * u, 'left', 'rgba(16,185,129,.95)', 1);
   const url = cv.toDataURL('image/jpeg', 0.92);
   $('#kq').insertAdjacentHTML('afterbegin', `<div><img src="${url}" alt="Ảnh bìa"><div class="hang" style="margin-top:6px"><a class="nut nho chinh" href="${url}" download="${tenTep('jpg')}">⬇ Tải ảnh bìa</a></div></div>`);
 }
