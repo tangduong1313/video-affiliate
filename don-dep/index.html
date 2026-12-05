@@ -136,6 +136,49 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 .o-the .loi{display:block;margin-top:2px;color:#c4b5fd;font-size:12px}
 .cap-the{margin-top:8px;padding:10px;border:1px solid var(--vien);border-radius:12px;background:var(--the2);font-size:13.5px;white-space:pre-wrap;line-height:1.5}
 .cap-the .hash{color:#7dd3fc}
+/* bố cục mới: 4 bước + thẻ gập mở */
+.top{flex-wrap:wrap;row-gap:8px}
+.buoc-nav{display:flex;gap:4px;background:var(--the2);border:1px solid var(--vien);border-radius:999px;padding:3px}
+.buoc-nav a{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;color:var(--mo);text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap}
+.buoc-nav a i{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--the);border:1px solid var(--vien);font-style:normal;font-size:11px;font-weight:800}
+.buoc-nav a.dang{background:rgba(34,195,166,.14);color:var(--chu)}
+.buoc-nav a.xong i{background:var(--nhan);border-color:var(--nhan);color:#062b25}
+@media (max-width:640px){.buoc-nav{order:3;width:100%;gap:2px}.buoc-nav a{flex:1;min-width:0;justify-content:center;padding:5px 3px;font-size:12px;gap:3px}.buoc-nav a i{width:17px;height:17px;font-size:10px}.top .ve{padding:4px 8px}}
+.khoi.buoc{padding:18px;scroll-margin-top:110px}
+.buoc-dau{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.buoc-dau h3{margin:0;font-size:18px}
+.buoc-dau .so{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--nhan);color:#062b25;font-size:14px;font-weight:800;flex:none;align-self:center}
+.buoc-dau small{color:var(--mo);font-size:12.5px}
+details.nhom{border:1px solid var(--vien);border-radius:12px;background:var(--the2);margin-top:10px}
+details.nhom>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700;font-size:15px;user-select:none}
+details.nhom>summary::-webkit-details-marker{display:none}
+details.nhom>summary small{color:var(--mo);font-weight:400;font-size:12.5px;flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.nhom>summary::after{content:"›";font-size:20px;line-height:1;color:var(--mo);transition:transform .2s}
+details.nhom[open]>summary::after{transform:rotate(90deg)}
+details.nhom[open]>summary{border-bottom:1px solid var(--vien)}
+.nhom-nd{padding:4px 14px 14px}
+.nhom-nd h4:first-child{margin-top:8px}
+details.nho-gon{margin-top:10px}
+details.nho-gon .suatay{margin:0;border:0;background:none;padding:10px 12px}
+.series-thanh{padding:10px;border:1px dashed var(--vien);border-radius:12px;margin-bottom:6px}
+.dung-hang{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.nhan-nho{font-size:13px;color:var(--mo)}
+.thanh-day{display:none}
+main>div{min-width:0}
+details.nhom>summary span{flex:none}
+details.nhom>summary small{min-width:0}
+@media (max-width:860px){
+  .khung{height:min(60vh,calc((100vw - 32px) * 16 / 9));width:auto;max-width:100%;margin:0 auto}
+  .trai .dk,.trai .tl,.trai details{max-width:100%}
+  html,body{overflow-x:hidden}
+}
+@media (max-width:520px){details.nhom>summary small{display:none}}
+@media (max-width:860px){
+  .thanh-day{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(15,17,21,.94);backdrop-filter:blur(8px);border-top:1px solid var(--vien)}
+  .thanh-day .nut{flex:1;padding:11px 8px}
+  body{padding-bottom:76px}
+  #bao{bottom:86px}
+}
 .dk{display:flex;gap:8px;align-items:center;margin-top:10px}
 .dk .tg{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mo);white-space:nowrap}
 .tom{font-size:13px;color:var(--mo);margin-top:6px;text-align:center}
@@ -178,41 +221,44 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.7 · làm series TikTok · miễn phí</small></div></div>
-  <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.8 · làm series TikTok · miễn phí</small></div></div>
+  <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
+  <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
 
 <main>
   <div class="trai">
-    <div class="khung"><canvas id="cv" width="360" height="640"></canvas><div class="trong" id="trong">Thả video thô vào bên phải,<br>bấm <b>🪄 Tự dựng</b> là có bản nháp.</div></div>
+    <div class="khung"><canvas id="cv" width="360" height="640"></canvas><div class="trong" id="trong"><span>🎬<br>Thả video ở <b>bước 2</b><br>là app tự dựng bản nháp ở đây</span></div></div>
     <div class="dk"><button class="nut nho" id="b-phat">▶</button><input type="range" id="tua" min="0" max="1" step="0.01" value="0"><span class="tg" id="tg">0:00 / 0:00</span></div>
     <div class="tl" id="tl" hidden>
       <div class="tl-bar"><b style="color:var(--chu)">🎞 Dòng thời gian</b><span style="flex:1"></span><button class="nut nho" id="tl-nho" title="Thu nhỏ">－</button><button class="nut nho" id="tl-vua" title="Vừa khung">Vừa</button><button class="nut nho" id="tl-to" title="Phóng to">＋</button></div>
       <div class="tl-cuon" id="tl-cuon"><div class="tl-noi" id="tl-noi"></div></div>
       <div class="tl-sua" id="tl-sua"><small>Chạm 1 đoạn để sửa nhanh · kéo mép trắng để cắt (tự hít vào nhịp nhạc) · giữ rồi kéo để đổi chỗ · chạm thước trên cùng để tua</small></div>
     </div>
+    <details class="nhom nho-gon" id="suatay-mo" data-nho="suatay"><summary><span>✋ Sửa tay trên video</span><small>kéo chữ, kéo / phóng hình</small></summary>
     <div class="suatay" id="suatay">
       <div class="hang" style="justify-content:space-between"><b id="st-ten">✋ Sửa tay trên video</b><span class="hang" style="gap:4px"><button class="nut nho" id="st-nho" title="Nhỏ lại">－</button><button class="nut nho" id="st-to" title="To lên">＋</button><button class="nut nho" id="st-sua" title="Sửa nội dung chữ">✏️ Sửa chữ</button><button class="nut nho" id="st-ve" title="Về chỗ cũ">↺</button></span></div>
       <small id="st-hd">Dừng video ở chỗ cần sửa → <b>kéo chữ</b> để dời chỗ, <b>kéo hình</b> để dời khung (bấm ＋ để phóng to hình trước), bấm 2 lần vào chữ để sửa nội dung. Lăn chuột = to / nhỏ.</small>
       <div class="hang" style="margin-top:6px"><button class="nut nho" id="st-them">＋ Thêm chữ vào đoạn đang xem</button></div>
       <label class="c" style="margin-top:6px;font-size:13px"><input type="checkbox" id="o-hienvung"> 📱 Hiện vùng TikTok che (vùng đỏ — chỉ hiện khi dừng xem, không vào video)</label>
     </div>
+    </details>
     <p class="tom" id="tom"></p>
     <p class="tom">Xem trước không có tiếng · video xuất ra có nhạc, tiếng gốc và âm thanh hiệu ứng</p>
   </div>
 
-  <div>
-    <div class="khoi kh" id="khoi-kh">
-      <h3>📋 Hôm nay quay gì?</h3>
+  <div class="phai">
+    <section class="khoi buoc" id="b1">
+      <div class="buoc-dau"><span class="so">1</span><h3>Kế hoạch quay</h3><small>chọn chủ đề là có kịch bản, in ra giấy được</small></div>
       <p class="phu" style="margin:0 0 8px">Trước khi ra hiện trường: chọn chủ đề → app gợi ý tên tập, câu hook, <b>6 cảnh cần quay và cách quay</b>, câu nói để lồng tiếng, việc cần chuẩn bị. Bấm <b>Bắt đầu dự án</b> là 6 ô bên dưới có sẵn hướng dẫn + nút 📹 Quay.</p>
       <div class="hang" id="kh-cd"></div>
       <div class="hang" id="kh-dip" style="margin-top:8px"></div>
       <div class="hang" style="margin-top:8px"><input type="text" id="kh-noi" maxlength="60" placeholder="Nơi quay / cho ai (không bắt buộc)" style="flex:1;width:auto;min-width:180px"><button class="nut chinh" id="kh-tao">✨ Lên kế hoạch</button></div>
       <div id="kh-kq"></div>
-    </div>
+    </section>
 
-    <div class="khoi">
-      <h3><span class="so">1</span>Video thô anh quay</h3>
+    <section class="khoi buoc" id="b2">
+      <div class="buoc-dau"><span class="so">2</span><h3>Quay & thả video</h3><small>thả vào là app tự dựng bản nháp</small></div>
       <div class="hang" id="che-do"><button class="chip" data-cd2="tu">🪄 App tự cắt clip dài</button><button class="chip" data-cd2="o">🧩 Anh tự cắt, thả theo ô</button></div>
       <div id="vung-o" hidden>
         <p class="phu" style="margin:8px 0 6px">Anh tự cắt sẵn từng đoạn rồi thả vào đúng ô. Ô nào để trống thì bỏ qua. Ô <b>1</b> và ô <b>6</b> quay <b>cùng một góc</b> → hook và màn trước / sau sẽ đẹp nhất.</p>
@@ -224,24 +270,46 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
       <label class="tai" id="vung"><b>＋ Chọn hoặc kéo thả video vào đây</b><small>MP4, MOV… (quay dọc hay ngang đều được)</small><input type="file" id="f-clip" accept="video/*" multiple hidden></label>
       <div id="ds-clip"></div>
       </div>
-    </div>
+      <div class="dung-hang">
+        <span class="nhan-nho">Độ dài video:</span>
+      <div class="hang" id="dai"></div>
+      </div>
+      <div style="margin-top:12px"><button class="nut chinh lon" id="b-dung" disabled>🪄 Tự dựng video</button></div>
+      <details class="nhom" data-nho="tudung">
+        <summary><span>⚙️ Tuỳ chọn tự dựng</span><small>mở đầu, kết, bỏ đoạn đứng yên</small></summary>
+        <div class="nhom-nd">
+      <label class="c"><input type="checkbox" id="o-modau"> Mở đầu 2 giây cảnh bừa (tốc độ thường)</label>
+      <label class="c"><input type="checkbox" id="o-ket"> Kết thúc: cảnh sạch 2 giây + màn <b>trước / sau</b></label>
+      <label class="c"><input type="checkbox" id="o-bo"> Bỏ đoạn không có gì chuyển động (đặt máy đi ra ngoài, nghỉ…)</label>
+        </div>
+      </details>
+      <div class="tien" id="tien1" hidden><i></i></div><p class="tt" id="tt1"></p>
+    </section>
 
-    <div class="khoi">
-      <h3><span class="so">2</span>Phong cách series</h3>
-      <p class="phu">Mỗi series nhớ riêng: phong cách, màu, số tập, kiểu hook, chủ đề hook, câu đã dùng. Bấm tên series để chuyển — mọi thay đổi tự lưu vào series đang chọn.</p>
+    <section class="khoi buoc" id="b3">
+      <div class="buoc-dau"><span class="so">3</span><h3>Chỉnh cho đẹp</h3><small>mọi thay đổi tự lưu theo series</small></div>
+      <div class="series-thanh">
       <div class="hang" id="ds-series"></div>
       <div class="hang" style="margin-top:8px"><input type="text" id="o-series-moi" maxlength="40" placeholder="Tên series mới, VD: Nấu sáng cho vợ" style="flex:1;width:auto;min-width:180px"><button class="nut nho" id="b-series-moi">＋ Tạo series</button><button class="nut nho do" id="b-series-xoa">Xoá series này</button></div>
+      </div>
       <h4>🎯 Bộ gợi ý 1 chạm</h4>
       <p class="phu" style="margin:0 0 6px">Bấm 1 nút là áp cả bộ: phong cách + kiểu hook + cách hiện chữ + chuyển cảnh + chủ đề câu hook (cho series đang chọn, chỉnh lại từng mục bên dưới được).</p>
       <div class="hang" id="bo-goi-y"></div>
-      <h4>Phong cách</h4>
-      <div class="pc" id="pc"></div>
-      <h4>Series</h4>
+      <details class="nhom" data-nho="tap">
+        <summary><span>📺 Tên tập, series & màn kết</span><small>tên tập, tiêu đề, tên kênh, bộ đếm</small></summary>
+        <div class="nhom-nd">
       <div class="luoi3">
         <label class="o"><span>Tên series</span><input type="text" id="o-series" maxlength="40" placeholder="VD: Dọn nhà cùng Dương"></label>
         <label class="o"><span>Tập số</span><input type="number" id="o-tap" min="1" max="999"></label>
         <label class="o"><span>Tên tập này</span><input type="text" id="o-tentap" maxlength="40" placeholder="VD: Dọn bếp sau Tết"></label>
       </div>
+      <label class="o"><span>Tiêu đề 3 giây đầu (để người xem dừng lại) — để trống thì dùng tên tập</span><input type="text" id="o-tieude" maxlength="80" placeholder="VD: Dọn căn bếp bừa nhất từ trước tới giờ 😳"></label>
+      <div class="goi" id="goi-td"></div>
+      <div class="luoi2">
+        <label class="o"><span>Tên kênh (góc dưới, để trống thì không hiện)</span><input type="text" id="o-kenh" maxlength="30" placeholder="@kenhcuaanh"></label>
+        <label class="o"><span>Câu ở màn kết</span><input type="text" id="o-ketchu" maxlength="50"></label>
+      </div>
+      <label class="o"><span>Dòng chữ to ở màn kết</span><input type="text" id="o-kettd" maxlength="40" placeholder="Xong rồi nè ✨"></label>
       <h4>🔢 Bộ đếm hành trình</h4>
       <label class="c"><input type="checkbox" id="o-dembat"> Hiện ở màn kết (số chạy lên, tự cộng khi sang tập sau)</label>
       <div class="luoi3" style="grid-template-columns:2fr 80px 90px">
@@ -250,7 +318,11 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
         <label class="o"><span>Mỗi tập +</span><input type="number" id="o-demk" min="0" max="999"></label>
       </div>
       <div class="goi" id="goi-dem"></div>
-      <h4>⚡ Hook 1–2 giây đầu</h4>
+        </div>
+      </details>
+      <details class="nhom" data-nho="hook">
+        <summary><span>⚡ Hook mở đầu</span><small>kiểu hook, chữ, khung, câu hook</small></summary>
+        <div class="nhom-nd">
       <p class="phu" style="margin:0">Cái giữ người xem không lướt qua. Đổi ở đây là video đang dựng tự cập nhật.</p>
       <label class="o"><span>Kiểu hook</span><select id="o-hook"><option value="kq">Khoe kết quả sạch trước → tua ngược về cảnh bừa (khuyên dùng)</option><option value="nhanh">Dựng nhanh 4 nhịp: bừa → đang dọn → sạch (giật theo nhạc)</option><option value="chia">Chia đôi: trên bừa, dưới che “?” rồi lộ cảnh sạch</option><option value="phim">🎬 Mở màn điện ảnh: màn đen, 2 thanh đen mở ra (trang nghiêm)</option><option value="mau">🌫 Đen trắng → màu lan dần ra cảnh sạch (hồi sinh)</option><option value="lau">🧽 Lau lộ cảnh sạch (vệt lau cong quét qua)</option><option value="sosanh">↔ Thanh so sánh kéo qua lại trước / sau</option><option value="khoanh">⭕ Khoanh đỏ chỗ bẩn nhất rồi zoom vào</option><option value="dongho">⏱ Đồng hồ: “6 tiếng → 30 giây”</option><option value="chu">Zoom giật vào cảnh bừa + chữ to</option><option value="tat">Không hook</option></select></label>
       <label class="o"><span>Cách hiện chữ hook</span><select id="o-kieuchu"></select></label>
@@ -262,18 +334,20 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
       <div class="hang" id="cd-hook"></div>
       <div class="hang" style="margin-top:8px"><button class="nut nho" id="b-hook-ngau">🎲 Chọn ngẫu nhiên (câu chưa dùng)</button><button class="nut nho" id="b-hook-luu">⭐ Lưu câu đang gõ vào kho của anh</button></div>
       <div class="goi" id="goi-hook"></div>
-      <label class="o"><span>Tiêu đề 3 giây đầu (để người xem dừng lại) — để trống thì dùng tên tập</span><input type="text" id="o-tieude" maxlength="80" placeholder="VD: Dọn căn bếp bừa nhất từ trước tới giờ 😳"></label>
-      <div class="goi" id="goi-td"></div>
-      <div class="luoi2">
-        <label class="o"><span>Tên kênh (góc dưới, để trống thì không hiện)</span><input type="text" id="o-kenh" maxlength="30" placeholder="@kenhcuaanh"></label>
-        <label class="o"><span>Câu ở màn kết</span><input type="text" id="o-ketchu" maxlength="50"></label>
-      </div>
-      <label class="o"><span>Dòng chữ to ở màn kết</span><input type="text" id="o-kettd" maxlength="40" placeholder="Xong rồi nè ✨"></label>
-      <h4>Màu & chữ</h4>
+        </div>
+      </details>
+      <details class="nhom" data-nho="mau">
+        <summary><span>🎨 Phong cách, chữ & màu</span><small>font, màu nhấn, màu video</small></summary>
+        <div class="nhom-nd">
+      <div class="pc" id="pc"></div>
       <div class="hang"><span style="font-size:13px;color:var(--mo)">Màu nhấn:</span><div class="mau-nhanh" id="mau-nhanh"></div><input type="color" id="o-mau" title="Chọn màu khác"></div>
       <label class="o"><span>Kiểu chữ</span></label><div class="hang" id="font"></div>
       <label class="o"><span>Màu video</span></label><div class="hang" id="loc"></div>
-      <h4>Hiệu ứng</h4>
+        </div>
+      </details>
+      <details class="nhom" data-nho="hieuung">
+        <summary><span>🔀 Chuyển cảnh & hiệu ứng</span><small>chuyển cảnh, chữ từng đoạn, phụ đề, nhịp nhạc</small></summary>
+        <div class="nhom-nd">
       <div class="luoi2">
         <label class="o"><span>Chuyển cảnh</span><select id="o-chuyen"></select></label>
         <label class="o"><span>Chữ trên từng đoạn</span><select id="o-kieudoan"></select></label>
@@ -294,7 +368,11 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
         <label class="c"><input type="checkbox" id="o-cansang"> Tự cân sáng giữa các clip</label>
         <label class="c"><input type="checkbox" id="o-ketbat"> Màn kết “Follow xem tập sau”</label>
       </div>
-      <h4>Âm thanh</h4>
+        </div>
+      </details>
+      <details class="nhom" data-nho="amthanh">
+        <summary><span>🎵 Âm thanh</span><small>nhạc nền, tiếng gốc, lồng tiếng</small></summary>
+        <div class="nhom-nd">
       <label class="o"><span>Nhạc nền</span></label><div class="hang" id="nhac"></div>
       <div class="hang" id="nhac-file" hidden style="margin-top:8px"><label class="nut nho">🎵 Chọn file nhạc<input type="file" id="f-nhac" accept="audio/*" hidden></label><small class="phu" style="margin:0" id="nhac-ten"></small></div>
       <label class="o"><span>Âm lượng nhạc: <b id="am-nhac-so"></b></span><input type="range" id="o-amnhac" min="0" max="100"></label>
@@ -303,38 +381,31 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
       <label class="o"><span>🎙 Âm lượng lồng tiếng (nhạc tự nhỏ lại khi anh nói): <b id="am-giong-so"></b></span><input type="range" id="o-amgiong" min="0" max="150"></label>
       <label class="o"><span>Âm thanh hiệu ứng (vút khi chuyển cảnh, “ting” khi lộ cảnh sạch, “póc” khi hiện chữ): <b id="am-hu-so"></b></span><input type="range" id="o-amhu" min="0" max="100"></label>
       <p class="phu" style="margin:10px 0 0">Mẹo: nhạc trend nên thêm <b>trong TikTok lúc đăng</b> — nhạc có bản quyền gắn sẵn trong video dễ bị tắt tiếng.</p>
-    </div>
-
-    <div class="khoi">
-      <h3><span class="so">3</span>🪄 Tự dựng</h3>
-      <p class="phu">App xem chuyển động trong clip: bỏ đoạn đứng yên, tua nhanh đoạn dọn cho vừa độ dài, mở đầu cảnh bừa, kết bằng trước / sau.</p>
-      <div class="hang" id="dai"></div>
-      <label class="c"><input type="checkbox" id="o-modau"> Mở đầu 2 giây cảnh bừa (tốc độ thường)</label>
-      <label class="c"><input type="checkbox" id="o-ket"> Kết thúc: cảnh sạch 2 giây + màn <b>trước / sau</b></label>
-      <label class="c"><input type="checkbox" id="o-bo"> Bỏ đoạn không có gì chuyển động (đặt máy đi ra ngoài, nghỉ…)</label>
-      <div style="margin-top:12px"><button class="nut chinh lon" id="b-dung" disabled>🪄 Tự dựng video</button></div>
-      <div class="tien" id="tien1" hidden><i></i></div><p class="tt" id="tt1"></p>
-    </div>
-
-    <div class="khoi">
-      <h3><span class="so">4</span>Các đoạn <small style="font-weight:400;color:var(--mo);font-size:13px" id="so-doan"></small></h3>
-      <p class="phu">Chỉnh từ giây nào tới giây nào của clip, tốc độ tua, và chữ hiện trên đoạn (VD: "Bước 1: dọn bàn").</p>
+        </div>
+      </details>
+      <details class="nhom" data-nho="doan">
+        <summary><span>🧩 Chi tiết từng đoạn</span><small>giây bắt đầu / kết thúc, tốc độ — đã có dòng thời gian bên trái</small></summary>
+        <div class="nhom-nd">
+      <p class="phu" style="margin:0 0 6px">Danh sách <b id="so-doan"></b></p>
       <div id="ds-doan"><p class="phu" style="margin:0">Chưa có đoạn nào — bấm 🪄 Tự dựng ở trên.</p></div>
       <div class="hang" style="margin-top:10px"><select id="chon-them" style="width:auto;flex:1"></select><button class="nut nho" id="b-them">＋ Thêm cả clip làm 1 đoạn</button></div>
-    </div>
+        </div>
+      </details>
+    </section>
 
-    <div class="khoi">
-      <h3><span class="so">5</span>Xuất video & ảnh bìa</h3>
+    <section class="khoi buoc" id="b4">
+      <div class="buoc-dau"><span class="so">4</span><h3>Xuất & đăng</h3><small>video MP4, caption, ảnh bìa</small></div>
       <div class="hang"><span style="font-size:14px">Chất lượng:</span><button class="chip" data-cl="1080">1080×1920 (nét)</button><button class="chip" data-cl="720">720×1280 (nhẹ)</button></div>
       <div style="margin-top:12px"><button class="nut chinh lon" id="b-xuat">⬇ Xuất video MP4</button></div>
       <div class="hang" style="margin-top:8px"><button class="nut" id="b-cap">📝 Gợi ý caption + hashtag để đăng</button></div><div id="cap"></div>
       <div class="hang" style="margin-top:8px"><button class="nut" id="b-bia" disabled>🖼 Tải ảnh bìa tập này</button><small class="phu" style="margin:0">Ảnh bìa cùng kiểu cho cả series — đặt làm ảnh bìa khi đăng TikTok</small></div>
       <div class="tien" id="tien2" hidden><i></i></div><p class="tt" id="tt2"></p>
       <div class="kq" id="kq"></div>
-    </div>
+    </section>
   </div>
 </main>
 <p class="chan">Video xử lý ngay trên máy anh, không tải lên đâu cả · Dùng tốt nhất trên Chrome / Edge (máy tính hoặc Android) · Tải lại trang là mất clip đã chọn (cài đặt series vẫn nhớ)</p>
+<div class="thanh-day" id="thanh-day"><button class="nut" id="td-xem">▶ Xem</button><button class="nut" id="td-dung">🪄 Dựng lại</button><button class="nut chinh" id="td-xuat">⬇ Xuất video</button></div>
 <div id="bao" hidden></div>
 
 <script>
@@ -1517,7 +1588,7 @@ const TEN_ST = { pd: 'Phụ đề lồng tiếng', hook: 'Chữ hook', tieuDe: '
 const ST = { chon: null, keo: null };
 const diemCV = e => { const r = CV.getBoundingClientRect(); return { x: (e.clientX - r.left) * 360 / r.width, y: (e.clientY - r.top) * 640 / r.height }; };
 function capST() {
-  const c = ST.chon; $('#suatay').classList.toggle('on', !!c);
+  const c = ST.chon; if (c && $('#suatay-mo')) $('#suatay-mo').open = true; $('#suatay').classList.toggle('on', !!c);
   $('#st-ten').textContent = c ? '✋ Đang chọn: ' + TEN_ST[c.k] : '✋ Sửa tay trên video';
   $('#st-sua').disabled = !c || c.k === 'khung'; $('#st-nho').disabled = $('#st-to').disabled = $('#st-ve').disabled = !c;
 }
@@ -2077,7 +2148,12 @@ async function anhBia() {
 }
 
 /* ---------- Cài đặt & nút ---------- */
-function capNut() { $('#b-dung').disabled = !S.clips.length || S.ban; $('#b-xuat').disabled = S.ban; $('#b-bia').disabled = S.ban; $('#b-them').disabled = !S.clips.length; }
+function capBuoc() {   // thanh bước: tô ✓ bước đã làm, bước đang tới
+  const xong = { 1: !!(typeof KH !== 'undefined' && KH && KH.bat), 2: S.clips.length > 0, 3: S.doan.length > 0, 4: !!window.__kq };
+  const dang = !xong[2] ? 2 : !xong[4] ? 3 : 4;
+  $$('#buoc-nav a').forEach(a => { const b = +a.dataset.b; a.classList.toggle('xong', !!xong[b]); a.classList.toggle('dang', b === dang); });
+}
+function capNut() { if (typeof capBuoc === 'function') try { capBuoc(); } catch (e) {} $('#b-dung').disabled = !S.clips.length || S.ban; $('#b-xuat').disabled = S.ban; $('#b-bia').disabled = S.ban; $('#b-them').disabled = !S.clips.length; }
 function chips(o, ds, khoa, sau) {
   o.innerHTML = Object.entries(ds).map(([k, v]) => `<button class="chip${String(CFG[khoa]) === k ? ' on' : ''}" data-v="${esc(k)}"${khoa === 'font' ? ` style="font-family:'${k}'"` : ''}>${Array.isArray(v) ? v[0] : v}</button>`).join('');
   o.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG[khoa] = typeof GOC[khoa] === 'number' ? +b.dataset.v : b.dataset.v; luu(); chips(o, ds, khoa, sau); sau && sau(); };
@@ -2470,6 +2546,15 @@ $('#kh-kq').addEventListener('change', e => { const c = e.target.closest('[data-
 
 if (!KH) { const cd = { lietsy: 'lietsy', nghiatrang: 'nghiatrang', baolu: 'baolu', khoinghiep: 'khoinghiep', nauvo: 'nauvo' }[CFG.chuDe] || 'dondep'; KH = lenKeHoach(cd, '', dipSapToi()); luuKH(); }
 napO(); veClip(); capNut(); veKhung(); napFont().then(veLai); veKH();
+(() => {   // nhớ thẻ nào đang mở
+  let mo = {}; try { mo = JSON.parse(nho.lay('ddv-mo') || '{}'); } catch (e) {}
+  $$('details[data-nho]').forEach(d => { if (mo[d.dataset.nho] != null) d.open = !!mo[d.dataset.nho]; d.addEventListener('toggle', () => { mo[d.dataset.nho] = d.open; nho.dat('ddv-mo', JSON.stringify(mo)); }); });
+})();
+$('#td-xem').onclick = () => { $('#cv').scrollIntoView({ behavior: 'smooth', block: 'start' }); TG.chay ? dungXem() : xem(); };
+$('#td-dung').onclick = () => { if (!S.clips.length) { $('#b2').scrollIntoView({ behavior: 'smooth' }); return bao('Thả video vào bước 2 trước đã'); } dungLai(); };
+$('#td-xuat').onclick = () => { $('#b4').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#b-xuat').click(); };
+const capTD = () => { $('#td-xem').textContent = TG.chay ? '⏸ Dừng' : '▶ Xem'; }; setInterval(capTD, 400);
+capBuoc();
 window.addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); TG.chay ? dungXem() : xem(); } });
 </script>
 <div id="ban-in"></div>
