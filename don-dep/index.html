@@ -26,25 +26,28 @@ main{max-width:1180px;margin:0 auto;padding:16px 16px 60px;display:grid;grid-tem
 .trai{position:sticky;top:68px}
 @media (max-width:860px){main{grid-template-columns:1fr}.trai{position:static}}
 @media (max-width:520px){.logo small{display:none}}
-#ban-in{display:none}
+#ban-in{display:none;width:186mm;font:12.5px/1.42 "Be Vietnam Pro",Arial,sans-serif;color:#000;background:#fff}
+#ban-in h1{font-size:19px;margin:0 0 2px;line-height:1.25}
+#ban-in .phu-in{color:#444;font-size:11.5px;margin:0 0 6px}
+#ban-in .hook-in{margin:0 0 6px;padding:5px 8px;border:1.5px solid #000;border-radius:6px}
+#ban-in h2{font-size:13.5px;margin:9px 0 4px;border-bottom:2px solid #000;padding-bottom:1px}
+#ban-in table{width:100%;border-collapse:collapse}
+#ban-in td,#ban-in th{border:1px solid #888;padding:4px 6px;vertical-align:top;text-align:left}
+#ban-in th{background:#eee;font-size:11.5px}
+#ban-in tr{page-break-inside:avoid}
+#ban-in .o{width:18px;height:18px;border:2px solid #000;display:inline-block;border-radius:4px}
+#ban-in .nho{font-size:11px;color:#333}
+#ban-in .dong{border-bottom:1px dotted #777;height:22px}
+#ban-in ul{margin:0;padding-left:0;list-style:none;columns:2;column-gap:14px}
+#ban-in li{margin:2px 0;break-inside:avoid}
+#ban-in .hai{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 @media print{
   @page{size:A4;margin:12mm}
   body{background:#fff!important;color:#000!important}
   body>*:not(#ban-in){display:none!important}
-  #ban-in{display:block!important;font:13.5px/1.5 "Be Vietnam Pro",Arial,sans-serif;color:#000}
-  #ban-in h1{font-size:21px;margin:0 0 2px}
-  #ban-in .phu-in{color:#444;font-size:12.5px;margin:0 0 10px}
-  #ban-in h2{font-size:15px;margin:14px 0 6px;border-bottom:2px solid #000;padding-bottom:2px}
-  #ban-in table{width:100%;border-collapse:collapse}
-  #ban-in td,#ban-in th{border:1px solid #888;padding:6px 7px;vertical-align:top;text-align:left}
-  #ban-in th{background:#eee;font-size:12.5px}
-  #ban-in tr{page-break-inside:avoid}
-  #ban-in .o{width:22px;height:22px;border:2px solid #000;display:inline-block;border-radius:4px}
-  #ban-in .nho{font-size:12px;color:#333}
-  #ban-in .dong{border-bottom:1px dotted #777;height:24px}
-  #ban-in ul{margin:0;padding-left:0;list-style:none}
-  #ban-in li{margin:3px 0}
+  #ban-in{display:block!important}
 }
+
 .khoi{background:var(--the);border:1px solid var(--vien);border-radius:var(--r);padding:16px;margin-bottom:14px}
 h3{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 h3 .so{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--nhan);color:#062b25;font-size:13px;font-weight:800;flex:none}
@@ -428,7 +431,7 @@ h4{font-size:12.5px;letter-spacing:.06em}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.2</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.3</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -678,6 +681,25 @@ const KHO_HOOK = {
   baolu: { ten: '🌊 Khắc phục bão lũ', ds: ['Nước rút rồi, giờ mới là lúc vất vả nhất 💪', 'Bùn ngập tới đầu gối trong nhà bà con 😢', 'Cùng bà con dọn nhà sau lũ 🤝', 'Sau bão, ngôi nhà chỉ còn thế này…', 'Cùng dọn bùn với bà con vùng lũ 🙏', 'Lũ đi rồi, mình ở lại dọn cùng bà con 💪', 'Một ngày dọn bùn ở vùng lũ', 'Từ nhà ngập bùn thành nơi ở được lại 🏠', 'Ai cũng có thể góp một tay 🤝', 'Bà con nhìn nhà sạch lại mà rưng rưng 🥹', 'Dọn trường sau lũ để các em đi học lại 📚', 'Thương lắm bà con vùng lũ ❤️'] },
   cuaanh: { ten: '⭐ Câu của anh', ds: [] }
 };
+const THEM_HOOK = {   // thêm câu hook (05/12) — việc thiện nguyện: không nhắc tiền / miễn phí
+  chung: ['Trước và sau chỉ cách nhau vài tiếng ⏱', 'Bạn có dám để nhà bừa như này không? 😬', 'Dọn xong mình còn không nhận ra 😳', 'Cứ tưởng không dọn nổi… 😮‍💨', 'Thử thách dọn sạch trong 1 tiếng ⏱', 'Đợi tới cuối video nha, đáng lắm ✨', 'Cảm giác đã nhất là lúc này 😌', 'Nhìn thôi đã thấy mệt… dọn thôi 💪', 'Góc này bị bỏ quên bao lâu rồi? 🫣', 'Bạn chấm mấy điểm cho kết quả này? 🤔', 'Ai cần động lực dọn nhà thì xem cái này 👀', 'Dọn từng chút một, kết quả bất ngờ 🤯'],
+  bep: ['Máy hút mùi bám dầu dày cả lớp 😱', 'Bếp ga đen sì thành sáng bóng ✨', 'Lò vi sóng bao lâu rồi chưa lau? 🫣', 'Mẹ về thấy bếp thế này chắc vui lắm 🥰', 'Dọn tủ bếp, phát hiện đồ hết hạn từ năm ngoái 😅', 'Gạch bếp ám dầu chỉ cần lau thế này ✨', 'Bếp nhỏ nhưng gọn gàng là đẹp 🍳'],
+  phongngu: ['Phòng con trai 18 tuổi trông như này 😵', 'Dọn phòng 10 phút trước khi đi ngủ 🌙', 'Phòng nhỏ mà sắp xếp khéo vẫn rộng ✨', 'Chăn màn bao lâu chưa giặt rồi? 🫣', 'Phòng ngủ chuẩn khách sạn tại nhà 🏨'],
+  nhatam: ['Vòi sen tắc cặn, xử lý trong 5 phút ✨', 'Nhà tắm phòng trọ cũ thành sạch bong 🛁', 'Rèm tắm mốc đen cứu được không? 🫣', 'Cọ bồn rửa mặt xem đã mắt 🧽', 'Nhà tắm nhỏ mà gọn đẹp bất ngờ 🌸'],
+  tuquanao: ['Gấp 50 cái áo trong 10 phút 👕', 'Tủ đồ con nít lộn xộn hết cỡ 🧸', 'Treo đồ theo màu nhìn đã mắt 🌈', 'Dọn tủ giày, bất ngờ với số đôi 👟', 'Tủ đồ nhỏ mà chứa được cả thế giới ✨'],
+  banlamviec: ['Góc học tập của con sau 1 học kỳ 📚', 'Giấu dây điện gọn gàng trong 5 phút 🔌', 'Bàn làm việc 1m mà đủ hết đồ ✨', 'Dọn bàn trước ngày đầu tuần 💪', 'Ngăn kéo bàn chứa những gì thế này? 🫣'],
+  xe: ['Rửa xe máy sau mùa mưa 🛵', 'Hút bụi gầm ghế ô tô ra cả kho đồ 😱', 'Đèn xe ố vàng thành trong veo ✨', 'Xe chở hàng cả tháng chưa dọn 🚚', 'Vệ sinh xe trước khi về quê ăn Tết 🧧'],
+  ngoaitroi: ['Quét lá cả sân trường 🍂', 'Ngõ nhà cỏ mọc kín lối đi 🌿', 'Rửa mái hiên bám rêu xanh 💦', 'Sân gạch đỏ sạch như mới lát ✨', 'Dọn góc vườn sau nhà bỏ hoang 🌱'],
+  chuyennha: ['Căn nhà bỏ trống 2 năm, mở cửa ra… 😱', 'Dọn phòng trọ sinh viên trả phòng 📦', 'Phòng trọ 12m² mà gọn gàng thế này ✨', 'Đóng thùng đồ chuyển nhà sao cho nhanh 📦', 'Nhà mới nhận bàn giao, dọn bụi xây dựng 🏗'],
+  sukien: ['Dọn nhà sau đám cưới 💒', 'Sau buổi liên hoan cuối năm 🍻', 'Tổng vệ sinh nhà cửa ngày 23 tháng Chạp 🧧', 'Dọn nhà đón ông bà về chơi Tết 🌸', 'Nhà sau Trung thu toàn vỏ bánh 🥮'],
+  khoinghiep: ['Hôm nay nhận dọn nhà mới xây 🏗', 'Dọn nhà sau xây dựng – ca khó nhằn nhất 😵', 'Khách để lại lời nhắn làm mình xúc động 🥹', 'Mình đi vệ sinh văn phòng lúc 5 giờ sáng ⏰', 'Một ngày của đội dọn dẹp 3 người 👷', 'Khách hỏi: “Sao làm nhanh vậy?” 😎', 'Đồ nghề chuyên nghiệp khác gì đồ ở nhà? 🧰', 'Làm nghề này mới thấy nhà người ta bừa cỡ nào 😅', 'Dọn căn hộ trước khi khách chuyển vào 🔑', 'Khách quen gọi lần thứ 5 rồi 🫶', 'Ca dọn kho xưởng cả trăm mét vuông 🏭', 'Bí quyết dọn nhanh mà sạch của dân chuyên 🧽'],
+  nauvo: ['Món sáng 10 phút cho vợ đi làm sớm ⏱', 'Hôm nay chồng nấu phở cho vợ 🍜', 'Vợ bầu thèm gì chồng nấu nấy 🤰', 'Bữa sáng chỉ với 5 nguyên liệu 🥚', 'Vợ bảo ăn sáng ngoài, chồng bảo để anh nấu 😎', 'Bánh mì trứng kiểu chồng làm 🥖', 'Cháo nóng cho vợ hôm trời lạnh 🥣', 'Vợ dậy muộn, bữa sáng đã sẵn sàng ☀️', 'Thử nấu món vợ hay gọi ngoài quán 🍲', 'Nấu sáng cho vợ, con cũng được ăn ké 👶', 'Chồng vụng nhưng chồng có tâm ❤️', 'Bữa sáng ngày cuối tuần cả nhà 🥞'],
+  nghiatrang: ['Có những ngôi mộ cả năm không ai thắp nhang…', 'Mình đi dọn mộ cho những người không còn người thân', 'Rêu phong phủ kín tên người…', 'Nhổ từng ngọn cỏ, lau từng tấm bia 🙏', 'Chiều nay mình ghé nghĩa trang làng', 'Gần Tết, nhiều ngôi mộ vẫn chưa ai dọn 🌼', 'Người đã khuất cũng cần được chăm sóc 🙏', 'Cắm bó hoa nhỏ cho ngôi mộ lẻ loi 🌼', 'Ngôi mộ không bia, không tên…', 'Một buổi sáng yên lặng ở nghĩa trang', 'Dọn xong, thắp nén nhang cho các cụ 🙏', 'Đi qua thấy ngôi mộ bỏ hoang, mình dừng lại'],
+  lietsy: ['Hôm nay mình về thăm các anh 🙏', 'Mỗi tấm bia là một tuổi thanh xuân ⭐', 'Các anh nằm đây, mãi mãi tuổi đôi mươi', 'Có những tấm bia chỉ ghi: Liệt sĩ chưa biết tên', 'Cỏ mọc kín mộ các anh, mình dọn lại 🌼', 'Ngày bình thường, mình vẫn nhớ các anh', 'Nén nhang này thay lời cảm ơn 🙏', 'Đất nước bình yên là nhờ các anh ⭐', 'Nghĩa trang liệt sĩ quê mình 🙏', 'Lau bia để tên các anh sáng lại', 'Thế hệ trẻ không quên các anh ❤️', 'Một buổi chiều tri ân ở nghĩa trang liệt sĩ'],
+  baolu: ['Nhà bà cụ sống một mình ngập bùn sau lũ', 'Đồ đạc trôi hết, chỉ còn lại bùn 😢', 'Cả xóm cùng nhau dọn dẹp sau lũ 🤝', 'Xúc từng xẻng bùn ra khỏi nhà', 'Trường học ngập bùn, các em chưa thể đi học 📚', 'Sau lũ, điều bà con cần nhất là một bàn tay', 'Rửa sạch sân nhà cho bà con 💦', 'Nước rút để lại một lớp bùn dày', 'Bà con cảm ơn mà mình nghẹn lời 🥹', 'Một tuần sau lũ, nơi này giờ đã khác', 'Dọn đường làng sau lũ cho bà con đi lại', 'Miền Trung ơi, cố lên ❤️']
+};
+Object.entries(THEM_HOOK).forEach(([k, ds]) => { if (KHO_HOOK[k]) ds.forEach(t => { if (!KHO_HOOK[k].ds.includes(t)) KHO_HOOK[k].ds.push(t); }); });
+
 /* bộ gợi ý 1 chạm cho từng loại series */
 const BO_GOI_Y = {
   nghiatrang: { ten: '🌼 Dọn nghĩa trang', mo: 'Trang nghiêm · mở màn điện ảnh · chữ gõ từng chữ', phong: 'trangnghiem', dem: 'Ngôi mộ thứ {n} được chăm sóc', dat: { hook: 'phim', kieuChu: 'go', chuyen: 'tu', chuDe: 'nghiatrang', ketTieuDe: 'Sạch sẽ, khang trang 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🙏' } },
@@ -2989,17 +3011,22 @@ function inKH() {   // bản in A4: đen trắng, chữ to, có ô tick để ma
   $('#ban-in').innerHTML = `
     <h1>📋 Kịch bản quay: ${e2(dienTap(KH.ten[KH.chonTen] || ''))}</h1>
     <p class="phu-in">Chủ đề: <b>${e2(k.ten)}</b>${KH.noi ? ` · Nơi quay: <b>${e2(KH.noi)}</b>` : ''}${dip ? ` · Dịp: <b>${e2(dip)}</b>` : ''} · Ngày in: ${ngay}${CFG.series ? ` · Series: <b>${e2(CFG.series)}</b>${CFG.tap ? ' – Tập ' + CFG.tap : ''}` : ''}</p>
-    <p><b>Câu hook mở đầu:</b> “${e2(KH.hook[KH.chonHook] || '')}”</p>
+    <p class="hook-in"><b>Câu hook mở đầu:</b> “${e2(dienTap(KH.hook[KH.chonHook] || ''))}”</p>
     <h2>6 cảnh cần quay <span class="nho">(quay DỌC · mỗi cảnh đứng yên 1–2 giây đầu và cuối · ô 1 và ô 6 quay CÙNG MỘT CHỖ)</span></h2>
     <table><thead><tr><th style="width:26px">✓</th><th style="width:22%">Cảnh</th><th>Cách quay</th><th style="width:24%">Câu nói (lồng tiếng)</th></tr></thead><tbody>
     ${KH.canh.map((c, i) => `<tr><td><span class="o"></span></td><td><b>${i + 1}. ${e2(c.ten)}</b>${c.vai ? `<br><span class="nho">${c.vai === 'truoc' ? 'CẢNH TRƯỚC' : 'CẢNH SAU'}</span>` : ''}<br><span class="nho">${e2(c.goi)}</span></td>
       <td>${e2(c.huong)}${KH.canh[i + 1] && KH.canh[i + 1].noi ? `<br><span class="nho"><b>➜ Nối sang cảnh ${i + 2}:</b> ${e2(KH.canh[i + 1].noi)}</span>` : ''}</td><td>“${e2(c.loi)}”</td></tr>`).join('')}
     </tbody></table>
     <h2>Chuẩn bị trước khi đi</h2>
-    <ul>${KH.chuanBi.map(c => `<li><span class="o" style="width:16px;height:16px;vertical-align:-3px"></span>&nbsp; ${e2(c.t)}</li>`).join('')}</ul>
+    <ul>${KH.chuanBi.map(c => `<li><span class="o" style="width:14px;height:14px;vertical-align:-2px"></span>&nbsp; ${e2(c.t)}</li>`).join('')}</ul>
     <h2>Ghi chú tại hiện trường</h2>
-    ${'<div class="dong"></div>'.repeat(5)}
-    <p class="nho" style="margin-top:10px">Quay xong: mở app Edit Dọn Dẹp → bấm 📹 Quay / ＋ Chọn ở từng ô → app tự dựng → Xuất video.</p>`;
+    <div class="hai">${'<div class="dong"></div>'.repeat(6)}</div>
+    <p class="nho" style="margin-top:6px">Quay xong: mở app Edit Dọn Dẹp → bấm 📹 Quay / ＋ Chọn ở từng ô → app tự dựng → Xuất video.</p>`;
+  {   // đo chiều cao thật rồi co cả bản in cho vừa đúng 1 trang A4 (vùng in 186 × 273 mm)
+    const b = $('#ban-in'); b.style.zoom = ''; b.style.cssText += ';display:block;position:absolute;left:-10000px;top:0';
+    const mm = b.offsetWidth / 186, cao = b.scrollHeight, toi = 268 * mm; b.style.position = b.style.left = b.style.top = b.style.display = '';
+    if (cao > toi) b.style.zoom = (toi / cao).toFixed(3);
+  }
   const tieu = document.title; document.title = 'Kich-ban-quay-' + ngay.replace(/\//g, '-');
   setTimeout(() => { window.print(); setTimeout(() => document.title = tieu, 1500); }, 60);
 }
