@@ -377,7 +377,7 @@ details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.7</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.8</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -735,8 +735,22 @@ function chuyenSeries(id) {
 const S = { clips: [], doan: [], ban: false, nhacFile: null, ts: null };
 let uidN = 0; const uid = () => 'c' + (++uidN) + Math.random().toString(36).slice(2, 6);
 const clipCua = id => S.clips.find(c => c.id === id);
-const tieuDe = () => nfc(CFG.tieuDe || CFG.tenTap);
-const hookChu = () => nfc(CFG.hookChu || dsHook(CFG.chuDe).find(t => !(CFG.daDung || []).includes(t)) || (CFG.hook === 'chu' ? 'Bừa thế này dọn sao đây 😱' : 'Từ bãi chiến trường thành thế này 😳'));
+const NGAY_TET = ['2026-02-17', '2027-02-06', '2028-01-26', '2029-02-13', '2030-02-03', '2031-01-23', '2032-02-11', '2033-01-31', '2034-02-19', '2035-02-08'];   // mùng 1 Tết âm lịch
+function conTet(d = new Date()) {   // số ngày nữa tới Tết (âm lịch) gần nhất; qua Tết 3 ngày thì tính Tết năm sau
+  const h = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  for (const t of NGAY_TET) { const [y, m, n] = t.split('-').map(Number), k = Math.round((new Date(y, m - 1, n) - h) / 864e5); if (k >= -3) return k; }
+  return null;
+}
+function dienTap(t) {   // "Tập {tap}" → số tập hiện tại · "Còn {tet} ngày nữa là Tết" → đếm ngược thật
+  if (!t || !/\{(tap|tet)\}/.test(t)) return t || '';
+  const ct = conTet();
+  if (/\{tet\}/.test(t)) t = ct == null ? t.replace(/Còn \{tet\} ngày nữa là Tết/g, 'Tết sắp đến').replace(/\{tet\}/g, '')
+    : ct <= 0 ? t.replace(/Còn \{tet\} ngày nữa là Tết/g, ct === 0 ? 'Mùng 1 Tết' : 'Tết đến rồi').replace(/\{tet\}/g, '0')
+    : ct === 1 ? t.replace(/Còn \{tet\} ngày nữa là Tết/g, 'Mai là Tết rồi').replace(/\{tet\}/g, '1') : t.replace(/\{tet\}/g, String(ct));
+  return t.replace(/\{tap\}/g, String(CFG.tap || 1));
+}
+const tieuDe = () => nfc(dienTap(CFG.tieuDe || CFG.tenTap));
+const hookChu = () => nfc(dienTap(CFG.hookChu) || dsHook(CFG.chuDe).find(t => !(CFG.daDung || []).includes(t)) || (CFG.hook === 'chu' ? 'Bừa thế này dọn sao đây 😱' : 'Từ bãi chiến trường thành thế này 😳'));
 const buHook = () => S.doan[0] && S.doan[0].loai === 'hook' ? dodai(S.doan[0]) : 0;   // giây hook trước clip đầu
 function datHook() {   // thêm / bỏ / đổi đoạn hook ở đầu danh sách theo cài đặt
   S.doan = S.doan.filter(d => d.loai !== 'hook');
@@ -1453,8 +1467,25 @@ function veKhungHook(x, W, H, b, loc, dai) {   // khung đẹp sau chữ hook �
   }
   x.restore();
 }
+function tachTap(t) {   // "… · Tập 3 …" → tách số tập ra nhãn riêng, chữ hook gọn lại
+  const m = (t || '').match(/(^|\s*[·:—–-]\s*|\s+)Tập\s*(\d+)(\s*[·:—–-]\s*|\s+|$)/i); if (!m) return { t: t || '', so: null };
+  const truoc = t.slice(0, m.index).trim(), sau = t.slice(m.index + m[0].length).trim(), chu = z => /\p{L}/u.test(z);
+  return { t: truoc && sau ? (chu(truoc) && chu(sau) ? truoc + ' — ' + sau : truoc + ' ' + sau) : (truoc || sau), so: m[2] };
+}
+const chuHookVe = () => tachTap(hookChu()).t;
+function veNhanTap(x, W, H, b, loc, dai) {   // nhãn "TẬP n" bật lên dưới khung chữ hook
+  const so = tachTap(hookChu()).so; if (!so || !b) return;
+  const u = W / 100, a = clamp((loc - 0.3) / 0.15, 0, 1) * clamp((dai - loc) / 0.15, 0, 1); if (a <= 0) return;
+  const p = back(clamp((loc - 0.3) / 0.3, 0, 1)), tn = TN(), chu = 'TẬP ' + so;
+  x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `900 ${5.8 * u}px ${F()}`;
+  const w = x.measureText(chu).width + 10 * u, h = 9.4 * u, cy = Math.min(H * 0.82, b.y1 + 4 * u + h / 2);
+  x.translate(b.cx, cy); x.scale(p, p);
+  x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 2 * u; x.fillStyle = tn ? '#9f1239' : CFG.mau; rr(x, -w / 2, -h / 2, w, h, h / 2); x.fill(); x.shadowBlur = 0;
+  x.strokeStyle = tn ? '#e7c46f' : 'rgba(255,255,255,.85)'; x.lineWidth = 0.45 * u; x.stroke();
+  x.fillStyle = tn ? '#fde68a' : mauChu(CFG.mau); x.fillText(chu, 0, 0.35 * u); x.restore();
+}
 function veChuHook(x, W, H, loc, dai) {
-  const u = W / 100, td = hookChu(); if (!td) return;
+  const u = W / 100, td = chuHookVe(); if (!td) return;
   const kieu = CFG.kieuChu || 'dau', ra = clamp((dai - loc) / 0.15, 0, 1), f = Math.floor(loc * 30);
   if (kieu === 'dau') return veChuDau(x, W, H, loc, dai, td);
   x.save(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
@@ -1577,7 +1608,7 @@ function ghiHop(x, k, x0, y0, x1, y1, cx, cy, W, H, d) {
   HIT.push({ k, d, x0: mx(x0), y0: my(y0), x1: mx(x1), y1: my(y1) });
 }
 function hopChuHook(x, W, H) {   // ô bao chữ hook (đo giống veChuHook)
-  const u = W / 100, td = hookChu(); if (!td) return null; const kieu = CFG.kieuChu || 'dau';
+  const u = W / 100, td = chuHookVe(); if (!td) return null; const kieu = CFG.kieuChu || 'dau';
   x.save();
   if (kieu === 'phude') { x.font = `900 ${6.4 * u}px ${F()}`; const dong = ngat(x, td, W * RWh(0.84)).slice(0, 3), w = Math.max(...dong.map(s => x.measureText(s).width)) + 8 * u, y = H * (AT() ? 0.6 : 0.68), h = dong.length * 8.6 * u + 4 * u; x.restore(); return { x0: (W - w) / 2, y0: y, x1: (W + w) / 2, y1: y + h, cx: W / 2, cy: y + h / 2 }; }
   x.font = `900 ${(kieu === 'glitch' ? 9.6 : kieu === 'dau' ? 8.6 : 8.8) * u}px ${F()}`;
@@ -1610,7 +1641,7 @@ function veLop(x, W, H, t, kq) {
   if (CFG.hat) { const h = hatPhim(); x.save(); x.globalCompositeOperation = 'overlay'; const ox = Math.floor(hash(Math.floor(t * 24)) * 192), oy = Math.floor(hash(Math.floor(t * 24) + 3) * 192); x.translate(-ox, -oy); x.fillStyle = x.createPattern(h, 'repeat'); x.fillRect(0, 0, W + 192, H + 192); x.restore(); }
   if (CFG.vien2) { const bh = H * 0.05; x.fillStyle = '#000'; x.fillRect(0, 0, W, bh); x.fillRect(0, H - bh, W, bh); }   // thanh điện ảnh 2 đầu
   const laClip = kq && !kq.d.loai;
-  if (kq && kq.d.loai === 'hook') { const b = hopChuHook(x, W, H); if (b) { x.save(); apVT(x, 'hook', b.cx, b.cy, W, H); veKhungHook(x, W, H, b, kq.loc, kq.l); veChuHook(x, W, H, kq.loc, kq.l); x.restore(); ghiHop(x, 'hook', b.x0, b.y0, b.x1, b.y1, b.cx, b.cy, W, H); } }
+  if (kq && kq.d.loai === 'hook') { const b = hopChuHook(x, W, H); if (b) { x.save(); apVT(x, 'hook', b.cx, b.cy, W, H); veKhungHook(x, W, H, b, kq.loc, kq.l); veChuHook(x, W, H, kq.loc, kq.l); veNhanTap(x, W, H, b, kq.loc, kq.l); x.restore(); ghiHop(x, 'hook', b.x0, b.y0, b.x1, b.y1, b.cx, b.cy, W, H); } }
   t -= buHook();   // nhãn tập + tiêu đề tính từ lúc vào clip (sau hook)
   // nhãn series + tập (đầu video)
   if ((CFG.series || CFG.tap) && t < 3.8 && laClip) {
@@ -2324,7 +2355,7 @@ async function lamTieng(T, sr) {
       if (m.d.loai === 'ts') sang(m.s + (CFG.ts === 'quet' ? 0.9 : 0.3));
       if (m.d.loai === 'ket') sang(m.s + 0.1);
       if (m.d.loai === 'hook') {
-        const kc = CFG.kieuChu || 'dau', td = hookChu();
+        const kc = CFG.kieuChu || 'dau', td = chuHookVe();
         if (kc === 'go') {
           const b = thoiGo(td, m.d.giay), kg = CFG.tiengGo || 'may';
           if (kg === 'may') {   // máy chữ: mỗi chữ cái một tiếng cạch, xuống dòng kéo cần, hết câu "ting"
@@ -2427,7 +2458,7 @@ async function xuat() {
       navigator.share({ files: [tepRa] }).then(() => bao(cap ? '✅ Xong! Caption đã chép sẵn — mở TikTok, dán vào ô mô tả là đăng' : '✅ Xong!', 6000))
         .catch(e => { if (!e || e.name !== 'AbortError') bao('Không mở được bảng chia sẻ — dùng nút ⬇ Tải video về máy', 5000); });
     };
-    $('#b-taptoi').onclick = () => { if (KH && KH.bat) { KH.bat = false; luuKH(); } if (CFG.dem && CFG.dem.bat) CFG.dem = { ...CFG.dem, n: (+CFG.dem.n || 0) + (+CFG.dem.k || 0) }; CFG.tap = (+CFG.tap || 1) + 1; CFG.tenTap = ''; CFG.tieuDe = ''; CFG.hookChu = ''; luu(); napO(); bao('Đã chuyển sang tập ' + CFG.tap + ' — thả video mới vào là làm tiếp, phong cách giữ nguyên'); };
+    $('#b-taptoi').onclick = () => { if (KH && KH.bat) { KH.bat = false; luuKH(); } if (CFG.dem && CFG.dem.bat) CFG.dem = { ...CFG.dem, n: (+CFG.dem.n || 0) + (+CFG.dem.k || 0) }; CFG.tap = (+CFG.tap || 1) + 1; const giuTap = t => /\{tap\}/.test(t || '') ? t : ''; CFG.tenTap = giuTap(CFG.tenTap); CFG.tieuDe = ''; CFG.hookChu = giuTap(CFG.hookChu); luu(); napO(); bao('Đã chuyển sang tập ' + CFG.tap + (CFG.hookChu ? ' — hook tự đổi thành “' + hookChu() + '”' : '') + ' — thả video mới vào là làm tiếp, phong cách giữ nguyên', 6000); };
     window.__kq = { blob, ten, giay: T }; ghiDaDung(); veKhoHook(); try { veCaption(); } catch (e) {}
   } catch (e) { tt.textContent = 'Lỗi khi xuất: ' + (e && e.message || e); console.error(e); }
   S.ban = false; capNut(); setTimeout(() => tien.hidden = true, 1200); veKhung();
@@ -2448,7 +2479,7 @@ async function anhBia() {
   x.textAlign = 'center'; x.textBaseline = 'middle';
   x.font = `900 ${16 * u}px ${F()}`; const tap = 'TẬP ' + (CFG.tap || 1), wt = x.measureText(tap).width + 10 * u;
   x.fillStyle = CFG.mau; rr(x, (W - wt) / 2, H / 2 - 16 * u, wt, 20 * u, 6 * u); x.fill(); x.fillStyle = mauChu(CFG.mau); x.fillText(tap, W / 2, H / 2 - 5.6 * u);
-  const ten = nfc(CFG.tenTap || CFG.tieuDe || '');
+  const ten = nfc(dienTap(CFG.tenTap || CFG.tieuDe || ''));
   if (ten) { x.font = `900 ${8 * u}px ${F()}`; ngat(x, ten, W * 0.86).slice(0, 2).forEach((s, i) => { x.lineWidth = 1.8 * u; x.lineJoin = 'round'; x.strokeStyle = 'rgba(0,0,0,.85)'; x.strokeText(s, W / 2, H / 2 + 12 * u + i * 9.6 * u); x.fillStyle = '#fff'; x.fillText(s, W / 2, H / 2 + 12 * u + i * 9.6 * u); }); }
   if (CFG.series) { x.font = `800 ${4.6 * u}px ${F()}`; const s = nfc(CFG.series), ws = x.measureText(s).width + 7 * u; x.fillStyle = 'rgba(0,0,0,.5)'; rr(x, (W - ws) / 2, 5 * u, ws, 9 * u, 4.5 * u); x.fill(); x.fillStyle = '#fff'; x.fillText(s, W / 2, 9.7 * u); }
   nhanTS(x, W, H, 'TRƯỚC', 4 * u, 18 * u, 'left', 'rgba(239,68,68,.92)', 1);
@@ -2687,6 +2718,8 @@ KE_HOACH.khoinghiep.canh = KE_HOACH.dondep.canh;
 const DIP = {
   thuong: { ten: '📅 Ngày thường' },
   tet: { ten: '🧧 Tết', tu: [1, 5], den: [2, 25],
+    tapHook: ['Cùng mình dọn nghĩa trang để các anh đón Tết · Tập {tap} 🧧', 'Còn {tet} ngày nữa là Tết · Tập {tap}: dọn mộ các anh 🧧', 'Tập {tap} · Cùng mình chuẩn bị Tết cho các anh 🌼'],
+    tapTen: ['Đón Tết cùng các anh — Tập {tap}', 'Dọn nghĩa trang đón Tết — Tập {tap}'],
     hook: ['Tết này, các anh cũng có hoa 🌼', 'Dọn mộ liệt sĩ đón Tết 🧧', 'Nhà nhà sum họp, mình về thăm các anh', 'Tết đến rồi, thắp nén nhang cho các anh 🙏', 'Có những người không còn về ăn Tết được nữa…', 'Ngày cuối năm ở nghĩa trang liệt sĩ', 'Mang Tết đến với các anh 🧧', 'Một cái Tết ấm cho những người nằm lại'],
     tenTap: ['Mang Tết về thăm các anh', 'Dọn mộ liệt sĩ đón Tết', 'Ngày cuối năm ở {noi}', 'Tết sum vầy, nhớ các anh'],
     mo: ['Tết sắp đến rồi, mình về thăm các anh.', 'Ngày cuối năm, nhà nhà sum họp.'], ket: ['Năm mới bình an, các anh nhé.', 'Chúc các anh một cái Tết ấm.'], manKet: 'Chúc các anh một cái Tết bình yên 🙏' },
@@ -2719,7 +2752,8 @@ const NAM_GOC = { le304: 1975, le277: 1947, le29: 1945, le2212: 1944 };
 const dienSo = (t, k) => t.replace(/\{so\}/g, NAM_GOC[k] ? String(new Date().getFullYear() - NAM_GOC[k]) : '');
 function dipSapToi(d = new Date()) {   // dịp lễ đang tới gần (theo khoảng ngày), không có thì ngày thường
   const md = (d.getMonth() + 1) * 100 + d.getDate();
-  for (const k of ['le29', 'le2212', 'le277', 'le304', 'thanhminh', 'tet', 'vulan']) { const z = DIP[k]; if (md >= z.tu[0] * 100 + z.tu[1] && md <= z.den[0] * 100 + z.den[1]) return k; }
+  for (const k of ['le29', 'le2212', 'le277', 'le304', 'thanhminh', 'vulan']) { const z = DIP[k]; if (md >= z.tu[0] * 100 + z.tu[1] && md <= z.den[0] * 100 + z.den[1]) return k; }
+  const ct = conTet(d); if (ct != null ? ct <= 50 && ct >= -3 : md >= 105 && md <= 225) return 'tet';
   return 'thuong';
 }
 const KH_KHOA = 'ddv-kehoach', KH_MO = new Set([0]);
@@ -2739,6 +2773,7 @@ function lenKeHoach(chuDe, noi, dip) {   // ghép kế hoạch ngẫu nhiên t�
     const z = DIP[dp], ds = t => dienSo(dien(t), dp);
     kh.dip = dp; kh.hook = tron3(z.hook, 3).map(ds);
     kh.ten = [...tron3(z.tenTap.filter(co), 2).map(ds), ...tron3(k.tenTap.filter(co), 1).map(dien)];
+    if (z.tapHook) { kh.hook = [z.tapHook[0], chon1(z.tapHook.slice(1)), ...tron3(z.hook, 2).map(ds)]; kh.ten = [chon1(z.tapTen), ...kh.ten.slice(0, 2)]; }   // chuỗi theo tập: câu có số tập + đếm ngược Tết, chọn sẵn câu đầu
     kh.canh[0].loi = ds(chon1(z.mo.filter(co))); kh.canh[5].loi = ds(chon1(z.ket)); kh.manKet = z.manKet;
   }
   return kh;
@@ -2759,8 +2794,8 @@ function veKH() {
   o.innerHTML = `
     ${dangLam ? `<div class="kh-dang">${daQuay >= S.o.length ? `✅ Đủ <b>${daQuay}/${S.o.length}</b> cảnh — video đã dựng xong, bấm <b>⬇ Xuất</b>` : `🎬 Đang quay: <b>${daQuay}/${S.o.length}</b> cảnh — quay tiếp ở bước 2`}<i class="kh-thanh"><i style="width:${Math.round(daQuay / Math.max(1, S.o.length) * 100)}%"></i></i></div>` : ''}
     <div class="kh-the">
-      <div class="kh-muc"><span class="kh-nhan">Tên tập</span><div class="hang">${KH.ten.map((t, i) => `<button class="chip${i === KH.chonTen ? ' on' : ''}" data-khten="${i}">${esc(t)}</button>`).join('')}</div></div>
-      <div class="kh-muc"><span class="kh-nhan">Câu hook</span><div class="hang">${KH.hook.map((t, i) => `<button class="chip${i === KH.chonHook ? ' on' : ''}" data-khhook="${i}">${esc(t)}</button>`).join('')}</div></div>
+      <div class="kh-muc"><span class="kh-nhan">Tên tập</span><div class="hang">${KH.ten.map((t, i) => `<button class="chip${i === KH.chonTen ? ' on' : ''}" data-khten="${i}">${esc(dienTap(t))}</button>`).join('')}</div></div>
+      <div class="kh-muc"><span class="kh-nhan">Câu hook</span><div class="hang">${KH.hook.map((t, i) => `<button class="chip${i === KH.chonHook ? ' on' : ''}" data-khhook="${i}">${esc(dienTap(t))}</button>`).join('')}</div></div>
     </div>
     <div class="kh-nhan" style="margin:14px 0 6px">6 cảnh cần quay <small>· bấm từng cảnh để xem cách quay</small></div>
     <div class="kh-ds">${KH.canh.map((c, i) => { const xong = dangLam && S.o[i] && S.o[i].cid;
@@ -2810,7 +2845,7 @@ function goiYCaption() {
   const cd = KH && KH.bat ? KH.chuDe : ({ lietsy: 'lietsy', nghiatrang: 'nghiatrang', baolu: 'baolu', khoinghiep: 'khoinghiep', nauvo: 'nauvo' }[CFG.chuDe] || (KH ? KH.chuDe : 'dondep'));
   const m = CAP[cd] || CAP.dondep, noi = KH && KH.noi ? KH.noi : '', dip = cd === 'lietsy' && KH && KH.dip && KH.dip !== 'thuong' ? KH.dip : null, dm = CFG.dem || {};
   const dem = dm.bat && dm.mau ? '\n' + nfc(dm.mau).replace(/\{n\}/g, dm.n ?? 1) + '.' : '';
-  const ten = nfc(CFG.tenTap || CFG.tieuDe || (KH ? KH.ten[KH.chonTen] : '') || '');
+  const ten = nfc(dienTap(CFG.tenTap || CFG.tieuDe || (KH ? KH.ten[KH.chonTen] : '') || ''));
   const dien = t => t.replace('{ten}', ten).replace('{noi1}', noi && !ten.includes(noi) ? 'Tại ' + noi + '. ' : '').replace('{noi2}', noi || (cd === 'lietsy' ? 'nghĩa trang liệt sĩ' : cd === 'nauvo' ? 'món mới' : 'đây'))
     .replace('{dem}', dem).replace('{tap}', CFG.tap || 1).replace('{dip}', dip ? dienSo(DIP_CAU[dip], dip) : '').replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '').replace(/ +\n/g, '\n');
   const tags = [...(dip ? TAG_DIP[dip] : []), ...m.tag].slice(0, 8).join(' ');
@@ -2833,7 +2868,7 @@ function inKH() {   // bản in A4: đen trắng, chữ to, có ô tick để ma
   const k = KE_HOACH[KH.chuDe] || {}, dip = KH.dip && KH.dip !== 'thuong' && DIP[KH.dip] ? DIP[KH.dip].ten : '', ngay = new Date().toLocaleDateString('vi-VN');
   const e2 = t => esc(String(t || '')).replace(/[🎯✋💨⬆🧽☀🌑◐]/gu, m => m);
   $('#ban-in').innerHTML = `
-    <h1>📋 Kịch bản quay: ${e2(KH.ten[KH.chonTen] || '')}</h1>
+    <h1>📋 Kịch bản quay: ${e2(dienTap(KH.ten[KH.chonTen] || ''))}</h1>
     <p class="phu-in">Chủ đề: <b>${e2(k.ten)}</b>${KH.noi ? ` · Nơi quay: <b>${e2(KH.noi)}</b>` : ''}${dip ? ` · Dịp: <b>${e2(dip)}</b>` : ''} · Ngày in: ${ngay}${CFG.series ? ` · Series: <b>${e2(CFG.series)}</b>${CFG.tap ? ' – Tập ' + CFG.tap : ''}` : ''}</p>
     <p><b>Câu hook mở đầu:</b> “${e2(KH.hook[KH.chonHook] || '')}”</p>
     <h2>6 cảnh cần quay <span class="nho">(quay DỌC · mỗi cảnh đứng yên 1–2 giây đầu và cuối · ô 1 và ô 6 quay CÙNG MỘT CHỖ)</span></h2>
