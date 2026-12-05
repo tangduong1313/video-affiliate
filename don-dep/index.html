@@ -305,19 +305,86 @@ details.nhom>summary small{min-width:0}
 .mau-nhanh button.on{border-color:#fff}
 #bao{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b2e28;border:1px solid var(--nhan);color:#d1fae5;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .chan{text-align:center;color:var(--mo);font-size:12px;padding:0 16px 30px}
+
+/* ===== v5.6 làm đẹp: nền có ánh sáng, thẻ nổi, nút bóng, màn chờ gọn ===== */
+:root{--vien:#2a303b;--vien2:rgba(255,255,255,.07);--bong:0 10px 30px -12px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.04) inset}
+body{background:radial-gradient(900px 500px at -10% -10%,rgba(34,195,166,.13),transparent 60%),radial-gradient(800px 480px at 110% 0%,rgba(59,130,246,.11),transparent 60%),radial-gradient(700px 600px at 50% 120%,rgba(167,139,250,.08),transparent 60%),var(--nen);background-attachment:fixed;min-height:100vh}
+h3,.buoc-dau h3{letter-spacing:-.01em}
+.logo{font-size:16.5px;letter-spacing:-.01em}
+.logo i{box-shadow:0 4px 14px rgba(34,195,166,.35);font-size:17px}
+.top{background:rgba(13,15,19,.78);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom-color:var(--vien2)}
+.khoi{border-color:var(--vien2);box-shadow:var(--bong)}
+.khoi.buoc{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 160px),rgba(24,27,34,.92)}
+.buoc-dau .so,h3 .so{background:linear-gradient(135deg,#5eead4,#22c3a6 50%,#0ea5e9);color:#04221d;box-shadow:0 0 0 4px rgba(34,195,166,.14),0 4px 12px rgba(34,195,166,.3)}
+.buoc-dau{padding-bottom:10px;border-bottom:1px solid var(--vien2)}
+.buoc-nav{background:rgba(255,255,255,.04);border-color:var(--vien2)}
+.buoc-nav a{transition:background .2s,color .2s}
+.buoc-nav a.dang{background:linear-gradient(135deg,rgba(34,195,166,.28),rgba(14,165,233,.2));color:#fff;box-shadow:0 0 0 1px rgba(94,234,212,.35) inset}
+.buoc-nav a.dang i{background:#fff;color:#0b3b33;border-color:#fff}
+/* thẻ chọn + nút */
+.the-chon,.chon2 button,.pc button,.goi button,details.kh-c,details.nhom,.o-the,.kh-the,.suatay,.tl,.doan,.cap-the{border-color:var(--vien2);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),#1c2028}
+.the-chon{border-radius:14px;transition:border-color .15s,background .15s,transform .12s,box-shadow .2s}
+.the-chon:hover,.chon2 button:hover,.pc button:hover{border-color:rgba(255,255,255,.18)}
+.the-chon i{filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.the-chon.on,.chon2 button.on,.pc button.on{border-color:transparent;background:linear-gradient(160deg,#16403b,#172a3a) padding-box,linear-gradient(135deg,#5eead4,#0ea5e9) border-box;border:1px solid transparent;box-shadow:0 8px 22px -10px rgba(34,195,166,.6)}
+.the-chon.on b,.chon2 button.on b{color:#fff}
+.nut{border-color:var(--vien2);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),#1f232c;transition:filter .15s,transform .1s,border-color .15s}
+.nut:active{transform:scale(.97)}
+.nut.chinh{background:linear-gradient(135deg,#5eead4,#22c3a6 45%,#0ea5e9);color:#04221d;font-weight:800;box-shadow:0 8px 20px -8px rgba(34,195,166,.65),0 1px 0 rgba(255,255,255,.35) inset}
+.chip{border-color:var(--vien2);background:rgba(255,255,255,.04)}
+.chip.on{background:linear-gradient(135deg,rgba(34,195,166,.25),rgba(14,165,233,.14));border-color:rgba(94,234,212,.6);color:#a7f3d0}
+input[type=text],input[type=number],select{background:#161a21;border-color:var(--vien2);border-radius:11px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--nhan);box-shadow:0 0 0 3px rgba(34,195,166,.18)}
+label.c input[type=checkbox]{accent-color:var(--nhan);width:18px;height:18px;flex:none}
+details.nhom{border-radius:14px;overflow:hidden;transition:border-color .2s}
+details.nhom>summary{padding:13px 14px}
+details.nhom[open]{border-color:rgba(94,234,212,.3);box-shadow:0 10px 26px -16px rgba(34,195,166,.5)}
+details.nhom[open]>summary{background:rgba(34,195,166,.07);border-bottom-color:var(--vien2)}
+details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.05);font-size:17px}
+.hd-dau,.kh-dang{box-shadow:0 10px 26px -16px rgba(34,195,166,.55)}
+.goi-y-nho{background:linear-gradient(135deg,rgba(250,204,21,.09),rgba(250,204,21,.03))}
+.o-the.co{border-color:rgba(94,234,212,.45);box-shadow:0 0 0 1px rgba(94,234,212,.12) inset}
+.o-the .anh{box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.tien{background:rgba(255,255,255,.06)}
+.tien i{background:linear-gradient(90deg,#5eead4,#0ea5e9,#a78bfa);box-shadow:0 0 12px rgba(94,234,212,.5)}
+/* khung xem trước */
+.khung{border-color:var(--vien2);box-shadow:0 20px 50px -20px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.025)}
+.khung .trong{background:radial-gradient(circle at 50% 35%,rgba(34,195,166,.18),transparent 55%),radial-gradient(circle at 80% 90%,rgba(59,130,246,.14),transparent 50%),#0d1015;color:#cbd5e1}
+.khung .trong span{display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.45}
+.khung .trong .bieu-trong{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,rgba(94,234,212,.25),rgba(14,165,233,.2));border:1px solid rgba(94,234,212,.35);font-size:30px;margin-bottom:6px;animation:noi 2.6s ease-in-out infinite}
+.khung .trong .nut{margin-top:10px}
+.trai:has(#trong:not([hidden])) .dk{display:none}
+@keyframes noi{50%{transform:translateY(-5px)}}
+@media (max-width:860px){
+  .khung:has(#trong:not([hidden])){aspect-ratio:auto;height:230px;width:100%}
+  .khung:has(#trong:not([hidden])) canvas{visibility:hidden}
+  .thanh-day{background:rgba(13,15,19,.8);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-top-color:var(--vien2);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+  .thanh-day .nut{border-radius:14px;font-size:15px}
+  .thanh-day .nut.chinh{flex:1.25}
+}
+/* bộ gợi ý 1 chạm: 2 cột trên điện thoại cho gọn */
+@media (max-width:520px){
+  .luoi-chon.bo{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .luoi-chon.bo .the-chon{flex-direction:column;align-items:flex-start;gap:6px;padding:11px}
+  .luoi-chon.bo .the-chon i{font-size:24px}
+  .luoi-chon.bo .the-chon b{font-size:13.5px}
+  .luoi-chon.bo .the-chon small{font-size:11px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+#bao{background:rgba(6,46,40,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(94,234,212,.5);border-radius:14px}
+@media (prefers-reduced-motion:reduce){.khung .trong .bieu-trong{animation:none}}
 </style>
 </head>
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.5</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.6</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
 
 <main>
   <div class="trai">
-    <div class="khung"><canvas id="cv" width="360" height="640"></canvas><div class="trong" id="trong"><span>🎬<br>Thả video ở <b>bước 2</b><br>là app tự dựng bản nháp ở đây</span></div></div>
+    <div class="khung"><canvas id="cv" width="360" height="640"></canvas><div class="trong" id="trong"><span><i class="bieu-trong">🎬</i><b style="color:#fff;font-size:16px">Chưa có video</b>Thả video ở bước 2 — app tự dựng bản nháp ở đây<a class="nut chinh nho" href="#b2">＋ Thả video</a></span></div></div>
     <div class="dk"><button class="nut nho" id="b-phat">▶</button><input type="range" id="tua" min="0" max="1" step="0.01" value="0"><span class="tg" id="tg">0:00 / 0:00</span></div>
     <div class="tl" id="tl" hidden>
       <div class="tl-bar"><b style="color:var(--chu)">🎞 Dòng thời gian</b><span style="flex:1"></span><button class="nut nho" id="tl-nho" title="Thu nhỏ">－</button><button class="nut nho" id="tl-vua" title="Vừa khung">Vừa</button><button class="nut nho" id="tl-to" title="Phóng to">＋</button></div>
