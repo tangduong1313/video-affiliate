@@ -431,7 +431,7 @@ h4{font-size:12.5px;letter-spacing:.06em}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.3</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.4</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -542,7 +542,7 @@ h4{font-size:12.5px;letter-spacing:.06em}
       <label class="o"><span>Cách hiện chữ hook</span><select id="o-kieuchu"></select></label>
       <label class="o"><span>Khung chữ hook</span><select id="o-khunghook"></select></label>
       <label class="o"><span>Tiếng khi chữ chạy (kiểu gõ / hiện từng chữ)</span><select id="o-tienggo"><option value="may">⌨️ Máy chữ cổ (lạch cạch + “ting” cuối câu)</option><option value="phim">💻 Bàn phím máy tính</option><option value="tat">Không tiếng</option></select></label>
-      <label class="o"><span>Câu hook (chữ to giữa màn hình) — để trống thì app tự chọn</span><input type="text" id="o-hookchu" maxlength="50" placeholder="VD: 3 tháng chưa dọn 😱"></label>
+      <label class="o"><span>Câu hook (chữ to giữa màn hình) — để trống thì app tự chọn · gõ <b>{tap}</b> = số tập, <b>{tet}</b> = số ngày tới Tết</span><input type="text" id="o-hookchu" maxlength="90" placeholder="VD: Cùng mình dọn nghĩa trang để các anh đón Tết · Tập {tap}"></label>
       <label class="o" id="o-thoithat-o"><span>Thời gian làm thật (cho hook ⏱ đồng hồ) — để trống thì app tự tính từ video</span><input type="text" id="o-thoithat" maxlength="20" placeholder="VD: 6 tiếng"></label>
       <label class="o"><span>Kho câu hook theo chủ đề — câu đã dùng ở tập trước có dấu ✓ (tránh lặp trong series)</span></label>
       <div class="hang" id="cd-hook"></div>
@@ -2013,7 +2013,7 @@ function moSuaTren(c) {
   const h = HIT.find(z => z.k === c.k && (c.k !== 'chu' || z.d === c.d)), khung = CV.parentElement, r = CV.getBoundingClientRect(), rk = khung.getBoundingClientRect();
   const sx = r.width / 360, sy = r.height / 640, cu = O_SUA[c.k].lay(c);
   const el = document.createElement('div'); el.className = 'o-sua';
-  el.innerHTML = `<textarea rows="2" maxlength="140" enterkeyhint="done"></textarea><div class="hang"><button class="nut chinh" data-os="xong">✓ Xong</button>${c.k === 'chu' ? '<button class="nut do" data-os="xoa">🗑 Xoá</button>' : ''}<button class="nut" data-os="huy">Huỷ</button></div><small>Gõ là video đổi ngay · Enter = xong</small>`;
+  el.innerHTML = `<textarea rows="2" maxlength="140" enterkeyhint="done"></textarea><div class="hang"><button class="nut chinh" data-os="xong">✓ Xong</button>${c.k === 'chu' ? '<button class="nut do" data-os="xoa">🗑 Xoá</button>' : ''}${c.k === 'hook' ? '<button class="nut" data-os="luu" title="Lưu câu này vào kho Câu của anh">⭐ Lưu</button>' : ''}<button class="nut" data-os="huy">Huỷ</button></div><small>Gõ là video đổi ngay · Enter = xong</small>`;
   const w = Math.max(r.width * 0.86, h ? (h.x1 - h.x0) * sx + 20 : 0);
   el.style.width = Math.min(r.width - 12, w) + 'px'; el.style.left = (r.left - rk.left + (r.width - Math.min(r.width - 12, w)) / 2) + 'px'; khung.appendChild(el);
   {   // đặt ô gõ trên hoặc dưới dòng chữ (không che) để thấy video đổi ngay khi gõ
@@ -2030,6 +2030,7 @@ function moSuaTren(c) {
   el.addEventListener('pointerdown', e => { if (e.target.closest('[data-os]')) e.preventDefault(); });   // bấm nút không làm mất bàn phím trước
   el.addEventListener('click', e => { const b = e.target.closest('[data-os]'); if (!b) return; const k = b.dataset.os;
     if (k === 'xoa') { ta.value = ''; O_SUA.chu.ghi('', c); ST.chon = null; dongSuaTren(); bao('Đã xoá chữ trên đoạn này', 2500); }
+    else if (k === 'luu') { dongSuaTren(); luuHookRieng(CFG.hookChu); }
     else dongSuaTren(false, k === 'huy'); });
   setTimeout(() => { ta.focus(); try { ta.setSelectionRange(0, ta.value.length); } catch (e) {} }, 30);
   if (r.top < 70 || r.top > innerHeight * 0.5) CV.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2690,11 +2691,12 @@ $('#b-hook-ngau').onclick = () => {
   if (!con.length) { con = ds.filter(t => t !== CFG.hookChu); bao('Đã dùng hết câu trong chủ đề này — chọn lại từ đầu'); }
   chonHook(con[Math.floor(Math.random() * con.length)] || ds[0]);
 };
-$('#b-hook-luu').onclick = () => {
-  const t = nfc($('#o-hookchu').value.trim()); if (!t) return bao('Gõ câu hook vào ô trên trước đã');
+function luuHookRieng(t) {   // lưu câu hook của anh vào kho riêng (dùng lại mọi tập, có trong kế hoạch quay)
+  t = nfc((t || '').trim()); if (!t) return bao('Gõ câu hook trước đã');
   const r = hookRieng(); if (!r.includes(t)) { r.push(t); nho.dat(KHO_RIENG, JSON.stringify(r)); }
-  CFG.chuDe = 'cuaanh'; luu(); veKhoHook(); bao('Đã lưu vào ⭐ Câu của anh');
-};
+  CFG.chuDe = 'cuaanh'; luu(); veKhoHook(); bao('⭐ Đã lưu vào Câu của anh (' + r.length + ' câu) — lần sau lên kế hoạch app tự gợi ý câu này', 4000);
+}
+$('#b-hook-luu').onclick = () => luuHookRieng(CFG.hookChu || $('#o-hookchu').value);
 $('#ds-series').onclick = e => { const b = e.target.closest('[data-sid]'); if (b && b.dataset.sid !== SR.dang) chuyenSeries(b.dataset.sid); };
 $('#b-series-moi').onclick = () => {
   const ten = nfc($('#o-series-moi').value.trim()); if (!ten) { $('#o-series-moi').focus(); return bao('Gõ tên series mới vào ô bên cạnh'); }
@@ -2915,6 +2917,7 @@ function lenKeHoach(chuDe, noi, dip) {   // ghép kế hoạch ngẫu nhiên t�
     if (z.tapHook) { kh.hook = [z.tapHook[0], chon1(z.tapHook.slice(1)), ...tron3(z.hook, 2).map(ds)]; kh.ten = [chon1(z.tapTen), ...kh.ten.slice(0, 2)]; }   // chuỗi theo tập: câu có số tập + đếm ngược Tết, chọn sẵn câu đầu
     kh.canh[0].loi = ds(chon1(z.mo.filter(co))); kh.canh[5].loi = ds(chon1(z.ket)); kh.manKet = z.manKet;
   }
+  const rieng = hookRieng().filter(t => !kh.hook.includes(t)); if (rieng.length) kh.hook.push(chon1(rieng));   // câu anh tự lưu: luôn có 1 câu để chọn
   return kh;
 }
 function veDip() {
