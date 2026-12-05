@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧹%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800;900&family=Baloo+2:wght@600;800&family=Nunito:wght@700;900&family=Dancing+Script:wght@700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800;900&family=Baloo+2:wght@600;800&family=Nunito:wght@700;900&family=Dancing+Script:wght@700&family=Lora:wght@500;600;700&family=Montserrat:wght@600;800;900&family=Oswald:wght@500;700&family=Anton&family=Playfair+Display:wght@600;800;900&family=Merriweather:wght@700;900&family=Pacifico&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{--nen:#0f1115;--the:#181b22;--the2:#20242d;--vien:#2c313c;--chu:#f1f3f7;--mo:#9aa3b2;--nhan:#22c3a6;--nhan2:#7dd3fc;--do:#ff6b81;--r:14px}
 *{box-sizing:border-box}
@@ -153,7 +153,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.2 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.3 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -335,7 +335,10 @@ const PHONG = {
 const CHUYEN = { tu: 'Tự theo phong cách', tron2: '🎲 Trộn tất cả kiểu', lau: '🧽 Lau kính (vệt sáng chéo)', tron: '⭕ Mở tròn', xoay: '🌀 Xoay + zoom', ro: '🌅 Loé nắng (light leak)', glitch: '📺 Nhiễu sóng', lat: '🔄 Lật thẻ', mo: 'Mờ dần', flash: 'Loé sáng', zoom: 'Zoom', truot: 'Lướt nhanh', cat: 'Cắt thẳng' };
 const CU_DS = { chill: '["mo","zoom"]', dama: '["zoom","flash"]', soi: '["truot","flash","zoom"]' };   // bộ cũ ≤ v2.4 → tự nâng lên bộ mới
 const TR = { mo: 0.45, flash: 0.32, zoom: 0.36, truot: 0.3, cat: 0, lau: 0.5, tron: 0.45, xoay: 0.4, ro: 0.6, glitch: 0.3, lat: 0.42 };
-const FONTS = { 'Be Vietnam Pro': 'Hiện đại', 'Nunito': 'Mềm mại', 'Baloo 2': 'Tròn dễ thương', 'Lora': 'Trang nhã (có chân)' };
+const FONTS = { 'Be Vietnam Pro': 'Hiện đại', 'Montserrat': 'Mạnh mẽ', 'Oswald': 'Cao gọn kiểu bản tin', 'Anton': 'Đậm to kiểu poster', 'Nunito': 'Mềm mại', 'Baloo 2': 'Tròn dễ thương', 'Lora': 'Trang nhã (có chân)', 'Playfair Display': 'Sang trọng điện ảnh', 'Merriweather': 'Trang trọng, dễ đọc', 'Dancing Script': 'Viết tay mềm mại', 'Pacifico': 'Viết tay vui tươi', 'Patrick Hand': 'Chữ tay mộc mạc' };
+/* font chỉ có 1 độ đậm: ép về 400 để trình duyệt không tự "làm đậm giả" (nhoè, xấu chữ) */
+(() => { const MOT = /"(Anton|Pacifico|Patrick Hand)"/, fd = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
+  if (fd && fd.set) Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { if (MOT.test(v)) v = String(v).replace(/^((?:italic )?)\d{3} /, '$1400 '); fd.set.call(this, v); } }); })();
 const MAU_DEM = ['Ngôi mộ thứ {n} được chăm sóc', 'Đã chăm sóc {n} ngôi mộ', 'Ngôi nhà thứ {n} được dọn sau lũ', 'Ngày thứ {n}', 'Hành trình ngày thứ {n}', 'Bữa sáng thứ {n} cho vợ'];
 const KIEU_DOAN = { nhan: '🏷 Nhãn màu bật lên', duoi: '📺 Lower-third như truyền hình', dienanh: '🎬 Điện ảnh (chữ mảnh, hiện mờ dần)' };
 const MAU_NHANH = ['#22c3a6', '#38bdf8', '#f4b183', '#facc15', '#f472b6', '#a78bfa', '#e5e7eb'];
@@ -363,8 +366,8 @@ const KHO_HOOK = {
 };
 /* bộ gợi ý 1 chạm cho từng loại series */
 const BO_GOI_Y = {
-  nghiatrang: { ten: '🌼 Dọn nghĩa trang', mo: 'Trang nghiêm · mở màn điện ảnh · chữ gõ từng chữ', phong: 'trangnghiem', dem: 'Ngôi mộ thứ {n} được chăm sóc', dat: { hook: 'phim', kieuChu: 'go', chuyen: 'tu', chuDe: 'nghiatrang', ketTieuDe: 'Sạch sẽ, khang trang 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🙏' } },
-  lietsy: { ten: '⭐ Nghĩa trang liệt sĩ', mo: 'Trang nghiêm · đen trắng → màu (hồi sinh) · tri ân', phong: 'trangnghiem', dem: 'Ngôi mộ thứ {n} được chăm sóc', dat: { hook: 'mau', kieuChu: 'go', chuyen: 'tu', chuDe: 'lietsy', ketTieuDe: 'Đời đời nhớ ơn các anh hùng liệt sĩ 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🌼' } },
+  nghiatrang: { ten: '🌼 Dọn nghĩa trang', mo: 'Trang nghiêm · mở màn điện ảnh · chữ gõ từng chữ', phong: 'trangnghiem', dem: 'Ngôi mộ thứ {n} được chăm sóc', dat: { hook: 'phim', kieuChu: 'trang', chuyen: 'tu', chuDe: 'nghiatrang', ketTieuDe: 'Sạch sẽ, khang trang 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🙏' } },
+  lietsy: { ten: '⭐ Nghĩa trang liệt sĩ', mo: 'Trang nghiêm · đen trắng → màu (hồi sinh) · tri ân', phong: 'trangnghiem', dem: 'Ngôi mộ thứ {n} được chăm sóc', dat: { hook: 'mau', kieuChu: 'trang', chuyen: 'tu', chuDe: 'lietsy', ketTieuDe: 'Đời đời nhớ ơn các anh hùng liệt sĩ 🙏', ketChu: 'Theo dõi để cùng lan toả việc tốt 🌼' } },
   baolu: { ten: '🌊 Khắc phục bão lũ', mo: 'Đã mắt · thanh so sánh trước / sau · phụ đề karaoke', phong: 'dama', dem: 'Ngôi nhà thứ {n} được dọn sau lũ', dat: { hook: 'sosanh', kieuChu: 'phude', chuyen: 'tu', chuDe: 'baolu', lap: false, ketTieuDe: 'Cùng nhau vượt qua 💪', ketChu: 'Theo dõi để đi cùng mình chuyến sau 🤝' } },
   khoinghiep: { ten: '💼 Khởi nghiệp vệ sinh', mo: 'Sôi động · đồng hồ “mấy tiếng → 30 giây” · chữ đóng dấu', phong: 'soi', dat: { hook: 'dongho', kieuChu: 'dau', chuyen: 'tu', chuDe: 'khoinghiep', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } },
   dondep: { ten: '🧹 Dọn dẹp', mo: 'Đã mắt · lau lộ cảnh sạch · chữ bật từng từ', phong: 'dama', dat: { hook: 'lau', kieuChu: 'nay', chuyen: 'tu', chuDe: 'chung', ketTieuDe: 'Xong rồi nè ✨', ketChu: 'Follow để xem tập sau nha 🫶' } },
@@ -1057,7 +1060,7 @@ function veHook(x, W, H, loc, dai) {
     if (loc >= DAP) { x.fillStyle = `rgba(255,255,255,${0.75 * Math.max(0, 1 - sau / 0.18)})`; x.fillRect(0, 0, W, H); }
   }
 }
-const KIEU_CHU = { dau: '🔖 Đóng dấu (nền màu, dập xuống)', go: '⌨️ Gõ từng chữ (có con trỏ)', nay: '🎈 Bật từng từ, từ cuối màu nhấn', neon: '💡 Neon phát sáng chớp nháy', glitch: '📺 Nhiễu sóng (glitch đỏ-xanh)', phude: '💬 Phụ đề karaoke (dưới màn hình)' };
+const KIEU_CHU = { trang: '🕊 Hiện mờ từng dòng (trang nghiêm)', vietay: '✍️ Viết tay (chữ hiện dần như đang viết)', ngang: '📰 Trượt từng dòng kiểu bản tin', mo: '🌫 Nhoè → nét (lấy nét như máy ảnh)', noi: '🧱 Chữ nổi 3D kiểu poster', dau: '🔖 Đóng dấu (nền màu, dập xuống)', go: '⌨️ Gõ từng chữ (có con trỏ)', nay: '🎈 Bật từng từ, từ cuối màu nhấn', neon: '💡 Neon phát sáng chớp nháy', glitch: '📺 Nhiễu sóng (glitch đỏ-xanh)', phude: '💬 Phụ đề karaoke (dưới màn hình)' };
 const thoiGo = (td, dai) => Math.min(0.045, dai * 0.5 / Math.max(1, [...td].length));   // giây / ký tự khi gõ
 const KHUNG_HOOK = { mac: 'Theo kiểu chữ (mặc định)', vang: '🏅 Viền vàng trang nhã (góc hoa văn)', kinh: '🪟 Kính mờ sang trọng', bang: '🎗 Băng rôn đỏ sao vàng', gradient: '🌈 Thẻ chuyển sắc phát sáng', ngoac: '📷 Khung ngắm máy quay' };
 const coKhung = () => (CFG.khungHook || 'mac') !== 'mac';
@@ -1146,6 +1149,32 @@ function veChuHook(x, W, H, loc, dai) {
     dong.forEach((s, i) => { const y = y0 + i * lh;
       x.shadowColor = CFG.mau; x.shadowBlur = 5 * u; x.lineWidth = 1.4 * u; x.strokeStyle = CFG.mau; x.strokeText(s, W / 2, y); x.strokeText(s, W / 2, y);
       x.shadowBlur = 2 * u; x.shadowColor = '#fff'; x.fillStyle = '#fff'; x.fillText(s, W / 2, y); });
+  } else if (kieu === 'trang') {   // từng dòng hiện mờ dần, giãn chữ thu lại, nâng nhẹ — lắng đọng
+    x.font = `700 ${8.4 * u}px ${F()}`;
+    dong.forEach((s2, i) => { const p = eo(clamp((loc - 0.08 - i * 0.28) / 0.75, 0, 1)); if (p <= 0) return;
+      x.save(); x.globalAlpha = ra * p; try { x.letterSpacing = ((1 - p) * 1.6 * u).toFixed(1) + 'px'; } catch (e) {}
+      x.shadowColor = 'rgba(0,0,0,.75)'; x.shadowBlur = 2.4 * u; x.fillStyle = '#fff'; x.fillText(s2, W / 2, y0 + i * lh + (1 - p) * 1.8 * u); x.restore(); });
+  } else if (kieu === 'vietay') {   // viết tay: lộ dần từ trái sang theo từng dòng, có ngòi bút màu nhấn
+    const tong2 = dong.reduce((a, s2) => a + x.measureText(s2).width, 0), q = clamp((loc - 0.05) / Math.max(0.4, dai * 0.62), 0, 1) * tong2; let da = 0;
+    dong.forEach((s2, i) => { const w2 = x.measureText(s2).width, X0 = W / 2 - w2 / 2, hien = clamp(q - da, 0, w2); da += w2; if (hien <= 0) return;
+      x.save(); x.globalAlpha = ra; x.beginPath(); x.rect(X0 - u, y0 + i * lh - lh * 0.7, hien + u, lh * 1.4); x.clip();
+      x.lineWidth = 1.8 * u; x.lineJoin = 'round'; x.strokeStyle = 'rgba(0,0,0,.8)'; x.strokeText(s2, W / 2, y0 + i * lh); x.fillStyle = '#fff'; x.fillText(s2, W / 2, y0 + i * lh); x.restore();
+      if (hien < w2) { x.save(); x.globalAlpha = ra; x.fillStyle = CFG.mau; x.shadowColor = CFG.mau; x.shadowBlur = 2 * u; x.beginPath(); x.arc(X0 + hien, y0 + i * lh + 2.5 * u, 0.9 * u, 0, Math.PI * 2); x.fill(); x.restore(); } });
+  } else if (kieu === 'ngang') {   // bản tin: từng dòng trượt vào xen kẽ trái / phải trên dải màu
+    dong.forEach((s2, i) => { const p = eo(clamp((loc - 0.04 - i * 0.13) / 0.32, 0, 1)); if (p <= 0) return; const huong = i % 2 ? 1 : -1, dx = (1 - p) * huong * W * 0.7, w2 = x.measureText(s2).width + 5 * u, yy = y0 + i * lh;
+      x.save(); x.globalAlpha = ra; x.translate(dx, 0);
+      if (!coKhung()) { x.fillStyle = i === 0 ? CFG.mau : 'rgba(10,12,18,.82)'; x.fillRect(W / 2 - w2 / 2, yy - lh * 0.46, w2, lh * 0.92); x.fillStyle = i === 0 ? 'rgba(10,12,18,.9)' : CFG.mau; x.fillRect(W / 2 - w2 / 2 - 1.2 * u, yy - lh * 0.46, 1.2 * u, lh * 0.92); }
+      x.fillStyle = !coKhung() && i === 0 ? mauChu(CFG.mau) : '#fff'; x.fillText(s2, W / 2, yy + 0.3 * u); x.restore(); });
+  } else if (kieu === 'mo') {   // nhoè → nét như máy ảnh lấy nét, phóng nhẹ về đúng cỡ
+    const p = eo(clamp((loc - 0.04) / 0.55, 0, 1)); x.save(); x.globalAlpha = ra * clamp(p * 1.6, 0, 1);
+    const sc = 1.14 - 0.14 * p, cy0 = y0 + (dong.length - 1) * lh / 2; x.translate(W / 2, cy0); x.scale(sc, sc); x.translate(-W / 2, -cy0);
+    if (p < 1) x.filter = `blur(${((1 - p) * 2.6 * u).toFixed(1)}px)`; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 2 * u; x.fillStyle = '#fff';
+    dong.forEach((s2, i) => x.fillText(s2, W / 2, y0 + i * lh)); x.filter = 'none'; x.restore();
+  } else if (kieu === 'noi') {   // chữ nổi 3D: nhiều lớp đổ bóng màu đậm + viền màu nhấn, bật lên
+    const p = back(clamp((loc - 0.04) / 0.38, 0, 1)); if (p > 0) { x.save(); x.globalAlpha = ra; const cy0 = y0 + (dong.length - 1) * lh / 2; x.translate(W / 2, cy0); x.scale(p, p); x.rotate(-0.03); x.translate(-W / 2, -cy0);
+      const sau = MSAC(CFG.mau, 0).replace(/(\d+)%\)$/, (m, l) => Math.max(14, l - 30) + '%)'); x.lineJoin = 'round';
+      for (let k2 = 7; k2 >= 1; k2--) { x.fillStyle = sau; dong.forEach((s2, i) => x.fillText(s2, W / 2 + k2 * 0.32 * u, y0 + i * lh + k2 * 0.32 * u)); }
+      x.lineWidth = 1.1 * u; x.strokeStyle = CFG.mau; dong.forEach((s2, i) => x.strokeText(s2, W / 2, y0 + i * lh)); x.fillStyle = '#fff'; dong.forEach((s2, i) => x.fillText(s2, W / 2, y0 + i * lh)); x.restore(); }
   } else {   // glitch: lệch đỏ / xanh, cắt lát trượt ngang lúc đầu rồi đứng yên
     const nhieu = loc < 0.4 || hash(f + 0.5) > 0.9 ? 1 : 0, dx = nhieu ? (hash(f) - 0.5) * 4 * u : 0.5 * u;
     x.globalAlpha = ra * clamp(loc / 0.04, 0, 1);
@@ -1813,6 +1842,8 @@ async function lamTieng(T, sr) {
         else if (kc === 'nay') { const ws = td.split(/\s+/), b = Math.min(0.12, m.d.giay * 0.45 / ws.length); ws.forEach((w, k) => hu.poc(m.s + 0.08 + k * b)); }
         else if (kc === 'neon') hu.dien(m.s, 0.45);
         else if (kc === 'phude') hu.poc(m.s + 0.03);
+        else if (kc === 'ngang') { const nd = Math.min(3, Math.ceil(td.length / 14)); for (let k = 0; k < nd; k++) if (!tn) hu.vut(m.s + 0.04 + k * 0.13); }
+        else if (kc === 'trang' || kc === 'mo' || kc === 'vietay') { /* êm, không tiếng chữ */ }
         else hu.bup(m.s + 0.06);
         if (CFG.hook === 'nhanh') { const n = 2 + ((S.ts && S.ts.giua) || []).length; const bt = nhipHook(); for (let k = 0; k < n; k++) hu.bup(m.s + k * bt); hu.ting(m.s + (n - 1) * bt + 0.05); }
         else if (CFG.hook === 'chia') hu.ting(m.s + 0.9);
@@ -1839,7 +1870,7 @@ function napThuVien() {
   if (window.Mp4Muxer) return Promise.resolve();
   return new Promise((ok, loi) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js'; s.onload = ok; s.onerror = () => loi(new Error('Không tải được bộ đóng gói MP4 — kiểm tra mạng')); document.head.appendChild(s); });
 }
-async function napFont() { try { await Promise.all([`900 40px "${CFG.font}"`, `800 40px "${CFG.font}"`, `700 40px "${CFG.font}"`].map(f => document.fonts.load(f, 'Tập Ạ✨'))); await document.fonts.ready; } catch (e) {} }
+async function napFont() { try { await Promise.all([`900 40px "${CFG.font}"`, `800 40px "${CFG.font}"`, `700 40px "${CFG.font}"`, `600 40px "${CFG.font}"`, `400 40px "${CFG.font}"`].map(f => document.fonts.load(f, 'Tập Ạ ữ ộ ẫ ✨'))); await document.fonts.ready; } catch (e) {} }
 async function xuat() {
   if (S.ban) return;
   if (!S.doan.length) { if (!S.clips.length) return bao('Chọn video thô ở mục 1 trước đã'); bao('Chưa có bản nháp — đang tự dựng trước rồi xuất…', 4000); await dungLai(); if (!S.doan.length) return; }
