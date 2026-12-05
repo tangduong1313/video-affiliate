@@ -527,6 +527,9 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
 @keyframes sangLen{0%{box-shadow:0 0 0 0 rgba(94,234,212,.0)}12%{box-shadow:0 0 0 4px rgba(94,234,212,.85),0 0 30px rgba(94,234,212,.45)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
 .ve-cu{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;border:1px solid rgba(94,234,212,.6);background:rgba(10,30,28,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ccfbf1;font-weight:800;font-size:14px;padding:10px 15px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:veCuVao .25s ease-out}
 @keyframes veCuVao{from{transform:translateY(12px);opacity:0}}
+.ve-cu.nhun{animation:veCuVao .25s ease-out,veCuNhun 1.2s ease-in-out .3s 2}
+@keyframes veCuNhun{50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(94,234,212,.25),0 10px 26px rgba(0,0,0,.5)}}
+.ve-cu{font-size:15px;padding:12px 18px}
 @media (min-width:861px){.ve-cu{bottom:24px}}
 .buoc-nav a.dang{background:none!important;box-shadow:none!important;color:var(--mo)}
 .buoc-nav a.dang i{box-shadow:0 0 0 2px rgba(94,234,212,.7)}
@@ -537,7 +540,7 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v7.2</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v7.3</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <button class="nut nho vp-mo" id="vp-mo" title="Văn phòng AI: đội Hoa – Nam – Vy soạn tập mới, xếp lịch, phân tích kênh">🏢<span class="cn"> Văn phòng AI</span></button><a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -3263,7 +3266,7 @@ function diToi(el, block = 'start', nho1 = true) {
 }
 function hienVeCu() {
   const b = $('#ve-cu'); if (!b || !DI.cu) return; b.innerHTML = '↩ Về ' + esc(DI.cu.ten); b.hidden = false;
-  clearTimeout(DI.hen); DI.hen = setTimeout(() => { b.hidden = true; }, 25000);
+  b.classList.remove('nhun'); void b.offsetWidth; b.classList.add('nhun');
 }
 if (!$('#ve-cu')) { const nv = document.createElement('button'); nv.className = 've-cu'; nv.id = 've-cu'; nv.hidden = true; document.body.appendChild(nv); }
 $('#ve-cu').onclick = () => { if (!DI.cu) return; window.scrollTo({ top: DI.cu.y, behavior: 'smooth' }); DI.cu = null; $('#ve-cu').hidden = true; };
