@@ -359,7 +359,9 @@ details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:
 .trai:has(#trong:not([hidden])) .dk{display:none}
 @keyframes noi{50%{transform:translateY(-5px)}}
 @media (max-width:860px){
-  .khung:has(#trong:not([hidden])){aspect-ratio:auto;height:230px;width:100%}
+  .khung:has(#trong:not([hidden])){display:none}
+  .trai:has(#trong:not([hidden])) .tiep{margin-top:0}
+  .trai:has(#trong:not([hidden])) #suatay-mo{display:none}
   .khung:has(#trong:not([hidden])) canvas{visibility:hidden}
   .thanh-day{background:rgba(13,15,19,.8);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-top-color:var(--vien2);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
   .thanh-day .nut{border-radius:14px;font-size:15px}
@@ -426,12 +428,26 @@ h4{font-size:12.5px;letter-spacing:.06em}
 }
 
 @media (max-width:520px){.kh-nut{flex-wrap:nowrap;gap:6px}.kh-nut .chinh{min-width:0;flex:1;white-space:normal;line-height:1.2}.kh-nut .nut{padding:9px 11px}}
+
+/* thẻ Việc tiếp theo */
+.tiep{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;margin-top:12px;padding:12px 13px;border-radius:16px;border:1px solid transparent;background:linear-gradient(150deg,#14302d,#151d2b) padding-box,linear-gradient(135deg,rgba(94,234,212,.75),rgba(14,165,233,.5),rgba(167,139,250,.45)) border-box;box-shadow:0 12px 28px -16px rgba(34,195,166,.6)}
+.tiep:empty{display:none}
+.tiep-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.07);font-style:normal;font-size:23px;grid-row:span 1}
+.tiep-nd{min-width:0;display:flex;flex-direction:column;gap:1px}
+.tiep-nd small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5eead4}
+.tiep-nd b{font-size:15px;line-height:1.3}
+.tiep-nd span{font-size:12.5px;color:var(--mo);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tiep-nut{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
+.tiep-nut .nut{flex:1;padding:10px 8px;border-radius:12px;font-size:14.5px}
+.tiep-nut .nut.chinh{flex:1.4}
+.tiep[data-k="ban"] .tiep-ic{animation:noi 1.4s ease-in-out infinite}
+.tiep[data-k="xong"]{background:linear-gradient(150deg,#163a2b,#1a2433) padding-box,linear-gradient(135deg,#86efac,#5eead4,#fde68a) border-box}
 </style>
 </head>
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.5</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.6</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -440,6 +456,7 @@ h4{font-size:12.5px;letter-spacing:.06em}
   <div class="trai">
     <div class="khung"><canvas id="cv" width="360" height="640"></canvas><div class="trong" id="trong"><span><i class="bieu-trong">🎬</i><b style="color:#fff;font-size:16px">Chưa có video</b>Thả video ở bước 2 — app tự dựng bản nháp ở đây<a class="nut chinh nho" href="#b2">＋ Thả video</a></span></div></div>
     <div class="dk"><button class="nut nho" id="b-phat">▶</button><input type="range" id="tua" min="0" max="1" step="0.01" value="0"><span class="tg" id="tg">0:00 / 0:00</span></div>
+    <div class="tiep" id="tiep"></div>
     <div class="tl" id="tl" hidden>
       <div class="tl-bar"><b style="color:var(--chu)">🎞 Dòng thời gian</b><span style="flex:1"></span><button class="nut nho" id="tl-nho" title="Thu nhỏ">－</button><button class="nut nho" id="tl-vua" title="Vừa khung">Vừa</button><button class="nut nho" id="tl-to" title="Phóng to">＋</button></div>
       <div class="tl-cuon" id="tl-cuon"><div class="tl-noi" id="tl-noi"></div></div>
@@ -2630,8 +2647,9 @@ async function anhBia() {
 /* ---------- Cài đặt & nút ---------- */
 function capBuoc() {   // thanh bước: tô ✓ bước đã làm, bước đang tới
   const xong = { 1: !!(typeof KH !== 'undefined' && KH && KH.bat), 2: S.clips.length > 0, 3: S.doan.length > 0, 4: !!window.__kq };
-  const dang = !xong[2] ? 2 : !xong[4] ? 3 : 4;
+  const dang = !xong[1] && !xong[2] ? 1 : !xong[2] ? 2 : !xong[4] ? 3 : 4;
   $$('#buoc-nav a').forEach(a => { const b = +a.dataset.b; a.classList.toggle('xong', !!xong[b]); a.classList.toggle('dang', b === dang); });
+  if (typeof veTiep === 'function') try { veTiep(); } catch (e) {}
 }
 function capNut() { if (S.doan.length && $('#hd-dau') && !$('#hd-dau').hidden) { $('#hd-dau').hidden = true; nho.dat('ddv-hd', '1'); } if (typeof capBuoc === 'function') try { capBuoc(); } catch (e) {} $('#b-dung').disabled = !S.clips.length || S.ban; $('#b-xuat').disabled = S.ban; $('#b-bia').disabled = S.ban; $('#b-them').disabled = !S.clips.length; }
 function chips(o, ds, khoa, sau) {
@@ -3091,6 +3109,48 @@ $('#td-dung').onclick = () => { if (!S.clips.length) { $('#b2').scrollIntoView({
 $('#td-xuat').onclick = () => { $('#b4').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#b-xuat').click(); };
 const capTD = () => { $('#td-xem').textContent = TG.chay ? '⏸ Dừng' : '▶ Xem'; }; setInterval(capTD, 400);
 capBuoc();
+/* ---------- thẻ "Việc tiếp theo": luôn chỉ 1 việc cần làm + nút bấm luôn ---------- */
+function viecTiep() {
+  const tap = +CFG.tap || 1;
+  if (S.ban) return { k: 'ban', ic: '⏳', t: 'App đang làm…', s: 'Đợi chút nhé — xong là báo ngay', nut: [] };
+  if (window.__kq) return { k: 'xong', ic: '🎉', t: 'Video xuất xong rồi!', s: 'Lưu vào Ảnh hoặc đăng TikTok — caption đã có sẵn ở bước 4', nut: [['📤 Lưu / Đăng', 'chiase', 1], ['➡ Làm tập ' + (tap + 1), 'taptoi']] };
+  if (S.doan.length) {
+    const i = CFG.cheDoO ? S.o.findIndex(o => !o.cid) : -1;
+    if (i >= 0) return { k: 'thieu' + i, ic: '🎬', t: `Còn thiếu ô ${i + 1}: ${S.o[i].ten}`, s: 'Video đã dựng tạm — quay thêm cho đủ, hoặc xuất luôn', nut: [['📹 Quay ô ' + (i + 1), 'quay:' + i, 1], ['⬇ Xuất luôn', 'xuat']] };
+    return { k: 'dung', ic: '✅', t: 'Video đã dựng xong', s: 'Xem lại · chạm 2 lần vào chữ để sửa · ưng rồi thì xuất', nut: [['⬇ Xuất video', 'xuat', 1], ['▶ Xem', 'xem']] };
+  }
+  if (CFG.cheDoO) {
+    if (!(KH && KH.bat)) return { k: 'kh', ic: '📋', t: 'Chọn chủ đề → app soạn kịch bản', s: '6 cảnh, câu hook, câu nói — in ra 1 trang mang theo được', nut: [['📋 Xem kịch bản', 'b1', 1]] };
+    const i = Math.max(0, S.o.findIndex(o => !o.cid)), o = S.o[i] || {};
+    return { k: 'o' + i, ic: '📹', t: `Quay ô ${i + 1}: ${o.ten || ''}`, s: o.huong || o.goi || '', nut: [['📹 Quay', 'quay:' + i, 1], ['＋ Chọn video', 'chon:' + i]] };
+  }
+  return { k: 'tha', ic: '🎬', t: 'Chọn video đã quay', s: 'Thả 1 hay nhiều video — app tự cắt, ghép, chèn chữ, nhạc', nut: [['＋ Chọn video', 'chontu', 1]] };
+}
+let tiepKy = '';
+function veTiep() {
+  const v = viecTiep(), el = $('#tiep'); if (!el) return; const ky = JSON.stringify(v); if (ky === tiepKy) return; tiepKy = ky;
+  el.dataset.k = v.k.replace(/\d+$/, '');
+  el.innerHTML = `<i class="tiep-ic">${v.ic}</i><div class="tiep-nd"><small>Việc tiếp theo</small><b>${esc(v.t)}</b>${v.s ? `<span>${esc(v.s)}</span>` : ''}</div>${v.nut.length ? `<div class="tiep-nut">${v.nut.map(([t, a, c]) => `<button class="nut${c ? ' chinh' : ''}" data-tiep="${a}">${t}</button>`).join('')}</div>` : ''}`;
+}
+$('#tiep').addEventListener('click', e => {
+  const b = e.target.closest('[data-tiep]'); if (!b) return; const [a, i] = b.dataset.tiep.split(':');
+  if (a === 'quay') { const f = document.querySelector(`[data-ofile="${i}"][capture]`); if (f) f.click(); }
+  else if (a === 'chon') { const f = document.querySelector(`[data-ofile="${i}"]:not([capture])`); if (f) f.click(); }
+  else if (a === 'chontu') $('#f-clip').click();
+  else if (a === 'xem') $('#td-xem').click();
+  else if (a === 'xuat') $('#td-xuat').click();
+  else if (a === 'b1') $('#b1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else if (a === 'chiase') { const c = $('#b-chiase') || $('#kq a.nut'); if (c) { c.click(); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+  else if (a === 'taptoi') {
+    if (!confirm(`Bắt đầu tập ${(+CFG.tap || 1) + 1}?\nCác video của tập này sẽ được bỏ khỏi app để quay tập mới (video đã xuất vẫn còn trong máy).`)) return;
+    const t = $('#b-taptoi'); if (t) t.click();
+    S.o.forEach(o => { o.cid = null; delete o.tieng; }); [...S.clips].forEach(c => boClip(c.id)); S.doan = []; S.ts = null; window.__kq = null; $('#kq').innerHTML = '';
+    if (KH) { KH = lenKeHoach(KH.chuDe, KH.noi, KH.dip); luuKH(); }
+    veDoan(); if (CFG.cheDoO) { napKB(); veO(); } veKH(); capNut(); veKhung(); $('#b1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  setTimeout(veTiep, 300);
+});
+setInterval(veTiep, 800);
 /* ---------- tự lưu dự án: Safari iPhone hay tải lại trang khi chuyển app → mở lại vẫn còn nguyên ---------- */
 const idb = (() => { let dbp;
   const mo = () => dbp || (dbp = new Promise((ok, loi) => { const r = indexedDB.open('ddv-duan', 1); r.onupgradeneeded = () => { r.result.createObjectStore('tep'); r.result.createObjectStore('trang'); }; r.onsuccess = () => ok(r.result); r.onerror = () => loi(r.error); }));
