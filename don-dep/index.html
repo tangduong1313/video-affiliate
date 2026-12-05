@@ -93,6 +93,8 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 .tl-giong{position:absolute;top:96px;height:14px;border-radius:5px;background:#a78bfa;font-size:9.5px;font-weight:700;color:#1e1035;padding:0 4px;box-sizing:border-box;white-space:nowrap;overflow:hidden;pointer-events:none}
 .tl-nhip{position:absolute;top:114px;width:1px;height:8px;background:rgba(250,204,21,.5);pointer-events:none}
 .tl-nhip.m{height:10px;top:112px;background:rgba(250,204,21,.95)}
+.tl-cc{position:absolute;top:19px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#0b0d12;border:1px solid var(--nhan);font-size:10px;line-height:16px;text-align:center;z-index:4;cursor:pointer;font-style:normal}
+.tl-cc.rieng{background:var(--nhan);color:#062b25;border-color:#fff}
 .tl-dau{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px #000;pointer-events:none;z-index:6}
 .tl-dau::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:#fff}
 .tl-sua{padding:8px;border-top:1px solid var(--vien);font-size:13px;min-height:20px}
@@ -107,6 +109,8 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 .kh-canh li small{color:var(--mo)}
 .kh-canh li.xong b{color:var(--nhan)}
 .kh-loi{color:#c4b5fd}
+.kh-noi{color:#93c5fd;margin-top:2px}
+.o-the .noi{display:block;margin-top:2px;color:#93c5fd;font-size:12px;line-height:1.4}
 .kh-cb label.c{margin-top:4px;font-size:13.5px}
 .kh-dang{margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(34,195,166,.12);border:1px solid rgba(34,195,166,.4);font-size:13.5px}
 .o-the .huong{display:block;margin-top:4px;color:#fde68a;font-size:12px;line-height:1.4}
@@ -153,7 +157,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.3 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.4 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -332,9 +336,10 @@ const PHONG = {
   trangnghiem: { ten: '🙏 Trang nghiêm', mo: 'Chậm rãi, màu trầm, không lấp lánh — hợp thiện nguyện, nghĩa trang', dat: { font: 'Lora', mau: '#d6b46a', loc: 'dienanh', chuyen: 'tu', dsChuyen: ['mo', 'ro', 'mo'], ts: 'quet', nhac: 'tram', amNhac: 70, amGoc: 80, vig: true, hat: false, kb: true, ramp: true, lap: false, badge: false, thanh: true, amHu: 30, kieuChuDoan: 'dienanh', vien2: true, canSang: true, khungHook: 'vang' } },
   toigian: { ten: '◻ Tối giản', mo: 'Cắt gọn, ít chữ, màu gốc', dat: { font: 'Be Vietnam Pro', mau: '#e5e7eb', loc: 'goc', chuyen: 'tu', dsChuyen: ['cat', 'mo'], ts: 'chia', nhac: 'nhe', amNhac: 50, amGoc: 85, vig: false, hat: false, kb: false, ramp: true, lap: false, badge: false, thanh: false, amHu: 35, kieuChuDoan: 'duoi', vien2: false, canSang: true, khungHook: 'mac' } }
 };
-const CHUYEN = { tu: 'Tự theo phong cách', tron2: '🎲 Trộn tất cả kiểu', lau: '🧽 Lau kính (vệt sáng chéo)', tron: '⭕ Mở tròn', xoay: '🌀 Xoay + zoom', ro: '🌅 Loé nắng (light leak)', glitch: '📺 Nhiễu sóng', lat: '🔄 Lật thẻ', mo: 'Mờ dần', flash: 'Loé sáng', zoom: 'Zoom', truot: 'Lướt nhanh', cat: 'Cắt thẳng' };
+const CHUYEN = { tu: 'Tự theo phong cách', tron2: '🎲 Trộn tất cả kiểu', whip: '💨 Lia nhoè (whip pan)', che: '✋ Che ống kính', xuyen: '🎯 Zoom xuyên', day: '⬆ Đẩy dọc (như vuốt TikTok)', khoi: '▦ Chia khối lật', trangsang: '☀ Mờ qua trắng', den: '🌑 Mờ qua đen (điện ảnh)', lau: '🧽 Lau kính (vệt sáng chéo)', tron: '⭕ Mở tròn', xoay: '🌀 Xoay + zoom', ro: '🌅 Loé nắng (light leak)', glitch: '📺 Nhiễu sóng', lat: '🔄 Lật thẻ', mo: 'Mờ dần', flash: 'Loé sáng', zoom: 'Zoom', truot: 'Lướt nhanh', cat: 'Cắt thẳng' };
+const ICON_CC = { cat: '│', mo: '◐', flash: '⚡', zoom: '🔍', truot: '⇢', lau: '🧽', tron: '⭕', xoay: '🌀', ro: '🌅', glitch: '📺', lat: '🔄', whip: '💨', che: '✋', xuyen: '🎯', day: '⬆', khoi: '▦', trangsang: '☀', den: '🌑' };
 const CU_DS = { chill: '["mo","zoom"]', dama: '["zoom","flash"]', soi: '["truot","flash","zoom"]' };   // bộ cũ ≤ v2.4 → tự nâng lên bộ mới
-const TR = { mo: 0.45, flash: 0.32, zoom: 0.36, truot: 0.3, cat: 0, lau: 0.5, tron: 0.45, xoay: 0.4, ro: 0.6, glitch: 0.3, lat: 0.42 };
+const TR = { whip: 0.3, che: 0.5, xuyen: 0.46, day: 0.4, khoi: 0.55, trangsang: 0.7, den: 0.7, mo: 0.45, flash: 0.32, zoom: 0.36, truot: 0.3, cat: 0, lau: 0.5, tron: 0.45, xoay: 0.4, ro: 0.6, glitch: 0.3, lat: 0.42 };
 const FONTS = { 'Be Vietnam Pro': 'Hiện đại', 'Montserrat': 'Mạnh mẽ', 'Oswald': 'Cao gọn kiểu bản tin', 'Anton': 'Đậm to kiểu poster', 'Nunito': 'Mềm mại', 'Baloo 2': 'Tròn dễ thương', 'Lora': 'Trang nhã (có chân)', 'Playfair Display': 'Sang trọng điện ảnh', 'Merriweather': 'Trang trọng, dễ đọc', 'Dancing Script': 'Viết tay mềm mại', 'Pacifico': 'Viết tay vui tươi', 'Patrick Hand': 'Chữ tay mộc mạc' };
 /* font chỉ có 1 độ đậm: ép về 400 để trình duyệt không tự "làm đậm giả" (nhoè, xấu chữ) */
 (() => { const MOT = /"(Anton|Pacifico|Patrick Hand)"/, fd = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
@@ -688,7 +693,7 @@ function veO() {
       <div class="anh"${c ? ` style="background-image:url('${c.thumb}')"` : ''}>${c ? '' : '🎬'}</div>
       <div><b>${esc(o.ten)}</b>${o.vai ? `<span class="vai" style="background:${o.vai === 'truoc' ? 'rgba(239,68,68,.2);color:#fca5a5' : 'rgba(16,185,129,.2);color:#6ee7b7'}">${o.vai === 'truoc' ? 'TRƯỚC' : 'SAU'}</span>` : ''}
         <small>${c ? `✓ ${esc(c.ten)} · ${gio2(c.dur)} — ` : ''}${esc(o.goi)} · ${KIEU_O[o.kieu]}</small>
-        ${o.huong ? `<span class="huong">🎥 ${esc(o.huong)}</span>` : ''}${o.loi ? `<span class="loi">🎙 Gợi ý nói: “${esc(o.loi)}”</span>` : ''}
+        ${o.huong ? `<span class="huong">🎥 ${esc(o.huong)}</span>` : ''}${o.loi ? `<span class="loi">🎙 Gợi ý nói: “${esc(o.loi)}”</span>` : ''}${o.noiRa ? `<span class="noi">🔀 Cuối đoạn này, nối sang ô ${i + 2}: ${esc(o.noiRa)}</span>` : ''}
         <input type="text" maxlength="60" placeholder="Chữ trên đoạn này (để trống = không chữ)" value="${esc(o.chu)}" data-ochu="${i}">
         ${c ? `<div class="hang" style="margin-top:5px;gap:4px" data-oi="${i}">${nutTieng(o, 'o')}</div>` : ''}</div>
       <div class="hang" style="flex-direction:column;gap:4px"><label class="nut nho${c ? '' : ' chinh'}" title="Mở camera quay luôn đoạn này">📹 ${c ? 'Quay lại' : 'Quay'}<input type="file" accept="video/*" capture="environment" hidden data-ofile="${i}"></label><label class="nut nho" title="Chọn đoạn đã quay trong thư viện">${c ? 'Đổi' : '＋ Chọn'}<input type="file" accept="video/*" hidden data-ofile="${i}"></label>${c ? `<button class="nut nho do" data-oxoa="${i}" title="Bỏ đoạn khỏi ô">✕</button>` : ''}</div></div>`; }).join('');
@@ -705,7 +710,7 @@ async function dungTheoO() {
   const seg = co.map(({ o, i, c }) => {
     const a = Math.min(0.05, c.dur * 0.02), b = Math.max(a + 0.2, c.dur - 0.03), l = b - a;
     const toc = o.kieu === 'nhe' && l > 4 ? Math.min(3, Math.round(l / 3.5 * 10) / 10) : 1;
-    const d = { cid: c.id, a, b, toc, chu: nfc(o.chu || ''), oi: i, okieu: o.kieu, tieng: o.tieng || null }, z = cu.get(i);
+    const d = { cid: c.id, a, b, toc, chu: nfc(o.chu || ''), oi: i, okieu: o.kieu, tieng: o.tieng || null, vao: o.vao || null }, z = cu.get(i);
     if (z && z.cid === c.id) ['vt', 'zm', 'px', 'py'].forEach(k => { if (z[k] != null) d[k] = z[k]; });
     return d;
   });
@@ -749,13 +754,15 @@ function srcOff(d, L) {   // giây trong clip tương ứng thời điểm L c�
 function tocLuc(d, L) { const R = rampR(d); if (!R) return d.toc; const e = dodai(d) - L; return L < R ? 1 + (d.toc - 1) * L / R : e < R ? 1 + (d.toc - 1) * e / R : d.toc; }
 const tong = () => S.doan.reduce((a, d) => a + dodai(d), 0);
 function tim(t) { let s = 0; for (let i = 0; i < S.doan.length; i++) { const d = S.doan[i], l = dodai(d); if (t < s + l || i === S.doan.length - 1) return { d, i, s, l, loc: Math.min(l, Math.max(0, t - s)) }; s += l; } return null; }
+function kieuChuyenTu(i) { const d = S.doan[i]; if (!d) return 'cat'; const v = d.vao; d.vao = null; const k = kieuChuyen(i); d.vao = v; return k; }   // kiểu tự động (bỏ qua chọn riêng)
 function kieuChuyen(i) {
   if (i <= 0) return 'cat';
   const d = S.doan[i];
+  if (d.vao && d.vao !== 'tu' && (CHUYEN[d.vao] || d.vao === 'cat')) return d.vao;   // anh chọn riêng cho chỗ nối này / kế hoạch quay đặt sẵn
   if (S.doan[i - 1].loai === 'hook') return ['phim', 'mau'].includes(CFG.hook) ? 'mo' : ['nhanh', 'chia', 'lau', 'sosanh', 'khoanh', 'dongho'].includes(CFG.hook) ? (TN() ? 'mo' : 'flash') : 'cat';   // kq/chu tự kết bằng đúng khung đầu clip → nối thẳng
   if (d.loai === 'ts') return CFG.chuyen === 'cat' ? 'cat' : 'flash';
   if (d.loai === 'ket') return CFG.chuyen === 'cat' ? 'cat' : 'mo';
-  if (CFG.chuyen === 'tron2') { const tat = ['lau', 'zoom', 'tron', 'xoay', 'ro', 'glitch', 'lat', 'flash', 'truot', 'mo']; return tat[(i - 1) % tat.length]; }
+  if (CFG.chuyen === 'tron2') { const tat = ['lau', 'whip', 'zoom', 'tron', 'xuyen', 'xoay', 'day', 'ro', 'khoi', 'glitch', 'lat', 'che', 'flash', 'truot', 'mo']; return tat[(i - 1) % tat.length]; }
   if (CFG.chuyen !== 'tu') return CFG.chuyen;
   const ds = CFG.dsChuyen && CFG.dsChuyen.length ? CFG.dsChuyen : ['mo'];
   return ds[(i - 1) % ds.length];
@@ -1381,6 +1388,30 @@ async function veLuc(x, W, H, t, cheDo, R) {
       x.save(); x.filter = `blur(${(2.5 * u).toFixed(0)}px) brightness(.5)`; x.drawImage(p < 0.5 ? cu : moi, -W * 0.05, -H * 0.05, W * 1.1, H * 1.1); x.restore();   // nền mờ thay cho màu đen
       x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 4 * u; x.translate(W / 2, 0); x.scale(Math.max(0.001, sx), 1 + 0.06 * (1 - sx)); x.drawImage(im, -W / 2, -H * 0.03 * (1 - sx)); x.restore();
       x.fillStyle = `rgba(0,0,0,${0.35 * (1 - sx)})`; x.fillRect(0, 0, W, H);
+    } else if (kieu === 'whip') {   // lia nhoè: cả hai cảnh trượt ngang rất nhanh, nhoè chuyển động
+      const e = eio(p), nh = Math.sin(p * Math.PI) * 9 * u;
+      for (let k = -3; k <= 3; k++) { x.globalAlpha = 1 / 4; x.drawImage(cu, -W * e + k * nh / 3, 0); x.drawImage(moi, W * (1 - e) + k * nh / 3, 0); }
+      x.globalAlpha = 1;
+    } else if (kieu === 'che') {   // che ống kính: mảng tối mép mềm phủ kín cảnh cũ rồi trượt đi lộ cảnh mới
+      const vao = p < 0.5, e = vao ? eio(p * 2) : eio((p - 0.5) * 2), mem = 14 * u;
+      x.drawImage(vao ? cu : moi, 0, 0);
+      const X1 = vao ? W - e * (W + mem) : -e * (W + mem), g = x.createLinearGradient(X1 - mem, 0, X1, 0);
+      if (vao) { g.addColorStop(0, 'rgba(18,10,6,0)'); g.addColorStop(1, 'rgba(18,10,6,.97)'); x.fillStyle = g; x.fillRect(X1 - mem, 0, mem, H); x.fillStyle = 'rgba(18,10,6,.97)'; x.fillRect(X1, 0, W - X1 + 2, H); }
+      else { const X3 = (W + mem) * (1 - e), g2 = x.createLinearGradient(X3, 0, X3 + mem, 0); g2.addColorStop(0, 'rgba(18,10,6,.97)'); g2.addColorStop(1, 'rgba(18,10,6,0)'); x.fillStyle = 'rgba(18,10,6,.97)'; x.fillRect(0, 0, X3, H); x.fillStyle = g2; x.fillRect(X3, 0, mem, H); }   // mảng tối rút sang trái, lộ cảnh mới
+    } else if (kieu === 'xuyen') {   // zoom xuyên: lao vào cảnh cũ rồi "chui ra" ở cảnh mới
+      const vao = p < 0.5, e = vao ? eio(p * 2) : eio((p - 0.5) * 2), z = vao ? 1 + 1.4 * e * e : 2.4 - 1.4 * eo(e), mo = (vao ? e : 1 - e) * 2.4 * u;
+      if (mo > 0.4) x.filter = `blur(${mo.toFixed(1)}px)`; x.drawImage(vao ? cu : moi, W * (1 - z) / 2, H * (1 - z) / 2, W * z, H * z); x.filter = 'none';
+      x.fillStyle = `rgba(255,255,255,${0.35 * Math.max(0, 1 - Math.abs(p - 0.5) * 6)})`; x.fillRect(0, 0, W, H);
+    } else if (kieu === 'day') {   // đẩy dọc: cảnh cũ trượt lên, cảnh mới đẩy từ dưới lên
+      const e = eio(p), mo = Math.sin(p * Math.PI) * 1.2 * u; if (mo > 0.4) x.filter = `blur(${mo.toFixed(1)}px)`;
+      x.drawImage(cu, 0, -H * e); x.drawImage(moi, 0, H * (1 - e)); x.filter = 'none';
+    } else if (kieu === 'khoi') {   // chia khối: các ô vuông lật lần lượt theo đường chéo
+      x.drawImage(cu, 0, 0); const cot = 5, hang = 9, ow = W / cot, oh = H / hang;
+      for (let r = 0; r < hang; r++) for (let c = 0; c < cot; c++) { const tre = (r + c) / (hang + cot - 2) * 0.55, q = eio(clamp((p - tre) / 0.45, 0, 1)); if (q <= 0) continue;
+        const sx = c * ow, sy = r * oh, sc = q; x.drawImage(moi, sx, sy, ow, oh, sx + ow * (1 - sc) / 2, sy, ow * sc + 0.5, oh + 0.5); }
+    } else if (kieu === 'trangsang' || kieu === 'den') {   // mờ qua trắng / qua đen
+      const mau = kieu === 'den' ? '0,0,0' : '255,250,240', a = p < 0.5 ? eio(p * 2) : 1 - eio((p - 0.5) * 2);
+      x.drawImage(p < 0.5 ? cu : moi, 0, 0); x.fillStyle = `rgba(${mau},${(kieu === 'den' ? 1 : 0.92) * a})`; x.fillRect(0, 0, W, H);
     } else x.drawImage(moi, 0, 0);
     x.globalAlpha = 1;
   } else x.drawImage(R.nen, 0, 0);
@@ -1551,6 +1582,7 @@ function veTL() {
     if (d.chu && !d.loai) h += `<div class="tl-chu" style="left:${x}px;width:${w}px">${esc(d.chu)}</div>`;
     if (d.tieng) { const g = d.tieng.giay || 1; h += `<div class="tl-giong" style="left:${x + 0.2 * Z}px;width:${Math.max(10, g * Z)}px">🎙 ${g.toFixed(1)}s</div>`; }
   });
+  mocDoan().forEach(({ i, s, d }) => { if (i > 0) { const k = kieuChuyen(i); h += `<i class="tl-cc${d.vao && d.vao !== 'tu' ? ' rieng' : ''}" data-tcc="${i}" style="left:${s * Z}px" title="Chuyển cảnh: ${esc((CHUYEN[k] || k).replace(/<[^>]*>/g, ''))} — chạm để đổi">${ICON_CC[k] || '•'}</i>`; } });
   const nh = CFG.theoNhip !== false && nhipNhac();
   if (nh && nh.beat * Z >= 4) for (let k = 0, t = nh.lech || 0; t <= T; k++, t = (nh.lech || 0) + k * nh.beat) h += `<i class="tl-nhip${k % 4 === 0 ? ' m' : ''}" style="left:${t * Z}px"></i>`;
   h += '<div class="tl-dau" id="tl-dau"></div>';
@@ -1564,11 +1596,12 @@ function veTLSua() {
   const o = $('#tl-sua'), d = S.doan[TL.chon];
   if (!d) { o.innerHTML = '<small>Chạm 1 đoạn để sửa nhanh · kéo mép trắng để cắt (tự hít vào nhịp nhạc) · giữ rồi kéo để đổi chỗ · chạm thước trên cùng để tua</small>'; return; }
   const i = TL.chon, ten = d.loai ? { hook: '⚡ Hook đầu video', ts: '⇆ Màn trước / sau', ket: '🎬 Màn kết' }[d.loai] : `Đoạn ${i}${d.oi != null ? ' (ô ' + (d.oi + 1) + ')' : ''}`;
-  if (d.loai) { o.innerHTML = `<div class="hang"><b>${ten}</b><label class="hang" style="gap:4px">Dài <input type="number" min="1" max="8" step="0.1" value="${d.giay.toFixed(1)}" data-tl="giay"> giây</label><span style="flex:1"></span><button class="nut nho do" data-tl="xoa">✕ Bỏ</button></div>`; return; }
+  if (d.loai) { o.innerHTML = `<div class="hang"><b>${ten}</b><label class="hang" style="gap:4px">Dài <input type="number" min="1" max="8" step="0.1" value="${d.giay.toFixed(1)}" data-tl="giay"> giây</label><span style="flex:1"></span><button class="nut nho do" data-tl="xoa">✕ Bỏ</button></div>${i > 0 && d.loai !== 'hook' ? `<label class="hang" style="gap:4px;margin-top:6px">🔀 Chuyển cảnh vào: <select data-tl="vao"><option value="tu">Tự động (${esc((CHUYEN[kieuChuyenTu(i)] || kieuChuyenTu(i)))})</option>${Object.entries(CHUYEN).filter(([k]) => k !== 'tu' && k !== 'tron2').map(([k, v]) => `<option value="${k}"${d.vao === k ? ' selected' : ''}>${v}</option>`).join('')}<option value="cat"${d.vao === 'cat' ? ' selected' : ''}>│ Cắt thẳng</option></select></label>` : ''}`; return; }
   const tocs = TOC.includes(d.toc) ? TOC : [...TOC, d.toc].sort((a, b) => a - b), dich = d.oi != null && S.o[d.oi] ? S.o[d.oi] : d;
   o.innerHTML = `<div class="hang"><b>${ten}</b><small style="display:inline">ra ${dodai(d).toFixed(1)}s</small><span style="flex:1"></span>
       <select data-tl="toc">${tocs.map(v => `<option value="${v}"${v === d.toc ? ' selected' : ''}>${v === 1 ? 'tốc độ thường' : v < 1 ? 'chậm x' + v : 'nhanh x' + (+v.toFixed(2))}</option>`).join('')}</select></div>
     <input type="text" maxlength="60" placeholder="Chữ trên đoạn này (để trống = không chữ)" value="${esc(d.chu)}" data-tl="chu" style="margin-top:6px">
+    ${i > 0 ? `<label class="hang" style="gap:4px;margin-top:6px">🔀 Chuyển cảnh vào: <select data-tl="vao"><option value="tu">Tự động (${esc((CHUYEN[kieuChuyenTu(i)] || kieuChuyenTu(i)))})</option>${Object.entries(CHUYEN).filter(([k]) => k !== 'tu' && k !== 'tron2').map(([k, v]) => `<option value="${k}"${d.vao === k ? ' selected' : ''}>${v}</option>`).join('')}<option value="cat"${d.vao === 'cat' ? ' selected' : ''}>│ Cắt thẳng</option></select></label>` : ''}
     <div class="hang" style="margin-top:6px" data-tlt>${nutTieng(dich, 't')}</div>
     <div class="hang" style="margin-top:6px"><button class="nut nho" data-tl="khung">🖼 Kéo khung hình</button><button class="nut nho" data-tl="tach">✂ Tách ở đầu đọc</button><button class="nut nho do" data-tl="xoa">✕ Bỏ đoạn</button></div>`;
 }
@@ -1582,6 +1615,7 @@ function hitNhip(t) {   // hít vào vạch nhịp gần nhất (trong 10 px)
 }
 $('#tl-noi').addEventListener('pointerdown', e => {
   if (S.ban || !S.doan.length) return;
+  const cc = e.target.closest('[data-tcc]'); if (cc) { const i = +cc.dataset.tcc; chonTL(i, true); setTimeout(() => { const s2 = $('[data-tl="vao"]'); if (s2) { s2.focus(); s2.scrollIntoView({ block: 'nearest' }); } }, 50); return; }
   if (e.target.closest('#tl-thuoc')) { thaDauDoc(e); TL.keo = { loai: 'tua', id: e.pointerId }; try { e.target.setPointerCapture(e.pointerId); } catch (er) {} return; }
   const mep = e.target.closest('[data-mep]'), el = e.target.closest('[data-ti]'); if (!el) return;
   const i = +el.dataset.ti, d = S.doan[i]; dungXem();
@@ -1641,6 +1675,7 @@ $('#tl-sua').addEventListener('change', e => {
   const f = e.target.dataset.tl, d = S.doan[TL.chon]; if (!d) return;
   if (f === 'toc') { d.toc = +e.target.value; capNhatTL(); }
   else if (f === 'giay') { d.giay = clamp(+e.target.value || 2, 1, 8); capNhatTL(true); }
+  else if (f === 'vao') { d.vao = e.target.value; if (d.oi != null && S.o[d.oi]) { S.o[d.oi].vao = d.vao; S.o[d.oi].vaoTay = true; } const m = mocDoan()[TL.chon]; TG.t = Math.max(0, m.s - 0.25); veDoan(); veKhung(); bao('Đã đổi chuyển cảnh: ' + (CHUYEN[d.vao] || 'Cắt thẳng'), 2500); }
   else if (e.target.closest('[data-ttf]') && e.target.files[0]) { const dich = d.oi != null && S.o[d.oi] ? S.o[d.oi] : d; tiengTuFile(dich, e.target.files[0], () => { dongBoTieng(); if (CFG.cheDoO) veO(); veDoan(); }); }
 });
 $('#tl-sua').addEventListener('input', e => { if (e.target.dataset.tl !== 'chu') return; const d = S.doan[TL.chon]; if (!d) return; d.chu = nfc(e.target.value.trim()); if (d.oi != null && S.o[d.oi]) { S.o[d.oi].chu = d.chu; S.o[d.oi].sua = true; } veLai(); clearTimeout(TL.henChu); TL.henChu = setTimeout(() => { const a = document.activeElement; veTL(); if (a && a.dataset && a.dataset.tl === 'chu') { const n = $('[data-tl="chu"]'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 700); });
@@ -2076,8 +2111,18 @@ const CANH_MO = [   // cảnh nghĩa trang dùng chung cho liệt sĩ / nghĩa t
   { huong: ['Quay cận tay cắm hoa rồi thắp nhang, 3–4 giây, giữ máy thật yên — cảnh lắng đọng nhất.', 'Quay ngang tầm khói nhang bay lên, phía sau là tấm bia, 4 giây.'] },
   { huong: ['Về ĐÚNG chỗ đứng ở ô 1, cùng góc máy, đứng yên 5 giây.', 'Quay lại từ chỗ ô 1; có nắng thì hơi ngược sáng cho đẹp, đứng yên 5 giây.'] }
 ];
+const CACH_NOI = {   // quay sao để chỗ nối đẹp; app tự dùng đúng kiểu chuyển cảnh ở chỗ nối đó
+  xuyen: ['Cuối cảnh này: bước chậm lại gần {vat} cho tới khi sát ống kính rồi dừng. Đầu cảnh sau: bắt đầu thật sát một vật rồi lùi ra — app nối bằng 🎯 Zoom xuyên.', 'Cuối cảnh này: đẩy máy từ từ sát vào {vat}. Đầu cảnh sau: mở đầu sát cận rồi kéo máy ra xa — app nối bằng 🎯 Zoom xuyên.'],
+  che: ['Cuối cảnh này: đưa bàn tay (hoặc khăn) che kín ống kính từ bên phải sang. Đầu cảnh sau: bắt đầu khi tay còn che, rồi kéo tay sang trái — app nối bằng ✋ Che ống kính.', 'Cuối cảnh này: bước tới để lưng / vai che kín ống kính. Đầu cảnh sau: bắt đầu từ lúc bị che rồi bước ra — app nối bằng ✋ Che ống kính.'],
+  whip: ['Cuối cảnh này: lia máy thật nhanh sang phải (như quay đầu). Đầu cảnh sau: mở đầu bằng cú lia nhanh sang phải rồi dừng lại — app nối bằng 💨 Lia nhoè.'],
+  day: ['Cuối cảnh này: ngửa máy từ từ lên trời. Đầu cảnh sau: bắt đầu từ trời rồi hạ máy xuống — app nối bằng ⬆ Đẩy dọc.', 'Cuối cảnh này: chúc máy xuống đất. Đầu cảnh sau: bắt đầu từ mặt đất rồi nâng máy lên — app nối bằng ⬆ Đẩy dọc.'],
+  lau: ['Cuối cảnh này: cho khăn lau lướt sát qua ống kính một lượt. Đầu cảnh sau: quay bình thường — app nối bằng 🧽 Lau kính.'],
+  trangsang: ['Không cần làm gì đặc biệt: giữ máy thật yên 2 giây cuối — app hoà qua ánh sáng trắng ☀ cho lắng đọng.', 'Cuối cảnh này: hơi hướng máy về phía nắng 1–2 giây — app hoà qua ánh sáng trắng ☀.'],
+  den: ['Giữ máy yên 2 giây cuối rồi từ từ hạ máy xuống — app mờ qua đen 🌑 như phim.'],
+  mo: ['Không cần làm gì: giữ máy yên 1–2 giây cuối — app hoà mờ ◐ nhẹ nhàng.']
+};
 const KE_HOACH = {
-  lietsy: { ten: '⭐ Nghĩa trang liệt sĩ', bo: 'lietsy', kb: 'nghiatrang', chuDe: 'lietsy', series: 'Tri ân liệt sĩ', noiMau: 'Nơi quay — VD: xã Yên Phong',
+  lietsy: { ten: '⭐ Nghĩa trang liệt sĩ', bo: 'lietsy', kb: 'nghiatrang', chuDe: 'lietsy', series: 'Tri ân liệt sĩ', vat: 'ngôi sao trên bia', noi: [['xuyen', 'day'], ['che', 'mo'], ['xuyen', 'che'], ['trangsang', 'mo'], ['day', 'den']], noiMau: 'Nơi quay — VD: xã Yên Phong',
     tenTap: ['Tri ân các anh hùng liệt sĩ', 'Chăm sóc mộ liệt sĩ ở {noi}', 'Một ngày ở nghĩa trang liệt sĩ {noi}', 'Lau sạch tấm bia ghi công', 'Uống nước nhớ nguồn', 'Những ngôi mộ chưa biết tên', 'Về {noi} thăm các anh'],
     canh: CANH_MO, loi: [
       ['Hôm nay mình về {noi}.', 'Sáng nay mình đến thăm các anh.', 'Nơi đây có những người đã nằm xuống vì Tổ quốc.'],
@@ -2087,7 +2132,7 @@ const KE_HOACH = {
       ['Thắp nén nhang tri ân các anh.', 'Cầu mong các anh yên nghỉ.', 'Một bó hoa cúc vàng, thay lời cảm ơn.'],
       ['Các anh không cô đơn đâu.', 'Đời đời nhớ ơn các anh hùng liệt sĩ.', 'Hẹn gặp lại các anh lần sau.']],
     chuanBi: ['Xin phép ban quản trang trước khi quay', 'Găng tay, kéo cắt cỏ, chổi, khăn lau, xô nước', 'Hoa cúc vàng, nhang, bật lửa', 'Không quay cận tên, ảnh trên bia', 'Ăn mặc gọn gàng, nói nhỏ nhẹ'] },
-  nghiatrang: { ten: '🌼 Dọn nghĩa trang', bo: 'nghiatrang', kb: 'nghiatrang', chuDe: 'nghiatrang', series: 'Dọn nghĩa trang', noiMau: 'Nơi quay — VD: thôn Đông',
+  nghiatrang: { ten: '🌼 Dọn nghĩa trang', bo: 'nghiatrang', kb: 'nghiatrang', chuDe: 'nghiatrang', series: 'Dọn nghĩa trang', vat: 'tấm bia', noi: [['xuyen', 'day'], ['che', 'mo'], ['xuyen', 'che'], ['trangsang', 'mo'], ['day', 'den']], noiMau: 'Nơi quay — VD: thôn Đông',
     tenTap: ['Chăm sóc những ngôi mộ bị lãng quên', 'Một buổi dọn nghĩa trang ở {noi}', 'Dọn mộ trước Thanh minh', 'Từ phủ rêu thành sạch sẽ', 'Về {noi} dọn mộ'],
     canh: CANH_MO, loi: [
       ['Hôm nay mình về {noi}.', 'Có những ngôi mộ lâu rồi không ai ghé.', 'Sáng nay mình đi dọn mộ.'],
@@ -2097,7 +2142,7 @@ const KE_HOACH = {
       ['Thắp nén nhang, cắm bó hoa.', 'Mong người nằm đây được yên nghỉ.', 'Sạch sẽ, khang trang rồi.'],
       ['Xong rồi, sạch sẽ, khang trang.', 'Hẹn gặp lại lần sau.', 'Một buổi sáng thật bình yên.']],
     chuanBi: ['Hỏi ý gia đình / người trông coi nghĩa trang', 'Găng tay, kéo cắt cỏ, chổi, khăn, xô nước', 'Hoa, nhang', 'Không quay cận tên, ảnh trên bia'] },
-  baolu: { ten: '🌊 Khắc phục bão lũ', bo: 'baolu', kb: 'baolu', chuDe: 'baolu', series: 'Cùng bà con sau lũ', noiMau: 'Nơi / nhà ai — VD: nhà bác Hùng, thôn Bắc',
+  baolu: { ten: '🌊 Khắc phục bão lũ', bo: 'baolu', kb: 'baolu', chuDe: 'baolu', series: 'Cùng bà con sau lũ', vat: 'vạch nước trên tường', noi: [['xuyen', 'whip'], ['che', 'whip'], ['whip', 'lau'], ['che', 'day'], ['day', 'whip']], noiMau: 'Nơi / nhà ai — VD: nhà bác Hùng, thôn Bắc',
     tenTap: ['Cùng bà con dọn nhà sau lũ', 'Dọn bùn ở {noi}', 'Nước rút rồi, dọn thôi', 'Một ngày ở vùng lũ', 'Giúp {noi} dọn dẹp sau bão'],
     canh: [
       { huong: ['Đứng ở cửa hoặc sân, quay toàn cảnh lúc nước vừa rút, đứng yên 5 giây. NHỚ chỗ đứng cho ô 6.', 'Quay từ ngoài nhìn vào nhà, thấy vạch nước trên tường, đứng yên 5 giây.'] },
@@ -2114,7 +2159,7 @@ const KE_HOACH = {
       ['Bà con dọn đồ về lại.', 'Nhà đã ở lại được rồi.', 'Thấy bà con vui là mình vui.'],
       ['Cùng nhau vượt qua.', 'Sạch sẽ rồi, bà con yên tâm nhé.', 'Hẹn gặp ở nhà tiếp theo.']],
     chuanBi: ['NGẮT CẦU DAO ĐIỆN trước khi dọn', 'Ủng, găng tay, khẩu trang, xẻng, xô, chổi cứng', 'Xin phép chủ nhà trước khi quay', 'Không quay cận mặt bà con nếu họ chưa đồng ý', 'Bọc điện thoại chống nước'] },
-  dondep: { ten: '🧹 Dọn nhà', bo: 'dondep', kb: 'dondep', chuDe: 'chung', series: 'Dọn nhà cùng mình', noiMau: 'Dọn chỗ nào — VD: căn bếp, phòng trọ',
+  dondep: { ten: '🧹 Dọn nhà', bo: 'dondep', kb: 'dondep', chuDe: 'chung', series: 'Dọn nhà cùng mình', vat: 'chỗ bẩn nhất', noi: [['xuyen', 'whip'], ['che', 'whip'], ['whip', 'xuyen'], ['lau', 'che'], ['day', 'whip']], noiMau: 'Dọn chỗ nào — VD: căn bếp, phòng trọ',
     tenTap: ['Dọn {noi} bừa nhất từ trước tới giờ', 'Biến hoá {noi} trong 1 buổi', 'Cuối tuần dọn {noi}', 'Từ bãi chiến trường thành thế này', 'Dọn {noi} cho đã mắt'],
     canh: [
       { huong: ['Đứng ở cửa, quay toàn cảnh lúc còn bừa, đứng yên 5 giây. NHỚ chỗ đứng cho ô 6.', 'Quay từ góc phòng chéo sang, thấy được nhiều đồ bừa nhất, đứng yên 5 giây.'] },
@@ -2131,7 +2176,7 @@ const KE_HOACH = {
       ['Xếp lại cho gọn gàng.', 'Mỗi thứ một chỗ.', 'Sắp xong rồi.'],
       ['Xong rồi! Khác hẳn luôn.', 'Nhìn thích chưa?', 'Hẹn tập sau nha.']],
     chuanBi: ['Găng tay, giẻ lau, nước tẩy, túi rác', 'Mở cửa cho sáng, bật hết đèn', 'Dọn sơ lối đi để đặt máy quay'] },
-  khoinghiep: { ten: '💼 Khởi nghiệp vệ sinh', bo: 'khoinghiep', kb: 'dondep', chuDe: 'khoinghiep', series: 'Hành trình khởi nghiệp vệ sinh', noiMau: 'Ca ở đâu — VD: căn hộ chung cư',
+  khoinghiep: { ten: '💼 Khởi nghiệp vệ sinh', bo: 'khoinghiep', kb: 'dondep', chuDe: 'khoinghiep', series: 'Hành trình khởi nghiệp vệ sinh', vat: 'chỗ bẩn nhất', noi: [['xuyen', 'whip'], ['che', 'whip'], ['whip', 'xuyen'], ['lau', 'che'], ['day', 'whip']], noiMau: 'Ca ở đâu — VD: căn hộ chung cư',
     tenTap: ['Ca dọn {noi} hôm nay', 'Một ngày làm nghề vệ sinh', 'Khách gọi dọn {noi}', 'Ca khó nhất tuần này', 'Hành trình khởi nghiệp — {noi}'],
     canh: null, loi: [
       ['Ca hôm nay là {noi}.', 'Khách vừa gọi, mình tới liền.', 'Nhìn qua là biết ca này không dễ.'],
@@ -2141,7 +2186,7 @@ const KE_HOACH = {
       ['Sắp xếp lại cho khách.', 'Kiểm tra lần cuối.', 'Gọn gàng như mới.'],
       ['Khách về chắc bất ngờ lắm.', 'Xong ca hôm nay!', 'Theo dõi hành trình của mình nha.']],
     chuanBi: ['Kiểm tra đủ đồ nghề, hoá chất', 'Hỏi ý khách trước khi quay nhà họ', 'Không quay giấy tờ, ảnh gia đình, đồ riêng tư của khách', 'Mặc đồng phục / áo có tên nhóm'] },
-  nauvo: { ten: '🍳 Nấu sáng cho vợ', bo: 'nauvo', kb: 'nauvo', chuDe: 'nauvo', series: 'Nấu sáng cho vợ', noiMau: 'Nấu món gì — VD: phở bò',
+  nauvo: { ten: '🍳 Nấu sáng cho vợ', bo: 'nauvo', kb: 'nauvo', chuDe: 'nauvo', series: 'Nấu sáng cho vợ', vat: 'nồi / chảo', noi: [['che', 'xuyen'], ['whip', 'day'], ['xuyen', 'che'], ['day', 'mo'], ['whip', 'trangsang']], noiMau: 'Nấu món gì — VD: phở bò',
     tenTap: ['Sáng nay nấu {noi} cho vợ', 'Vợ dậy thấy {noi} trên bàn', 'Bữa sáng thứ mấy rồi nhỉ?', 'Chồng nấu, vợ chấm điểm', '15 phút có ngay bữa sáng'],
     canh: [
       { huong: ['Bật đèn bếp, quay toàn cảnh bếp lúc mới vào, đứng yên 3 giây.', 'Quay từ cửa bếp vào, trời còn tối càng có không khí.'] },
@@ -2209,7 +2254,7 @@ function lenKeHoach(chuDe, noi, dip) {   // ghép kế hoạch ngẫu nhiên t�
   const kb = KICH_BAN[k.kb].o, dung = new Set(CFG.daDung || []), hk = dsHook(k.chuDe);
   const kh = { chuDe, noi: n, kb: k.kb, bat: false, dip: 'thuong',
     ten: tron3(k.tenTap.filter(co), 3).map(dien), hook: tron3(hk.filter(t => !dung.has(t)).length >= 3 ? hk.filter(t => !dung.has(t)) : hk, 3),
-    canh: kb.map((o, i) => ({ ten: o.ten, vai: o.vai || '', goi: o.goi, huong: chon1(k.canh[i].huong), loi: dien(chon1(k.loi[i].filter(co))) })),
+    canh: kb.map((o, i) => { const vao = i > 0 && k.noi ? chon1(k.noi[i - 1]) : null; return { ten: o.ten, vai: o.vai || '', goi: o.goi, huong: chon1(k.canh[i].huong), loi: dien(chon1(k.loi[i].filter(co))), vao, noi: vao ? chon1(CACH_NOI[vao]).replace(/\{vat\}/g, k.vat || 'vật trước mặt') : '' }; }),
     chuanBi: [...k.chuanBi, ...CHUNG_CB].map(t => ({ t, xong: false })), chonTen: 0, chonHook: 0 };
   const dp = chuDe === 'lietsy' && DIP[dip] && DIP[dip].hook ? dip : null;
   if (dp) {   // dịp lễ: hook, tên tập, câu mở / kết, màn kết theo dịp
@@ -2239,14 +2284,14 @@ function veKH() {
     <h4>6 cảnh cần quay</h4>
     <ol class="kh-canh">${KH.canh.map((c, i) => { const xong = dangLam && S.o[i] && S.o[i].cid;
       return `<li class="${xong ? 'xong' : ''}"><b>${xong ? '✓ ' : ''}${esc(c.ten)}</b>${c.vai ? `<span class="vai" style="background:${c.vai === 'truoc' ? 'rgba(239,68,68,.2);color:#fca5a5' : 'rgba(16,185,129,.2);color:#6ee7b7'}">${c.vai === 'truoc' ? 'TRƯỚC' : 'SAU'}</span>` : ''} <small>· ${esc(c.goi)}</small>
-        <div>🎥 ${esc(c.huong)}</div><div class="kh-loi">🎙 Gợi ý nói: “${esc(c.loi)}”</div></li>`; }).join('')}</ol>
+        <div>🎥 ${esc(c.huong)}</div><div class="kh-loi">🎙 Gợi ý nói: “${esc(c.loi)}”</div>${KH.canh[i + 1] && KH.canh[i + 1].noi ? `<div class="kh-noi">🔀 Nối sang cảnh ${i + 2}: ${esc(KH.canh[i + 1].noi)}</div>` : ''}</li>`; }).join('')}</ol>
     <h4>Chuẩn bị trước khi đi</h4>
     <div class="kh-cb">${KH.chuanBi.map((c, i) => `<label class="c"><input type="checkbox" data-khcb="${i}"${c.xong ? ' checked' : ''}> ${esc(c.t)}</label>`).join('')}</div>
     <div class="hang" style="margin-top:12px"><button class="nut" id="kh-lai">🎲 Ý khác</button><button class="nut chinh" id="kh-bat">${dangLam ? '✓ Đang làm dự án này' : '🎬 Bắt đầu dự án này'}</button>${KH.bat ? '<button class="nut nho do" id="kh-xoa">Xoá kế hoạch</button>' : ''}</div>`;
 }
 function apKHVaoO() {   // ghi hướng dẫn quay + câu gợi ý nói vào từng ô của dự án
-  if (!KH || !KH.bat || KH.kb !== kbHienTai()) { S.o.forEach(o => { delete o.huong; delete o.loi; }); return; }
-  S.o.forEach((o, i) => { const c = KH.canh[i]; if (c) { o.huong = c.huong; o.loi = c.loi; } });
+  if (!KH || !KH.bat || KH.kb !== kbHienTai()) { S.o.forEach(o => { delete o.huong; delete o.loi; delete o.noiRa; if (!o.vaoTay) delete o.vao; }); return; }
+  S.o.forEach((o, i) => { const c = KH.canh[i], sau = KH.canh[i + 1]; if (c) { o.huong = c.huong; o.loi = c.loi; if (!o.vaoTay) o.vao = c.vao || null; } o.noiRa = sau && sau.noi ? sau.noi : ''; });
 }
 function batDauKH() {
   const k = KE_HOACH[KH.chuDe]; if (!k) return;
