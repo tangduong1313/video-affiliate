@@ -377,7 +377,7 @@ details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.6</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.7</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -566,7 +566,7 @@ details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:
     </section>
   </div>
 </main>
-<p class="chan">Video xử lý ngay trên máy anh, không tải lên đâu cả · Dùng tốt nhất trên Chrome / Edge (máy tính hoặc Android) · Tải lại trang là mất clip đã chọn (cài đặt series vẫn nhớ)</p>
+<p class="chan">Video xử lý ngay trên máy anh, không tải lên đâu cả · Dùng tốt nhất trên Chrome / Edge (máy tính hoặc Android) · Dự án đang làm (video, ô, lồng tiếng) tự lưu trên máy — tải lại trang vẫn còn</p>
 <div class="thanh-day" id="thanh-day"><button class="nut" id="td-xem">▶ Xem</button><button class="nut" id="td-dung">🪄 Dựng lại</button><button class="nut chinh" id="td-xuat">⬇ Xuất video</button></div>
 <div id="bao" hidden></div>
 
@@ -790,7 +790,15 @@ async function themClip(files, oSlot) {
   const ds = [...files].filter(f => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|mkv)$/i.test(f.name));
   if (!ds.length) return bao('Chọn file video nhé');
   dungXem(); const moi = [];
-  for (const f of ds) {
+  for (const f of ds) { const c = await napMotClip(f); if (c) { S.clips.push(c); moi.push(c); } }
+  veClip(); capNut();
+  if (oSlot != null) { if (moi[0]) datVaoO(oSlot, moi[0]); return moi; }
+  if (CFG.cheDoO) { moi.forEach(c => { const i = S.o.findIndex(z => !z.cid); if (i >= 0) S.o[i].cid = c.id; }); veO(); dungTheoO(); return moi; }   // chế độ ô mà thả ở chỗ chung → lấp lần lượt vào ô trống
+  if (S.clips.length && !S.doan.length && !S.ban) tuDung();   // thả video vào là tự dựng bản nháp luôn
+  return moi;
+}
+async function napMotClip(f, id) {   // nạp 1 file video → đối tượng clip (chưa thêm vào danh sách)
+  {
     const url = URL.createObjectURL(f), el = document.createElement('video');
     el.muted = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.setAttribute('muted', ''); el.preload = 'auto'; el.src = url;
     $('#giu-video').appendChild(el);   // iPhone: video phải nằm trong trang mới chịu nạp hình
@@ -800,16 +808,11 @@ async function themClip(files, oSlot) {
       try { el.pause(); } catch (e) {}
       if (el.readyState < 2) await new Promise(r => { const f = () => r(); el.addEventListener('loadeddata', f, { once: true }); setTimeout(f, 4000); });
     }
-    if (!ok || !el.videoWidth) { el.remove(); bao(`Trình duyệt không đọc được "${f.name}" (có thể quay chuẩn HEVC). Thử Chrome/Edge, hoặc đổi cài đặt camera sang "Tương thích nhất".`, 7000); URL.revokeObjectURL(url); continue; }
-    const c = { id: uid(), ten: f.name, file: f, url, el, dur: el.duration, w: el.videoWidth, h: el.videoHeight, x: 0, act: null, buoc: 0 };
+    if (!ok || !el.videoWidth) { el.remove(); bao(`Trình duyệt không đọc được "${f.name}" (có thể quay chuẩn HEVC). Thử Chrome/Edge, hoặc đổi cài đặt camera sang "Tương thích nhất".`, 7000); URL.revokeObjectURL(url); return null; }
+    const c = { id: id || uid(), ten: f.name, file: f, url, el, dur: el.duration, w: el.videoWidth, h: el.videoHeight, x: 0, act: null, buoc: 0 };
     c.thumb = await chup(c, Math.min(1, c.dur / 2)); c.sang = await doSang(c);
-    S.clips.push(c); moi.push(c);
+    return c;
   }
-  veClip(); capNut();
-  if (oSlot != null) { if (moi[0]) datVaoO(oSlot, moi[0]); return moi; }
-  if (CFG.cheDoO) { moi.forEach(c => { const i = S.o.findIndex(z => !z.cid); if (i >= 0) S.o[i].cid = c.id; }); veO(); dungTheoO(); return moi; }   // chế độ ô mà thả ở chỗ chung → lấp lần lượt vào ô trống
-  if (S.clips.length && !S.doan.length && !S.ban) tuDung();   // thả video vào là tự dựng bản nháp luôn
-  return moi;
 }
 function veClip() {
   $('#ds-clip').innerHTML = S.clips.map((c, i) => `<div class="clip" data-id="${c.id}"><img src="${c.thumb}" alt="">
@@ -2414,7 +2417,16 @@ async function xuat() {
     const ten = tenTep('mp4');
     tien.firstChild.style.width = '100%';
     tt.textContent = `Xong trong ${Math.round((performance.now() - t0) / 1000)} giây · ${(blob.size / 1048576).toFixed(1)} MB · ${T.toFixed(1)} giây · ${W}×${H}${ac ? '' : ' · (máy không mã hoá được tiếng — video không có tiếng)'}`;
-    $('#kq').innerHTML = `<video src="${url}" controls playsinline></video><div class="hang" style="margin-top:10px"><a class="nut chinh" href="${url}" download="${ten}">⬇ Tải video về máy</a><button class="nut" id="b-taptoi">➡ Chuyển sang tập ${(+CFG.tap || 1) + 1}</button></div><small class="phu">Điện thoại: bấm tải, hoặc mở video rồi giữ tay để lưu</small>`;
+    const tepRa = new File([blob], ten, { type: 'video/mp4' }); let coChiaSe = false; try { coChiaSe = !!(navigator.canShare && navigator.canShare({ files: [tepRa] })); } catch (e) {}
+    $('#kq').innerHTML = `<video src="${url}" controls playsinline></video>
+      ${coChiaSe ? `<button class="nut chinh lon" id="b-chiase" style="margin-top:10px">📤 Lưu vào Ảnh / Đăng TikTok</button><small class="phu" style="display:block;margin-top:6px">Bấm → chọn <b>Lưu video</b> (vào app Ảnh) hoặc <b>TikTok</b>. Caption đã tự chép sẵn — vào TikTok chỉ cần dán vào ô mô tả.</small>` : ''}
+      <div class="hang" style="margin-top:10px"><a class="nut${coChiaSe ? '' : ' chinh'}" href="${url}" download="${ten}">⬇ Tải video về máy</a><button class="nut" id="b-taptoi">➡ Chuyển sang tập ${(+CFG.tap || 1) + 1}</button></div>${coChiaSe ? '' : '<small class="phu">Điện thoại: bấm tải, hoặc mở video rồi giữ tay để lưu</small>'}`;
+    if (coChiaSe) $('#b-chiase').onclick = () => {   // gọi chép + chia sẻ ngay trong lần chạm (Safari đòi vậy)
+      let cap = ''; try { cap = (goiYCaption() || [])[0] || ''; } catch (e) {}
+      if (cap && navigator.clipboard) navigator.clipboard.writeText(cap).catch(() => {});
+      navigator.share({ files: [tepRa] }).then(() => bao(cap ? '✅ Xong! Caption đã chép sẵn — mở TikTok, dán vào ô mô tả là đăng' : '✅ Xong!', 6000))
+        .catch(e => { if (!e || e.name !== 'AbortError') bao('Không mở được bảng chia sẻ — dùng nút ⬇ Tải video về máy', 5000); });
+    };
     $('#b-taptoi').onclick = () => { if (KH && KH.bat) { KH.bat = false; luuKH(); } if (CFG.dem && CFG.dem.bat) CFG.dem = { ...CFG.dem, n: (+CFG.dem.n || 0) + (+CFG.dem.k || 0) }; CFG.tap = (+CFG.tap || 1) + 1; CFG.tenTap = ''; CFG.tieuDe = ''; CFG.hookChu = ''; luu(); napO(); bao('Đã chuyển sang tập ' + CFG.tap + ' — thả video mới vào là làm tiếp, phong cách giữ nguyên'); };
     window.__kq = { blob, ten, giay: T }; ghiDaDung(); veKhoHook(); try { veCaption(); } catch (e) {}
   } catch (e) { tt.textContent = 'Lỗi khi xuất: ' + (e && e.message || e); console.error(e); }
@@ -2860,6 +2872,67 @@ $('#td-dung').onclick = () => { if (!S.clips.length) { $('#b2').scrollIntoView({
 $('#td-xuat').onclick = () => { $('#b4').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#b-xuat').click(); };
 const capTD = () => { $('#td-xem').textContent = TG.chay ? '⏸ Dừng' : '▶ Xem'; }; setInterval(capTD, 400);
 capBuoc();
+/* ---------- tự lưu dự án: Safari iPhone hay tải lại trang khi chuyển app → mở lại vẫn còn nguyên ---------- */
+const idb = (() => { let dbp;
+  const mo = () => dbp || (dbp = new Promise((ok, loi) => { const r = indexedDB.open('ddv-duan', 1); r.onupgradeneeded = () => { r.result.createObjectStore('tep'); r.result.createObjectStore('trang'); }; r.onsuccess = () => ok(r.result); r.onerror = () => loi(r.error); }));
+  const lam = (kho, kieu, f) => mo().then(db => new Promise((ok, loi) => { const tx = db.transaction(kho, kieu), r = f(tx.objectStore(kho)); tx.oncomplete = () => ok(r && r.result); tx.onerror = tx.onabort = () => loi(tx.error); }));
+  return { lay: (k, key) => lam(k, 'readonly', s => s.get(key)), dat: (k, key, v) => lam(k, 'readwrite', s => s.put(v, key)), xoa: (k, key) => lam(k, 'readwrite', s => s.delete(key)), khoa: k => lam(k, 'readonly', s => s.getAllKeys()) };
+})();
+const DA = { dang: true, chay: false, ky: '', daCo: new Set(), khoa: new WeakMap(), loi: false };
+function trangDuAn() {   // ảnh chụp trạng thái dự án (không kèm dữ liệu video) + danh sách file cần lưu
+  const tep = new Map(), kb = b => { if (!b) return null; let k = DA.khoa.get(b); if (!k) { k = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); DA.khoa.set(b, k); } tep.set(k, b); return k; };
+  const phang = d => { const z = {}; for (const [k, v] of Object.entries(d)) if (k !== 'tieng' && (v == null || typeof v !== 'object' || Array.isArray(v) || v.constructor === Object)) z[k] = v; return z; };
+  const st = { v: 1, cheDoO: !!CFG.cheDoO, kb: kbHienTai(), series: SR.dang,
+    clips: S.clips.map(c => ({ id: c.id, ten: c.ten, x: c.x || 0, k: kb(c.file) })),
+    o: S.o.map(o => ({ cid: o.cid || null, chu: o.chu, sua: !!o.sua, loiDoc: o.loiDoc, goc: o.goc || null, vao: o.vao || null, vaoTay: !!o.vaoTay, tg: o.tieng ? { k: kb(o.tieng.blob), g: o.tieng.giay } : null })),
+    doan: S.doan.map(d => { const z = phang(d); if (d.tieng) { const oi = S.o.findIndex(o => o.tieng === d.tieng); z._tg = oi >= 0 ? { o: oi } : { k: kb(d.tieng.blob), g: d.tieng.giay }; } return z; }),
+    nhac: S.nhacFile ? { k: kb(S.nhacFile), ten: S.nhacFile.name } : null };
+  return { st, tep };
+}
+async function luuDuAn() {
+  if (DA.dang || DA.chay || DA.loi || S.ban || !window.indexedDB) return; DA.chay = true;
+  try {
+    const { st, tep } = trangDuAn(), ky = JSON.stringify(st);
+    if (ky !== DA.ky) {
+      for (const [k, b] of tep) if (!DA.daCo.has(k)) { await idb.dat('tep', k, b); DA.daCo.add(k); }
+      await idb.dat('trang', 'duan', { ...st, luc: Date.now() }); DA.ky = ky;
+      for (const k of [...DA.daCo]) if (!tep.has(k)) { await idb.xoa('tep', k); DA.daCo.delete(k); }
+    }
+  } catch (e) { DA.loi = true; console.warn('tự lưu dự án lỗi', e); bao('Bộ nhớ trình duyệt đầy — không tự lưu được video (app vẫn dùng bình thường, nhớ xuất video trước khi đóng)', 6000); }
+  DA.chay = false;
+}
+async function moLaiDuAn() {
+  let st = null; try { const ds = await idb.khoa('tep'); ds.forEach(k => DA.daCo.add(k)); st = await idb.lay('trang', 'duan'); } catch (e) { DA.dang = false; return; }
+  if (!st || !st.clips || !st.clips.length) { DA.dang = false; return; }
+  bao(`⏳ Đang mở lại dự án đang làm (${st.clips.length} video)…`, 8000);
+  const lay = async k => { try { return k ? await idb.lay('tep', k) : null; } catch (e) { return null; } };
+  for (const c0 of st.clips) {
+    const b = await lay(c0.k); if (!b) continue;
+    const f = b instanceof File ? b : new File([b], c0.ten || 'video.mp4', { type: b.type || 'video/mp4' });
+    const c = await napMotClip(f, c0.id); if (!c) continue; c.x = c0.x || 0; DA.khoa.set(c.file, c0.k); S.clips.push(c);
+  }
+  const co = id => id && S.clips.some(c => c.id === id);
+  if (st.cheDoO === !!CFG.cheDoO && st.kb === kbHienTai() && st.o) {
+    for (let i = 0; i < Math.min(S.o.length, st.o.length); i++) { const o = S.o[i], z = st.o[i];
+      o.cid = co(z.cid) ? z.cid : null; if (z.sua) { o.chu = z.chu; o.sua = true; } if (z.loiDoc != null) o.loiDoc = z.loiDoc; o.goc = z.goc; if (z.vaoTay) { o.vao = z.vao; o.vaoTay = true; }
+      if (z.tg) { const b = await lay(z.tg.k); if (b) { datTieng(o, b, z.tg.g); DA.khoa.set(b, z.tg.k); } } }
+  } else if (CFG.cheDoO) { const tu = S.clips.slice(); S.o.forEach(o => { if (!o.cid && tu.length) o.cid = tu.shift().id; }); }
+  const doan = (st.doan || []).filter(d => d.loai || co(d.cid));
+  for (const d of doan) { const t = d._tg; delete d._tg; if (!t) continue;
+    if (t.o != null) { if (S.o[t.o] && S.o[t.o].tieng) d.tieng = S.o[t.o].tieng; }
+    else { const b = await lay(t.k); if (b) { datTieng(d, b, t.g); DA.khoa.set(b, t.k); } } }
+  if (st.nhac) { const b = await lay(st.nhac.k); if (b) { const f = b instanceof File ? b : new File([b], st.nhac.ten || 'nhac', { type: b.type }); S.nhacFile = f; DA.khoa.set(f, st.nhac.k); $('#nhac-ten').textContent = f.name + ' · đang dò nhịp…'; try { S.nhacNhip = await doNhip(f); } catch (e) { S.nhacNhip = null; } $('#nhac-ten').textContent = f.name + (S.nhacNhip ? ` · ${S.nhacNhip.bpm} nhịp/phút` : ''); } }
+  veClip(); if (CFG.cheDoO) veO(); capNut();
+  if (S.clips.length) {
+    if (doan.some(d => !d.loai)) { S.doan = doan; S.ts = null; veDoan(); TG.t = 0; await veKhung(); try { dongBoTieng(); veTL(); } catch (e) {} }
+    else await dungLai();
+    bao(`✅ Đã mở lại dự án đang làm: ${S.clips.length} video — làm tiếp thôi`, 5000);
+  }
+  DA.ky = JSON.stringify(trangDuAn().st); DA.dang = false;
+}
+if (window.indexedDB) { moLaiDuAn().catch(e => { console.warn(e); DA.dang = false; }); setInterval(luuDuAn, 4000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') luuDuAn(); }); window.addEventListener('pagehide', () => luuDuAn()); }
+else DA.dang = false;
 window.addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); TG.chay ? dungXem() : xem(); } });
 </script>
 <div id="ban-in"></div>
