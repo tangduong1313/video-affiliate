@@ -164,6 +164,47 @@ details.nho-gon .suatay{margin:0;border:0;background:none;padding:10px 12px}
 .dung-hang{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .nhan-nho{font-size:13px;color:var(--mo)}
 .thanh-day{display:none}
+.logo small{font-size:11px;opacity:.7}
+.nut.chinh{background:linear-gradient(135deg,#34d399,#22c3a6 55%,#14b8a6);border-color:transparent;box-shadow:0 4px 14px rgba(34,195,166,.25)}
+.nut.chinh:hover{filter:brightness(1.06)}
+.chip{transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--mo)}
+.khoi{border-radius:18px}
+.tom{margin:8px 0 0;font-size:12.5px}
+.tl-sua small{font-size:12px}
+details.o-hd{margin-top:5px}
+details.o-hd>summary{cursor:pointer;list-style:none;font-size:12.5px;color:#fde68a;font-weight:600}
+details.o-hd>summary::-webkit-details-marker{display:none}
+details.o-hd>summary::after{content:" ›";color:var(--mo)}
+details.o-hd[open]>summary::after{content:" ˅"}
+.kh-dang{position:relative;overflow:hidden}
+.kh-thanh{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:7px}
+.kh-thanh i{display:block;height:100%;border-radius:3px;background:var(--nhan);transition:width .3s}
+#kh-dip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+#kh-dip::-webkit-scrollbar{display:none}
+#kh-dip>*{flex:none}
+#kb-chon{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#kb-chon::-webkit-scrollbar{display:none}
+#kb-chon>*{flex:none}
+@media (max-width:520px){
+  .luoi-chon:not(.bo){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .luoi-chon:not(.bo) .the-chon{flex-direction:column;text-align:center;gap:4px;padding:9px 4px}
+  .luoi-chon:not(.bo) .the-chon i{font-size:22px}
+  .luoi-chon:not(.bo) .the-chon b{font-size:12px;line-height:1.25}
+  .the-chon small{font-size:11px}
+  .khoi.buoc{padding:14px}
+  .buoc-dau h3{font-size:17px}
+  .buoc-dau small{display:none}
+  .o-the{grid-template-columns:26px 52px minmax(0,1fr);gap:8px;padding:10px;align-items:start}
+  .o-the .so-o{margin-top:12px}
+  .o-the>div:last-child{grid-column:1/-1;flex-direction:row!important;justify-content:flex-end;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--vien)}
+  .o-the>div:last-child .nut{flex:1;justify-content:center;max-width:150px}
+  .o-the>div:last-child .nut.do{flex:none}
+  .o-the .hang[data-oi] .nut{padding:4px 8px;font-size:12.5px}
+  .o-the .anh{width:52px;height:52px}
+  .chon2 button{padding:10px}
+  .chon2 button i{font-size:22px}
+}
 /* làm đẹp: thẻ chọn lớn, kịch bản gọn */
 .hd-dau{position:relative;margin-bottom:14px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(34,195,166,.16),rgba(59,130,246,.12));border:1px solid rgba(34,195,166,.4);font-size:14px}
 .hd-dau ol{margin:8px 0 10px;padding-left:20px;line-height:1.7}
@@ -188,6 +229,7 @@ details.nho-gon .suatay{margin:0;border:0;background:none;padding:10px 12px}
 .goi-y-nho{margin:10px 0 8px;font-size:13px;color:var(--mo);padding:8px 10px;border-radius:10px;background:rgba(250,204,21,.07);border:1px solid rgba(250,204,21,.25)}
 .kh-the{margin-top:12px;padding:12px;border-radius:14px;background:var(--the2);border:1px solid var(--vien)}
 .kh-muc+.kh-muc{margin-top:10px}
+.kh-the .chip{text-align:left;border-radius:12px}
 .kh-nhan{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mo);font-weight:700;margin-bottom:6px}
 .kh-nhan small{text-transform:none;letter-spacing:0;font-weight:400}
 .kh-ds{display:flex;flex-direction:column;gap:6px}
@@ -268,7 +310,7 @@ details.nhom>summary small{min-width:0}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.9 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.0</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -280,18 +322,17 @@ details.nhom>summary small{min-width:0}
     <div class="tl" id="tl" hidden>
       <div class="tl-bar"><b style="color:var(--chu)">🎞 Dòng thời gian</b><span style="flex:1"></span><button class="nut nho" id="tl-nho" title="Thu nhỏ">－</button><button class="nut nho" id="tl-vua" title="Vừa khung">Vừa</button><button class="nut nho" id="tl-to" title="Phóng to">＋</button></div>
       <div class="tl-cuon" id="tl-cuon"><div class="tl-noi" id="tl-noi"></div></div>
-      <div class="tl-sua" id="tl-sua"><small>Chạm 1 đoạn để sửa nhanh · kéo mép trắng để cắt (tự hít vào nhịp nhạc) · giữ rồi kéo để đổi chỗ · chạm thước trên cùng để tua</small></div>
+      <div class="tl-sua" id="tl-sua"><small>Chạm đoạn để sửa · kéo mép trắng để cắt · giữ rồi kéo để đổi chỗ</small></div>
     </div>
     <details class="nhom nho-gon" id="suatay-mo" data-nho="suatay"><summary><span>✋ Sửa tay trên video</span><small>kéo chữ, kéo / phóng hình</small></summary>
     <div class="suatay" id="suatay">
       <div class="hang" style="justify-content:space-between"><b id="st-ten">✋ Sửa tay trên video</b><span class="hang" style="gap:4px"><button class="nut nho" id="st-nho" title="Nhỏ lại">－</button><button class="nut nho" id="st-to" title="To lên">＋</button><button class="nut nho" id="st-sua" title="Sửa nội dung chữ">✏️ Sửa chữ</button><button class="nut nho" id="st-ve" title="Về chỗ cũ">↺</button></span></div>
-      <small id="st-hd">Dừng video ở chỗ cần sửa → <b>kéo chữ</b> để dời chỗ, <b>kéo hình</b> để dời khung (bấm ＋ để phóng to hình trước), bấm 2 lần vào chữ để sửa nội dung. Lăn chuột = to / nhỏ.</small>
+      <small id="st-hd">Dừng video → <b>kéo chữ</b> để dời · <b>kéo hình</b> để dời khung (＋ phóng to trước) · chạm 2 lần vào chữ để sửa.</small>
       <div class="hang" style="margin-top:6px"><button class="nut nho" id="st-them">＋ Thêm chữ vào đoạn đang xem</button></div>
       <label class="c" style="margin-top:6px;font-size:13px"><input type="checkbox" id="o-hienvung"> 📱 Hiện vùng TikTok che (vùng đỏ — chỉ hiện khi dừng xem, không vào video)</label>
     </div>
     </details>
     <p class="tom" id="tom"></p>
-    <p class="tom">Xem trước không có tiếng · video xuất ra có nhạc, tiếng gốc và âm thanh hiệu ứng</p>
   </div>
 
   <div class="phai">
@@ -837,9 +878,9 @@ function veO() {
     return `<div class="o-the${c ? ' co' : ''}" data-o="${i}"><div class="so-o">${i + 1}</div>
       <div class="anh"${c ? ` style="background-image:url('${c.thumb}')"` : ''}>${c ? '' : '🎬'}</div>
       <div><b>${esc(o.ten)}</b>${o.vai ? `<span class="vai" style="background:${o.vai === 'truoc' ? 'rgba(239,68,68,.2);color:#fca5a5' : 'rgba(16,185,129,.2);color:#6ee7b7'}">${o.vai === 'truoc' ? 'TRƯỚC' : 'SAU'}</span>` : ''}
-        <small>${c ? `✓ ${esc(c.ten)} · ${gio2(c.dur)} — ` : ''}${esc(o.goi)} · ${KIEU_O[o.kieu]}</small>
-        ${o.huong ? `<span class="huong">🎥 ${esc(o.huong)}</span>` : ''}${o.loi ? `<span class="loi">🎙 Gợi ý nói: “${esc(o.loi)}”</span>` : ''}${o.noiRa ? `<span class="noi">🔀 Cuối đoạn này, nối sang ô ${i + 2}: ${esc(o.noiRa)}</span>` : ''}
-        <input type="text" maxlength="60" placeholder="Chữ trên đoạn này (để trống = không chữ)" value="${esc(o.chu)}" data-ochu="${i}">
+        <small>${c ? `✓ ${gio2(c.dur)} · ` : ''}${esc(o.goi)}</small>
+        ${o.huong || o.loi || o.noiRa ? `<details class="o-hd"${c ? '' : ' open'}><summary>📋 Cách quay</summary>${o.huong ? `<span class="huong">🎥 ${esc(o.huong)}</span>` : ''}${o.loi ? `<span class="loi">🎙 Nói: “${esc(o.loi)}”</span>` : ''}${o.noiRa ? `<span class="noi">🔀 Nối sang ô ${i + 2}: ${esc(o.noiRa)}</span>` : ''}</details>` : ''}
+        ${c ? `<input type="text" maxlength="60" placeholder="Chữ trên đoạn này (để trống = không chữ)" value="${esc(o.chu)}" data-ochu="${i}">` : ''}
         ${c ? `<div class="hang" style="margin-top:5px;gap:4px" data-oi="${i}">${nutTieng(o, 'o')}</div>` : ''}
         ${c && o.tieng ? `<input type="text" maxlength="160" placeholder="Lời đọc — hiện thành phụ đề (để trống = không phụ đề)" value="${esc(o.loiDoc != null ? o.loiDoc : o.loi || '')}" data-oloi="${i}" title="Đọc đúng câu này lúc thu, phụ đề sẽ chạy khớp">` : ''}</div>
       <div class="hang" style="flex-direction:column;gap:4px"><label class="nut nho${c ? '' : ' chinh'}" title="Mở camera quay luôn đoạn này">📹 ${c ? 'Quay lại' : 'Quay'}<input type="file" accept="video/*" capture="environment" hidden data-ofile="${i}"></label><label class="nut nho" title="Chọn đoạn đã quay trong thư viện">${c ? 'Đổi' : '＋ Chọn'}<input type="file" accept="video/*" hidden data-ofile="${i}"></label>${c ? `<button class="nut nho do" data-oxoa="${i}" title="Bỏ đoạn khỏi ô">✕</button>` : ''}</div></div>`; }).join('');
@@ -1780,7 +1821,7 @@ function capDauDoc(cuon) {
 }
 function veTLSua() {
   const o = $('#tl-sua'), d = S.doan[TL.chon];
-  if (!d) { o.innerHTML = '<small>Chạm 1 đoạn để sửa nhanh · kéo mép trắng để cắt (tự hít vào nhịp nhạc) · giữ rồi kéo để đổi chỗ · chạm thước trên cùng để tua</small>'; return; }
+  if (!d) { o.innerHTML = '<small>Chạm đoạn để sửa · kéo mép trắng để cắt · giữ rồi kéo để đổi chỗ</small>'; return; }
   const i = TL.chon, ten = d.loai ? { hook: '⚡ Hook đầu video', ts: '⇆ Màn trước / sau', ket: '🎬 Màn kết' }[d.loai] : `Đoạn ${i}${d.oi != null ? ' (ô ' + (d.oi + 1) + ')' : ''}`;
   if (d.loai) { o.innerHTML = `<div class="hang"><b>${ten}</b><label class="hang" style="gap:4px">Dài <input type="number" min="1" max="8" step="0.1" value="${d.giay.toFixed(1)}" data-tl="giay"> giây</label><span style="flex:1"></span><button class="nut nho do" data-tl="xoa">✕ Bỏ</button></div>${i > 0 && d.loai !== 'hook' ? `<label class="hang" style="gap:4px;margin-top:6px">🔀 Chuyển cảnh vào: <select data-tl="vao"><option value="tu">Tự động (${esc((CHUYEN[kieuChuyenTu(i)] || kieuChuyenTu(i)))})</option>${Object.entries(CHUYEN).filter(([k]) => k !== 'tu' && k !== 'tron2').map(([k, v]) => `<option value="${k}"${d.vao === k ? ' selected' : ''}>${v}</option>`).join('')}<option value="cat"${d.vao === 'cat' ? ' selected' : ''}>│ Cắt thẳng</option></select></label>` : ''}`; return; }
   const tocs = TOC.includes(d.toc) ? TOC : [...TOC, d.toc].sort((a, b) => a - b), dich = d.oi != null && S.o[d.oi] ? S.o[d.oi] : d;
@@ -1898,7 +1939,7 @@ function veDoan() {
   }).join('');
   $('#so-doan').textContent = `· ${S.doan.length} đoạn`; capTom(); veTL();
 }
-function capTom() { const T = tong(); $('#tom').innerHTML = S.doan.length ? `Video ra: <b>${T.toFixed(1)} giây</b>${T > 60 ? ' · hơi dài cho TikTok, thử bản 30–60 giây' : ''}` : ''; capNut(); }
+function capTom() { const T = tong(); $('#tom').innerHTML = S.doan.length ? `Video <b>${T.toFixed(1)} giây</b>${T > 60 ? ' · hơi dài, thử 30–60 giây' : ''} · <span title="Video xuất ra có đủ nhạc, tiếng gốc, lồng tiếng và hiệu ứng">🔇 xem trước không có tiếng</span>` : ''; capNut(); }
 $('#ds-doan').onchange = e => {
   const f = e.target.dataset.f; if (!f) return; const i = +e.target.closest('.doan').dataset.i, d = S.doan[i];
   if (f === 'loiDoc') return;
@@ -2496,7 +2537,7 @@ function veKH() {
   const daQuay = S.o.filter(z => z.cid).length, dangLam = KH.bat && kbHienTai() === KH.kb && CFG.cheDoO;
   const daCB = KH.chuanBi.filter(c => c.xong).length, vaiTag = c => c.vai ? `<span class="vai" style="background:${c.vai === 'truoc' ? 'rgba(239,68,68,.2);color:#fca5a5' : 'rgba(16,185,129,.2);color:#6ee7b7'}">${c.vai === 'truoc' ? 'TRƯỚC' : 'SAU'}</span>` : '';
   o.innerHTML = `
-    ${dangLam ? `<div class="kh-dang">🎬 Đang làm dự án này · đã có <b>${daQuay}/${S.o.length}</b> cảnh — ${daQuay >= S.o.length ? 'đủ rồi, app đã dựng xong: xem bên trái rồi bấm ⬇ Xuất' : 'bấm 📹 Quay ở bước 2'}</div>` : ''}
+    ${dangLam ? `<div class="kh-dang">${daQuay >= S.o.length ? `✅ Đủ <b>${daQuay}/${S.o.length}</b> cảnh — video đã dựng xong, bấm <b>⬇ Xuất</b>` : `🎬 Đang quay: <b>${daQuay}/${S.o.length}</b> cảnh — quay tiếp ở bước 2`}<i class="kh-thanh"><i style="width:${Math.round(daQuay / Math.max(1, S.o.length) * 100)}%"></i></i></div>` : ''}
     <div class="kh-the">
       <div class="kh-muc"><span class="kh-nhan">Tên tập</span><div class="hang">${KH.ten.map((t, i) => `<button class="chip${i === KH.chonTen ? ' on' : ''}" data-khten="${i}">${esc(t)}</button>`).join('')}</div></div>
       <div class="kh-muc"><span class="kh-nhan">Câu hook</span><div class="hang">${KH.hook.map((t, i) => `<button class="chip${i === KH.chonHook ? ' on' : ''}" data-khhook="${i}">${esc(t)}</button>`).join('')}</div></div>
