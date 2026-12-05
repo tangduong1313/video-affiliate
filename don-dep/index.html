@@ -26,6 +26,25 @@ main{max-width:1180px;margin:0 auto;padding:16px 16px 60px;display:grid;grid-tem
 .trai{position:sticky;top:68px}
 @media (max-width:860px){main{grid-template-columns:1fr}.trai{position:static}}
 @media (max-width:520px){.logo small{display:none}}
+#ban-in{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff!important;color:#000!important}
+  body>*:not(#ban-in){display:none!important}
+  #ban-in{display:block!important;font:13.5px/1.5 "Be Vietnam Pro",Arial,sans-serif;color:#000}
+  #ban-in h1{font-size:21px;margin:0 0 2px}
+  #ban-in .phu-in{color:#444;font-size:12.5px;margin:0 0 10px}
+  #ban-in h2{font-size:15px;margin:14px 0 6px;border-bottom:2px solid #000;padding-bottom:2px}
+  #ban-in table{width:100%;border-collapse:collapse}
+  #ban-in td,#ban-in th{border:1px solid #888;padding:6px 7px;vertical-align:top;text-align:left}
+  #ban-in th{background:#eee;font-size:12.5px}
+  #ban-in tr{page-break-inside:avoid}
+  #ban-in .o{width:22px;height:22px;border:2px solid #000;display:inline-block;border-radius:4px}
+  #ban-in .nho{font-size:12px;color:#333}
+  #ban-in .dong{border-bottom:1px dotted #777;height:24px}
+  #ban-in ul{margin:0;padding-left:0;list-style:none}
+  #ban-in li{margin:3px 0}
+}
 .khoi{background:var(--the);border:1px solid var(--vien);border-radius:var(--r);padding:16px;margin-bottom:14px}
 h3{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 h3 .so{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--nhan);color:#062b25;font-size:13px;font-weight:800;flex:none}
@@ -157,7 +176,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.4 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.5 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -723,8 +742,14 @@ async function dungTheoO() {
   bao(`Đã dựng từ ${co.length} ô → video ${tong().toFixed(1)} giây${tua.length && toc > 1 ? ` · đoạn “${S.o[tua[0].oi].ten.toLowerCase()}” tua x${toc}` : ''}`, 4000);
 }
 function dungLai() { return CFG.cheDoO ? dungTheoO() : tuDung(); }
-$('#che-do').onclick = e => { const b = e.target.closest('[data-cd2]'); if (!b) return; CFG.cheDoO = b.dataset.cd2 === 'o'; luu(); napKB(); veCheDo(); capNut(); };
-$('#kb-chon').onclick = e => { const b = e.target.closest('[data-kb]'); if (!b) return; CFG.kichBan = b.dataset.kb; luu(); napKB(); veO(); if (S.o.some(o => o.cid)) dungTheoO(); };
+$('#che-do').onclick = e => { const b = e.target.closest('[data-cd2]'); if (!b) return; CFG.cheDoO = b.dataset.cd2 === 'o'; luu(); if (CFG.cheDoO && (!KH || !KH.bat)) tuSoanKH(kbHienTai()); napKB(); veCheDo(); capNut(); veKH(); };
+const chuDeTuKB = kb => kb === 'nghiatrang' ? (CFG.chuDe === 'nghiatrang' ? 'nghiatrang' : 'lietsy') : kb === 'dondep' ? (CFG.chuDe === 'khoinghiep' ? 'khoinghiep' : 'dondep') : kb;
+function tuSoanKH(kb) {   // chọn kịch bản ô → app tự soạn luôn kịch bản quay (hướng dẫn quay, câu nói, cách nối cảnh) và gắn vào các ô
+  if (KH && KH.bat && KH.kb === kb) return false;
+  const cd = chuDeTuKB(kb); if (!KE_HOACH[cd]) return false;
+  KH = lenKeHoach(cd, KH ? KH.noi : $('#kh-noi').value, KH && KH.chuDe === cd ? KH.dip : dipSapToi()); KH.bat = true; luuKH(); return true;
+}
+$('#kb-chon').onclick = e => { const b = e.target.closest('[data-kb]'); if (!b) return; CFG.kichBan = b.dataset.kb; luu(); const moi = tuSoanKH(b.dataset.kb); napKB(); veO(); veKH(); if (S.o.some(o => o.cid)) dungTheoO(); if (moi) bao('Đã tự soạn kịch bản quay cho 6 ô — xem / in ở mục 📋 Hôm nay quay gì?', 4000); };
 $('#ds-o').addEventListener('click', e => {
   const r = e.target.closest('[data-oi]'); if (!r) return; const i = +r.dataset.oi, o = S.o[i], sau = () => { veO(); dongBoTieng(); veTL(); };
   if (e.target.closest('[data-othu]')) batThu(o, sau); else if (e.target.closest('[data-onghe]')) ngheTieng(o); else if (e.target.closest('[data-oxt]')) { datTieng(o, null); sau(); }
@@ -2287,7 +2312,7 @@ function veKH() {
         <div>🎥 ${esc(c.huong)}</div><div class="kh-loi">🎙 Gợi ý nói: “${esc(c.loi)}”</div>${KH.canh[i + 1] && KH.canh[i + 1].noi ? `<div class="kh-noi">🔀 Nối sang cảnh ${i + 2}: ${esc(KH.canh[i + 1].noi)}</div>` : ''}</li>`; }).join('')}</ol>
     <h4>Chuẩn bị trước khi đi</h4>
     <div class="kh-cb">${KH.chuanBi.map((c, i) => `<label class="c"><input type="checkbox" data-khcb="${i}"${c.xong ? ' checked' : ''}> ${esc(c.t)}</label>`).join('')}</div>
-    <div class="hang" style="margin-top:12px"><button class="nut" id="kh-lai">🎲 Ý khác</button><button class="nut chinh" id="kh-bat">${dangLam ? '✓ Đang làm dự án này' : '🎬 Bắt đầu dự án này'}</button>${KH.bat ? '<button class="nut nho do" id="kh-xoa">Xoá kế hoạch</button>' : ''}</div>`;
+    <div class="hang" style="margin-top:12px"><button class="nut" id="kh-lai">🎲 Ý khác</button><button class="nut" id="kh-in">🖨 In kịch bản</button><button class="nut chinh" id="kh-bat">${dangLam ? '✓ Đang làm dự án này' : '🎬 Bắt đầu dự án này'}</button>${KH.bat ? '<button class="nut nho do" id="kh-xoa">Xoá kế hoạch</button>' : ''}</div>`;
 }
 function apKHVaoO() {   // ghi hướng dẫn quay + câu gợi ý nói vào từng ô của dự án
   if (!KH || !KH.bat || KH.kb !== kbHienTai()) { S.o.forEach(o => { delete o.huong; delete o.loi; delete o.noiRa; if (!o.vaoTay) delete o.vao; }); return; }
@@ -2307,7 +2332,29 @@ $('#kh-cd').innerHTML = Object.entries(KE_HOACH).map(([k, v]) => `<button class=
 $('#kh-cd').onclick = e => { const b = e.target.closest('[data-khcd]'); if (!b) return; const noi = $('#kh-noi').value; KH = lenKeHoach(b.dataset.khcd, noi, dipSapToi()); luuKH(); veKH(); };
 $('#kh-dip').onclick = e => { const b = e.target.closest('[data-khdip]'); if (!b || !KH) return; const bat = KH.bat; KH = lenKeHoach(KH.chuDe, $('#kh-noi').value, b.dataset.khdip); KH.bat = bat; luuKH(); if (bat) { CFG.tenTap = KH.ten[0]; CFG.hookChu = KH.hook[0]; if (KH.manKet) CFG.ketTieuDe = KH.manKet; luu(); napO(); veLai(); } veKH(); };
 $('#kh-tao').onclick = () => { const cd = KH ? KH.chuDe : ({ lietsy: 'lietsy', nghiatrang: 'nghiatrang', baolu: 'baolu', khoinghiep: 'khoinghiep', nauvo: 'nauvo' }[CFG.chuDe] || 'dondep'); KH = lenKeHoach(cd, $('#kh-noi').value, KH ? KH.dip : dipSapToi()); luuKH(); veKH(); };
+function inKH() {   // bản in A4: đen trắng, chữ to, có ô tick để mang ra hiện trường
+  if (!KH) return bao('Chọn chủ đề để app soạn kịch bản trước đã');
+  const k = KE_HOACH[KH.chuDe] || {}, dip = KH.dip && KH.dip !== 'thuong' && DIP[KH.dip] ? DIP[KH.dip].ten : '', ngay = new Date().toLocaleDateString('vi-VN');
+  const e2 = t => esc(String(t || '')).replace(/[🎯✋💨⬆🧽☀🌑◐]/gu, m => m);
+  $('#ban-in').innerHTML = `
+    <h1>📋 Kịch bản quay: ${e2(KH.ten[KH.chonTen] || '')}</h1>
+    <p class="phu-in">Chủ đề: <b>${e2(k.ten)}</b>${KH.noi ? ` · Nơi quay: <b>${e2(KH.noi)}</b>` : ''}${dip ? ` · Dịp: <b>${e2(dip)}</b>` : ''} · Ngày in: ${ngay}${CFG.series ? ` · Series: <b>${e2(CFG.series)}</b>${CFG.tap ? ' – Tập ' + CFG.tap : ''}` : ''}</p>
+    <p><b>Câu hook mở đầu:</b> “${e2(KH.hook[KH.chonHook] || '')}”</p>
+    <h2>6 cảnh cần quay <span class="nho">(quay DỌC · mỗi cảnh đứng yên 1–2 giây đầu và cuối · ô 1 và ô 6 quay CÙNG MỘT CHỖ)</span></h2>
+    <table><thead><tr><th style="width:26px">✓</th><th style="width:22%">Cảnh</th><th>Cách quay</th><th style="width:24%">Câu nói (lồng tiếng)</th></tr></thead><tbody>
+    ${KH.canh.map((c, i) => `<tr><td><span class="o"></span></td><td><b>${i + 1}. ${e2(c.ten)}</b>${c.vai ? `<br><span class="nho">${c.vai === 'truoc' ? 'CẢNH TRƯỚC' : 'CẢNH SAU'}</span>` : ''}<br><span class="nho">${e2(c.goi)}</span></td>
+      <td>${e2(c.huong)}${KH.canh[i + 1] && KH.canh[i + 1].noi ? `<br><span class="nho"><b>➜ Nối sang cảnh ${i + 2}:</b> ${e2(KH.canh[i + 1].noi)}</span>` : ''}</td><td>“${e2(c.loi)}”</td></tr>`).join('')}
+    </tbody></table>
+    <h2>Chuẩn bị trước khi đi</h2>
+    <ul>${KH.chuanBi.map(c => `<li><span class="o" style="width:16px;height:16px;vertical-align:-3px"></span>&nbsp; ${e2(c.t)}</li>`).join('')}</ul>
+    <h2>Ghi chú tại hiện trường</h2>
+    ${'<div class="dong"></div>'.repeat(5)}
+    <p class="nho" style="margin-top:10px">Quay xong: mở app Edit Dọn Dẹp → bấm 📹 Quay / ＋ Chọn ở từng ô → app tự dựng → Xuất video.</p>`;
+  const tieu = document.title; document.title = 'Kich-ban-quay-' + ngay.replace(/\//g, '-');
+  setTimeout(() => { window.print(); setTimeout(() => document.title = tieu, 1500); }, 60);
+}
 $('#kh-kq').addEventListener('click', e => {
+  if (e.target.closest('#kh-in')) return inKH();
   const t = e.target.closest('[data-khten]'), h = e.target.closest('[data-khhook]');
   if (t) { KH.chonTen = +t.dataset.khten; luuKH(); if (KH.bat) { CFG.tenTap = KH.ten[KH.chonTen]; luu(); napO(); veLai(); } return veKH(); }
   if (h) { KH.chonHook = +h.dataset.khhook; luuKH(); if (KH.bat) { CFG.hookChu = KH.hook[KH.chonHook]; luu(); napO(); veLai(); } return veKH(); }
@@ -2317,8 +2364,10 @@ $('#kh-kq').addEventListener('click', e => {
 });
 $('#kh-kq').addEventListener('change', e => { const c = e.target.closest('[data-khcb]'); if (c) { KH.chuanBi[+c.dataset.khcb].xong = c.checked; luuKH(); } });
 
+if (!KH) { const cd = { lietsy: 'lietsy', nghiatrang: 'nghiatrang', baolu: 'baolu', khoinghiep: 'khoinghiep', nauvo: 'nauvo' }[CFG.chuDe] || 'dondep'; KH = lenKeHoach(cd, '', dipSapToi()); luuKH(); }
 napO(); veClip(); capNut(); veKhung(); napFont().then(veLai); veKH();
 window.addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); TG.chay ? dungXem() : xem(); } });
 </script>
+<div id="ban-in"></div>
 </body>
 </html>
