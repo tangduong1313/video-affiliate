@@ -379,12 +379,56 @@ details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:
 .khung .o-sua .hang{gap:6px;justify-content:center}
 .khung .o-sua .nut{padding:7px 12px;font-size:14px}
 .khung .o-sua small{color:var(--mo);font-size:11.5px;text-align:center}
+
+/* ===== v6.2 gọn & chuyên nghiệp ===== */
+details.kh-gon{margin-top:12px;border:1px solid var(--vien2);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),#1c2028}
+details.kh-gon>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 13px;font-size:14px}
+details.kh-gon>summary::-webkit-details-marker{display:none}
+details.kh-gon>summary span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.kh-gon>summary small{color:var(--nhan);font-weight:700;font-size:12.5px;white-space:nowrap}
+details.kh-gon>summary::after{content:"›";display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.05);color:var(--mo);transition:transform .2s;flex:none}
+details.kh-gon[open]>summary::after{transform:rotate(90deg)}
+details.kh-gon[open]>summary{border-bottom:1px solid var(--vien2)}
+details.kh-gon>.kh-the{margin:10px 10px 0;background:transparent;border:0;padding:4px 2px}
+details.kh-gon>.kh-nhan,details.kh-gon>.kh-ds,details.kh-gon>details.kh-cbm{margin-left:10px;margin-right:10px}
+details.kh-gon>details.kh-cbm{margin-bottom:10px}
+.bo-mo{margin:8px 2px 0;font-size:12.5px;color:var(--mo);line-height:1.45}
+.bo-mo b{color:var(--chu)}
+@media (max-width:520px){
+  .luoi-chon.bo{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .luoi-chon.bo .the-chon{flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 4px}
+  .luoi-chon.bo .the-chon i{font-size:22px}
+  .luoi-chon.bo .the-chon b{font-size:12px;line-height:1.25}
+  .luoi-chon.bo .the-chon small{display:none}
+  /* ô đã có video: cột icon bên phải thay cho hàng nút dưới */
+  .o-the.co{grid-template-columns:26px 52px minmax(0,1fr) 38px}
+  .o-the.co>div:last-child{grid-column:auto;flex-direction:column!important;justify-content:flex-start;padding-top:0;border-top:0;gap:5px!important}
+  .o-the.co>div:last-child .nut{flex:none;max-width:none;width:38px;height:34px;padding:0;justify-content:center}
+  .o-the.co .cn{display:none}
+  .o-the.co .hang[data-oi]{flex-wrap:wrap}
+}
+.o-the{transition:border-color .2s,box-shadow .2s}
+.o-the.co .anh{outline:2px solid rgba(94,234,212,.35);outline-offset:1px}
+.o-the details.o-hd>summary{opacity:.85}
+.o-the .huong,.o-the .loi,.o-the .noi{color:#cbd5e1}
+.o-the .huong::first-letter,.o-the .loi::first-letter,.o-the .noi::first-letter{color:inherit}
+.buoc-dau h3{font-weight:800}
+h4{font-size:12.5px;letter-spacing:.06em}
+
+@media (max-width:520px){
+  .o-the{position:relative;grid-template-columns:52px minmax(0,1fr)}
+  .o-the.co{grid-template-columns:52px minmax(0,1fr) 38px}
+  .o-the .so-o{position:absolute;left:4px;top:4px;width:22px;height:22px;margin:0!important;font-size:12px;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .o-the .hang[data-oi]{flex-wrap:nowrap}
+}
+
+@media (max-width:520px){.kh-nut{flex-wrap:nowrap;gap:6px}.kh-nut .chinh{min-width:0;flex:1;white-space:normal;line-height:1.2}.kh-nut .nut{padding:9px 11px}}
 </style>
 </head>
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.1</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.2</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -459,6 +503,7 @@ details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:
       </div>
       <h4>🎯 Bấm 1 bộ là đẹp ngay <small style="text-transform:none;letter-spacing:0;font-weight:400">— phong cách, hook, chữ, chuyển cảnh, nhạc</small></h4>
       <div class="luoi-chon bo" id="bo-goi-y"></div>
+      <p class="bo-mo" id="bo-mo"></p>
       <h4 style="margin-top:16px">Tuỳ chỉnh thêm <small style="text-transform:none;letter-spacing:0;font-weight:400">— không bắt buộc</small></h4>
       <details class="nhom" data-nho="tap">
         <summary><span>📺 Tên tập, series & màn kết</span><small>tên tập, tiêu đề, tên kênh, bộ đếm</small></summary>
@@ -979,7 +1024,7 @@ function veO() {
         ${c ? `<input type="text" maxlength="60" placeholder="Chữ trên đoạn này (để trống = không chữ)" value="${esc(o.chu)}" data-ochu="${i}">` : ''}
         ${c ? `<div class="hang" style="margin-top:5px;gap:4px" data-oi="${i}">${nutTieng(o, 'o')}</div>` : ''}
         ${c && o.tieng ? `<input type="text" maxlength="160" placeholder="Lời đọc — hiện thành phụ đề (để trống = không phụ đề)" value="${esc(o.loiDoc != null ? o.loiDoc : o.loi || '')}" data-oloi="${i}" title="Đọc đúng câu này lúc thu, phụ đề sẽ chạy khớp">` : ''}</div>
-      <div class="hang" style="flex-direction:column;gap:4px"><label class="nut nho${c ? '' : ' chinh'}" title="Mở camera quay luôn đoạn này">📹 ${c ? 'Quay lại' : 'Quay'}<input type="file" accept="video/*" capture="environment" hidden data-ofile="${i}"></label><label class="nut nho" title="Chọn đoạn đã quay trong thư viện">${c ? 'Đổi' : '＋ Chọn'}<input type="file" accept="video/*" hidden data-ofile="${i}"></label>${c ? `<button class="nut nho do" data-oxoa="${i}" title="Bỏ đoạn khỏi ô">✕</button>` : ''}</div></div>`; }).join('');
+      <div class="hang" style="flex-direction:column;gap:4px"><label class="nut nho${c ? '' : ' chinh'}" title="Mở camera quay luôn đoạn này">📹<span class="cn"> ${c ? 'Quay lại' : 'Quay'}</span><input type="file" accept="video/*" capture="environment" hidden data-ofile="${i}"></label><label class="nut nho" title="Chọn đoạn đã quay trong thư viện">${c ? '🔄<span class="cn"> Đổi</span>' : '＋ Chọn'}<input type="file" accept="video/*" hidden data-ofile="${i}"></label>${c ? `<button class="nut nho do" data-oxoa="${i}" title="Bỏ đoạn khỏi ô">✕</button>` : ''}</div></div>`; }).join('');
   if (typeof veKH === 'function' && KH) veKH();
 }
 function boClip(id) { const i = S.clips.findIndex(c => c.id === id); if (i < 0) return; const c = S.clips[i]; S.clips.splice(i, 1); try { c.el.remove(); URL.revokeObjectURL(c.url); } catch (e) {} veClip(); capNut(); }
@@ -2003,8 +2048,8 @@ capST();
 
 /* ---------- Lồng tiếng: thu micro hoặc chọn file, gắn vào ô / đoạn ---------- */
 const REC = { mr: null, dich: null, t0: 0, hen: 0 };
-const nutTieng = (o, ma) => (REC.dich === o ? `<button class="nut nho do" data-${ma}thu data-dangthu>⏹ Dừng 0:00</button>` : `<button class="nut nho" data-${ma}thu>🎙 ${o.tieng ? 'Thu lại' : 'Thu lồng tiếng'}</button>`)
-  + (o.tieng ? `<button class="nut nho" data-${ma}nghe title="Nghe bản gốc">▶ Gốc ${o.tieng.giay ? o.tieng.giay.toFixed(1) + 's' : ''}</button><button class="nut nho" data-${ma}nloc title="Nghe sau khi lọc tạp âm">🎛 Đã lọc</button><button class="nut nho do" data-${ma}xt title="Xoá lồng tiếng">✕</button>` : `<label class="nut nho">📁 File ghi âm<input type="file" accept="audio/*" hidden data-${ma}tf></label>`);
+const nutTieng = (o, ma) => (REC.dich === o ? `<button class="nut nho do" data-${ma}thu data-dangthu>⏹ Dừng 0:00</button>` : `<button class="nut nho" data-${ma}thu title="Thu lồng tiếng bằng mic">🎙 ${o.tieng ? 'Thu lại' : 'Lồng tiếng'}</button>`)
+  + (o.tieng ? `<button class="nut nho" data-${ma}nghe title="Nghe bản gốc">▶ Gốc ${o.tieng.giay ? o.tieng.giay.toFixed(1) + 's' : ''}</button><button class="nut nho" data-${ma}nloc title="Nghe sau khi lọc tạp âm">🎛 Đã lọc</button><button class="nut nho do" data-${ma}xt title="Xoá lồng tiếng">✕</button>` : `<label class="nut nho" title="Chọn file ghi âm có sẵn">📁 File<input type="file" accept="audio/*" hidden data-${ma}tf></label>`);
 async function batThu(dich, sau) {
   if (REC.mr) { const cu = REC.dich; REC.mr.stop(); if (cu === dich) return; await ngu(150); }
   if (!navigator.mediaDevices || !window.MediaRecorder) return bao('Trình duyệt này chưa thu âm được — dùng nút 📁 chọn file ghi âm', 5000);
@@ -2565,7 +2610,7 @@ function capBuoc() {   // thanh bước: tô ✓ bước đã làm, bước đan
   const dang = !xong[2] ? 2 : !xong[4] ? 3 : 4;
   $$('#buoc-nav a').forEach(a => { const b = +a.dataset.b; a.classList.toggle('xong', !!xong[b]); a.classList.toggle('dang', b === dang); });
 }
-function capNut() { if (typeof capBuoc === 'function') try { capBuoc(); } catch (e) {} $('#b-dung').disabled = !S.clips.length || S.ban; $('#b-xuat').disabled = S.ban; $('#b-bia').disabled = S.ban; $('#b-them').disabled = !S.clips.length; }
+function capNut() { if (S.doan.length && $('#hd-dau') && !$('#hd-dau').hidden) { $('#hd-dau').hidden = true; nho.dat('ddv-hd', '1'); } if (typeof capBuoc === 'function') try { capBuoc(); } catch (e) {} $('#b-dung').disabled = !S.clips.length || S.ban; $('#b-xuat').disabled = S.ban; $('#b-bia').disabled = S.ban; $('#b-them').disabled = !S.clips.length; }
 function chips(o, ds, khoa, sau) {
   o.innerHTML = Object.entries(ds).map(([k, v]) => `<button class="chip${String(CFG[khoa]) === k ? ' on' : ''}" data-v="${esc(k)}"${khoa === 'font' ? ` style="font-family:'${k}'"` : ''}>${Array.isArray(v) ? v[0] : v}</button>`).join('');
   o.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; CFG[khoa] = typeof GOC[khoa] === 'number' ? +b.dataset.v : b.dataset.v; luu(); chips(o, ds, khoa, sau); sau && sau(); };
@@ -2574,7 +2619,8 @@ function vePhong() {
   $('#pc').innerHTML = Object.entries(PHONG).map(([k, p]) => `<button data-pc="${k}" class="${CFG.phong === k ? 'on' : ''}"><b>${p.ten}</b><small>${p.mo}</small></button>`).join('');
 }
 $('#pc').onclick = e => { const b = e.target.closest('[data-pc]'); if (!b) return; CFG.phong = b.dataset.pc; Object.assign(CFG, PHONG[CFG.phong].dat); luu(); napO(); S.ts = null; veDoan(); veLai(); bao('Đã áp phong cách ' + PHONG[CFG.phong].ten + ' — vẫn chỉnh từng mục bên dưới được'); };
-const veBo = () => { $('#bo-goi-y').innerHTML = Object.entries(BO_GOI_Y).map(([k, b]) => { const [ic, ...ten] = b.ten.split(' '); return `<button class="the-chon${CFG.boGoiY === k ? ' on' : ''}" data-bo="${k}" title="${esc(b.mo)}"><i>${ic}</i><span><b>${esc(ten.join(' '))}</b><small>${esc(b.mo)}</small></span></button>`; }).join(''); };
+const veBo = () => { $('#bo-goi-y').innerHTML = Object.entries(BO_GOI_Y).map(([k, b]) => { const [ic, ...ten] = b.ten.split(' '); return `<button class="the-chon${CFG.boGoiY === k ? ' on' : ''}" data-bo="${k}" title="${esc(b.mo)}"><i>${ic}</i><span><b>${esc(ten.join(' '))}</b><small>${esc(b.mo)}</small></span></button>`; }).join('');
+  const b = BO_GOI_Y[CFG.boGoiY], m = $('#bo-mo'); if (m) m.innerHTML = b ? `✓ Đang dùng <b>${esc(b.ten)}</b> — ${esc(b.mo)}` : 'Chạm 1 bộ — app đổi cả phong cách, hook, chữ, chuyển cảnh, nhạc cho hợp'; };
 veBo();
 $('#bo-goi-y').onclick = e => {
   const b = e.target.closest('[data-bo]'); if (!b || S.ban) return; const bo = BO_GOI_Y[b.dataset.bo];
@@ -2864,6 +2910,7 @@ function veKH() {
   const daCB = KH.chuanBi.filter(c => c.xong).length, vaiTag = c => c.vai ? `<span class="vai" style="background:${c.vai === 'truoc' ? 'rgba(239,68,68,.2);color:#fca5a5' : 'rgba(16,185,129,.2);color:#6ee7b7'}">${c.vai === 'truoc' ? 'TRƯỚC' : 'SAU'}</span>` : '';
   o.innerHTML = `
     ${dangLam ? `<div class="kh-dang">${daQuay >= S.o.length ? `✅ Đủ <b>${daQuay}/${S.o.length}</b> cảnh — video đã dựng xong, bấm <b>⬇ Xuất</b>` : `🎬 Đang quay: <b>${daQuay}/${S.o.length}</b> cảnh — quay tiếp ở bước 2`}<i class="kh-thanh"><i style="width:${Math.round(daQuay / Math.max(1, S.o.length) * 100)}%"></i></i></div>` : ''}
+    <details class="kh-gon" data-khmo="tong"${!dangLam || KH_MO.has('tong') ? ' open' : ''}><summary><span>📋 Kịch bản: <b>${esc(dienTap(KH.ten[KH.chonTen] || ''))}</b></span><small>${dangLam ? 'xem / đổi' : ''}</small></summary>
     <div class="kh-the">
       <div class="kh-muc"><span class="kh-nhan">Tên tập</span><div class="hang">${KH.ten.map((t, i) => `<button class="chip${i === KH.chonTen ? ' on' : ''}" data-khten="${i}">${esc(dienTap(t))}</button>`).join('')}</div></div>
       <div class="kh-muc"><span class="kh-nhan">Câu hook</span><div class="hang">${KH.hook.map((t, i) => `<button class="chip${i === KH.chonHook ? ' on' : ''}" data-khhook="${i}">${esc(dienTap(t))}</button>`).join('')}</div></div>
@@ -2874,8 +2921,9 @@ function veKH() {
         <div class="kh-ct"><div>🎥 ${esc(c.huong)}</div><div class="kh-loi">🎙 Nói: “${esc(c.loi)}”</div>${KH.canh[i + 1] && KH.canh[i + 1].noi ? `<div class="kh-noi">🔀 Nối sang cảnh ${i + 2}: ${esc(KH.canh[i + 1].noi)}</div>` : ''}</div></details>`; }).join('')}</div>
     <details class="kh-cbm" data-khmo="cb"${KH_MO.has('cb') ? ' open' : ''}><summary>✅ Chuẩn bị trước khi đi <small>${daCB}/${KH.chuanBi.length}</small></summary>
       <div class="kh-cb">${KH.chuanBi.map((c, i) => `<label class="c"><input type="checkbox" data-khcb="${i}"${c.xong ? ' checked' : ''}> ${esc(c.t)}</label>`).join('')}</div></details>
+    </details>
     <div class="kh-nut"><button class="nut chinh" id="kh-bat">${dangLam ? '✓ Đang làm dự án này' : '🎬 Bắt đầu quay theo kịch bản này'}</button><button class="nut" id="kh-lai">🎲 Ý khác</button><button class="nut" id="kh-in">🖨 In</button>${KH.bat ? '<button class="nut nho do" id="kh-xoa" title="Xoá kế hoạch">✕</button>' : ''}</div>`;
-  o.querySelectorAll('details[data-khmo]').forEach(d => d.addEventListener('toggle', () => { const k = d.dataset.khmo === 'cb' ? 'cb' : +d.dataset.khmo; d.open ? KH_MO.add(k) : KH_MO.delete(k); }));
+  o.querySelectorAll('details[data-khmo]').forEach(d => d.addEventListener('toggle', () => { const v = d.dataset.khmo, k = isNaN(+v) ? v : +v; d.open ? KH_MO.add(k) : KH_MO.delete(k); }));
 }
 function apKHVaoO() {   // ghi hướng dẫn quay + câu gợi ý nói vào từng ô của dự án
   if (!KH || !KH.bat || KH.kb !== kbHienTai()) { S.o.forEach(o => { delete o.huong; delete o.loi; delete o.noiRa; if (!o.vaoTay) delete o.vao; }); return; }
