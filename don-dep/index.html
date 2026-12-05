@@ -310,7 +310,7 @@ details.nhom>summary small{min-width:0}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.2</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.3</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -415,7 +415,7 @@ details.nhom>summary small{min-width:0}
         <summary><span>⚡ Hook mở đầu</span><small>kiểu hook, chữ, khung, câu hook</small></summary>
         <div class="nhom-nd">
       <p class="phu" style="margin:0">Cái giữ người xem không lướt qua. Đổi ở đây là video đang dựng tự cập nhật.</p>
-      <label class="o"><span>Kiểu hook</span><select id="o-hook"><option value="kq">Khoe kết quả sạch trước → tua ngược về cảnh bừa (khuyên dùng)</option><option value="nhanh">Dựng nhanh 4 nhịp: bừa → đang dọn → sạch (giật theo nhạc)</option><option value="chia">Chia đôi: trên bừa, dưới che “?” rồi lộ cảnh sạch</option><option value="phim">🎬 Mở màn điện ảnh: màn đen, 2 thanh đen mở ra (trang nghiêm)</option><option value="mau">🌫 Đen trắng → màu lan dần ra cảnh sạch (hồi sinh)</option><option value="lau">🧽 Lau lộ cảnh sạch (vệt lau cong quét qua)</option><option value="sosanh">↔ Thanh so sánh kéo qua lại trước / sau</option><option value="khoanh">⭕ Khoanh đỏ chỗ bẩn nhất rồi zoom vào</option><option value="dongho">⏱ Đồng hồ: “6 tiếng → 30 giây”</option><option value="chu">Zoom giật vào cảnh bừa + chữ to</option><option value="tat">Không hook</option></select></label>
+      <label class="o"><span>Kiểu hook</span><select id="o-hook"><option value="tua">⏪ Đã sạch → tua ngược THẬT về lúc bắt đầu dọn (video chạy lùi)</option><option value="kq">Khoe kết quả sạch trước → tua ngược về cảnh bừa (khuyên dùng)</option><option value="nhanh">Dựng nhanh 4 nhịp: bừa → đang dọn → sạch (giật theo nhạc)</option><option value="chia">Chia đôi: trên bừa, dưới che “?” rồi lộ cảnh sạch</option><option value="phim">🎬 Mở màn điện ảnh: màn đen, 2 thanh đen mở ra (trang nghiêm)</option><option value="mau">🌫 Đen trắng → màu lan dần ra cảnh sạch (hồi sinh)</option><option value="lau">🧽 Lau lộ cảnh sạch (vệt lau cong quét qua)</option><option value="sosanh">↔ Thanh so sánh kéo qua lại trước / sau</option><option value="khoanh">⭕ Khoanh đỏ chỗ bẩn nhất rồi zoom vào</option><option value="dongho">⏱ Đồng hồ: “6 tiếng → 30 giây”</option><option value="chu">Zoom giật vào cảnh bừa + chữ to</option><option value="tat">Không hook</option></select></label>
       <label class="o"><span>Cách hiện chữ hook</span><select id="o-kieuchu"></select></label>
       <label class="o"><span>Khung chữ hook</span><select id="o-khunghook"></select></label>
       <label class="o"><span>Tiếng khi chữ chạy (kiểu gõ / hiện từng chữ)</span><select id="o-tienggo"><option value="may">⌨️ Máy chữ cổ (lạch cạch + “ting” cuối câu)</option><option value="phim">💻 Bàn phím máy tính</option><option value="tat">Không tiếng</option></select></label>
@@ -571,7 +571,7 @@ const BO_GOI_Y = {
 const KHO_RIENG = 'ddv-hook-rieng';
 const hookRieng = () => { try { return JSON.parse(nho.lay(KHO_RIENG) || '[]'); } catch (e) { return []; } };
 const dsHook = k => k === 'cuaanh' ? hookRieng() : k === 'dipLe' ? (() => { const d = dipSapToi(), ks = d !== 'thuong' ? [d, ...Object.keys(DIP).filter(z => z !== d)] : Object.keys(DIP); return ks.flatMap(z => (DIP[z].hook || []).map(t => dienSo(t, z))); })() : (KHO_HOOK[k] || KHO_HOOK.chung).ds;   // dịp lễ: dịp sắp tới lên đầu
-const HOOK_GIAY = { kq: 1.8, chu: 1.3, nhanh: 1.7, chia: 1.9, phim: 2.8, mau: 2.6, lau: 2.0, sosanh: 2.6, khoanh: 2.4, dongho: 2.4 };
+const HOOK_GIAY = { tua: 2.8, kq: 1.8, chu: 1.3, nhanh: 1.7, chia: 1.9, phim: 2.8, mau: 2.6, lau: 2.0, sosanh: 2.6, khoanh: 2.4, dongho: 2.4 };
 /* ---------- Nhịp nhạc: điểm cắt rơi đúng phách ---------- */
 const BPM = { tram: 60, nhe: 84, soi: 116 };   // nhạc app tự tạo: phách đầu ở giây 0
 function nhipNhac() {
@@ -965,7 +965,7 @@ function kieuChuyen(i) {
   return ds[(i - 1) % ds.length];
 }
 const mocDoan = () => { const out = []; let s = 0; S.doan.forEach((d, i) => { out.push({ i, s, d }); s += dodai(d); }); return out; };
-const khoaTS = () => S.doan.filter(d => !d.loai).map(d => d.cid + ':' + d.a.toFixed(2) + ':' + d.b.toFixed(2) + ':' + ((clipCua(d.cid) || {}).x || 0)).join('|');
+const khoaTS = () => S.doan.filter(d => !d.loai).map(d => d.cid + ':' + d.a.toFixed(2) + ':' + d.b.toFixed(2) + ':' + ((clipCua(d.cid) || {}).x || 0)).join('|') + (CFG.hook === 'tua' ? '|tua' : '');
 async function chuanBiTS() {   // ảnh trước / sau / giữa — luôn khớp với các đoạn hiện tại (dựng lại liên tiếp không bị lấy ảnh cũ)
   for (let lan = 0; lan < 3; lan++) {
     if (!S.clips.length) return;
@@ -998,6 +998,13 @@ async function dungTS() {
   const c1 = clipCua(dau.cid), c2 = clipCua(cuoi.cid); if (!c1 || !c2) return null;
   const ts = { a: await anhKhung(c1, dau.a + 0.05), b: await anhKhung(c2, Math.max(0, cuoi.b - 0.08)), x1: c1.x, x2: c2.x, giua: [] };
   try { ts.diem = diemBan(ts); } catch (e) { ts.diem = { x: 0.5, y: 0.55 }; }
+  if (CFG.hook === 'tua') {   // 20 khung rải đều suốt quá trình dọn → hook chạy lùi thật
+    const cl2 = S.doan.filter(d => !d.loai), tong2 = cl2.reduce((s2, d) => s2 + d.b - d.a, 0), SO = DT ? 14 : 20; ts.tua = []; ts.tuaGiay = tong2;
+    for (let k = 0; k < SO; k++) { let con = tong2 * k / (SO - 1), d = cl2[cl2.length - 1], t = d.b - 0.05;
+      for (const z of cl2) { if (con <= z.b - z.a) { d = z; t = Math.min(z.b - 0.05, z.a + con); break; } con -= z.b - z.a; }
+      const c = clipCua(d.cid); if (!c) continue; await seek(c.el, t, 2500);
+      const w = 480, h = Math.round(w * c.h / c.w) || w, cv = document.createElement('canvas'); cv.width = w; cv.height = h; try { cv.getContext('2d').drawImage(c.el, 0, 0, w, h); } catch (e) {} ts.tua.push({ cv, x: c.x }); }
+  }
   const cl = S.doan.filter(d => !d.loai);   // 2 khung giữa (đang dọn) cho hook dựng nhanh
   const tongNguon = cl.reduce((s, d) => s + d.b - d.a, 0);   // chọn theo thời lượng thật của cảnh quay (không theo số đoạn) để đúng lúc "đang dọn"
   for (const k of [0.4, 0.62]) {
@@ -1120,6 +1127,7 @@ function veKet(x, W, H, loc, dai) {
 function veHook(x, W, H, loc, dai) {
   const u = W / 100, ts = S.ts, f = Math.floor(loc * 30);
   x.save(); x.filter = LOC[CFG.loc][1];
+  if (CFG.hook === 'tua' && !(ts.tua && ts.tua.length > 2)) { phu(x, ts.b, ts.b.width, ts.b.height, 0, 0, W, H, 1.06, ts.x2); x.restore(); return; }
   if (CFG.hook === 'kq' && TN()) {   // trang nghiêm: khoe cảnh đã dọn, rồi hoà chậm về cảnh lúc đầu (không tua băng, không lấp lánh)
     const P1 = Math.min(1.2, dai * 0.5);
     if (loc < P1) {
@@ -1177,6 +1185,31 @@ function veHook(x, W, H, loc, dai) {
     nhanTS(x, W, H, 'TRƯỚC', 4 * u, hai - 13 * u, 'left', 'rgba(239,68,68,.92)', 1);
     nhanTS(x, W, H, nhanSau(), 4 * u, hai + 4 * u, 'left', 'rgba(16,185,129,.95)', clamp((p - 0.3) * 3, 0, 1));
     if (CFG.lap !== false && p > 0.2) lapLanh(x, W, H, REV + 0.2, loc, hai + 4 * u, H - 4 * u, 14);
+  } else if (CFG.hook === 'tua' && ts.tua && ts.tua.length > 2) {   // khoe cảnh sạch → video chạy lùi thật, nhanh dần, về đúng lúc bắt đầu dọn
+    const tn = TN(), P1 = Math.min(1.0, dai * 0.34), cuoi = dai - 0.12, n = ts.tua.length;
+    if (loc < P1) {
+      phu(x, ts.b, ts.b.width, ts.b.height, 0, 0, W, H, 1.08 - 0.05 * eo(loc / P1), ts.x2); x.restore();
+      if (!tn && CFG.lap !== false) lapLanh(x, W, H, 0, loc, H * 0.1, H * 0.9, 16);
+      nhanTS(x, W, H, tn ? 'SAU KHI DỌN' : 'KẾT QUẢ ✨', 4 * u, H * 0.06, 'left', tn ? 'rgba(15,118,88,.92)' : 'rgba(16,185,129,.95)', clamp(loc / 0.15, 0, 1));
+    } else {
+      const p = clamp((loc - P1) / Math.max(0.3, cuoi - P1), 0, 1), q = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;   // nhanh dần rồi chậm lại khi về đầu
+      const vi = (n - 1) * (1 - q), i0 = Math.floor(vi), fr = vi - i0, A = ts.tua[i0], Bf = ts.tua[Math.min(n - 1, i0 + 1)];
+      const rung = tn ? 0 : (hash(f) - 0.5) * 1.6 * u * Math.sin(p * Math.PI), z = 1.06;
+      phu(x, A.cv, A.cv.width, A.cv.height, rung, 0, W, H, z, A.x);
+      if (fr > 0.01 && Bf !== A) { x.globalAlpha = fr; phu(x, Bf.cv, Bf.cv.width, Bf.cv.height, rung, 0, W, H, z, Bf.x); x.globalAlpha = 1; }
+      x.restore();
+      const toc = Math.sin(p * Math.PI);   // độ "gắt" của hiệu ứng tua (mạnh ở giữa)
+      if (!tn) { x.fillStyle = `rgba(255,255,255,${0.06 * toc})`; for (let y = (f * 3.3 * u) % (2.2 * u); y < H; y += 2.2 * u) x.fillRect(0, y, W, 0.4 * u);
+        const vy = (hash(f + 7) * H) | 0; x.fillStyle = `rgba(255,255,255,${0.22 * toc})`; x.fillRect(0, vy, W, 1.4 * u); }
+      else { x.fillStyle = `rgba(0,0,0,${0.18 * toc})`; x.fillRect(0, 0, W, H); }
+      x.save(); x.textBaseline = 'middle'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 2 * u;
+      const nhap = tn || Math.floor(loc * 6) % 2 === 0; x.textAlign = 'left'; x.font = `800 ${4.4 * u}px ui-monospace, Consolas, monospace`;
+      if (nhap) { x.fillStyle = '#fff'; x.fillText('◀◀ ' + (tn ? 'NGƯỢC THỜI GIAN' : 'TUA LẠI'), 5 * u, H * 0.085); }
+      const giay = Math.round((ts.tuaGiay || 0) * (1 - q)), dh = `${String(Math.floor(giay / 60)).padStart(2, '0')}:${String(giay % 60).padStart(2, '0')}`;   // đồng hồ chạy ngược về 00:00
+      x.textAlign = 'right'; x.fillStyle = tn ? '#fde68a' : '#ff5b5b'; x.fillText(dh, W - 5 * u, H * 0.085);
+      if (p > 0.82) { x.textAlign = 'center'; x.globalAlpha = clamp((p - 0.82) / 0.12, 0, 1); x.font = `800 ${5 * u}px ${F()}`; x.fillStyle = '#fff'; x.fillText(tn ? 'Lúc chúng tôi mới đến…' : 'Lúc bắt đầu dọn 👀', W / 2, H * 0.62); }
+      x.restore();
+    }
   } else if (CFG.hook === 'phim') {   // mở màn điện ảnh: đen → 2 thanh đen mở ra, máy đẩy chậm vào cảnh
     const mo = eio(clamp((loc - 0.35) / 1.3, 0, 1)), sang = clamp((loc - 0.25) / 0.8, 0, 1), z = 1.16 - 0.1 * eo(clamp(loc / dai, 0, 1));
     x.globalAlpha = sang; phu(x, ts.a, ts.a.width, ts.a.height, 0, 0, W, H, z, ts.x1); x.globalAlpha = 1; x.restore();
@@ -2201,6 +2234,7 @@ async function lamTieng(T, sr) {
         else if (CFG.hook === 'chia') hu.ting(m.s + 0.9);
         else if (CFG.hook === 'kq' && tn) hu.chuong(m.s + 0.1);
         else if (CFG.hook === 'kq') { const P1 = Math.min(1, m.d.giay * 0.56); hu.ting(m.s + 0.15); hu.tua(m.s + P1, m.d.giay - P1); }
+        else if (CFG.hook === 'tua') { const P1 = Math.min(1.0, m.d.giay * 0.34); if (tn) hu.chuong(m.s + 0.1); else { hu.ting(m.s + 0.12); hu.tua(m.s + P1, m.d.giay - P1 - 0.1); } }
         else if (CFG.hook === 'phim') hu.chuong(m.s + 0.3);
         else if (CFG.hook === 'mau') hu.chuong(m.s + 0.55);
         else if (CFG.hook === 'lau') { if (!tn) hu.vut(m.s + 0.3); sang(m.s + 1.45); }
