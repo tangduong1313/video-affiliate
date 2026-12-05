@@ -447,7 +447,7 @@ h4{font-size:12.5px;letter-spacing:.06em}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.7</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.8</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -2907,12 +2907,18 @@ const DANG = {
 /* dịp lễ cho series liệt sĩ: hook / tên tập / câu mở – kết / màn kết. {so} = số năm kỷ niệm (tính theo năm hiện tại). Không nhắc tiền. */
 const DIP = {
   thuong: { ten: '📅 Ngày thường' },
-  tet: { ten: '🧧 Tết', tu: [1, 5], den: [2, 25],
+  tet: { ten: '🧧 Tết âm (Nguyên Đán)', tu: [1, 5], den: [2, 25],
     tapHook: ['Cùng mình dọn nghĩa trang để các anh đón Tết · Tập {tap} 🧧', 'Còn {tet} ngày nữa là Tết · Tập {tap}: dọn mộ các anh 🧧', 'Tập {tap} · Cùng mình chuẩn bị Tết cho các anh 🌼'],
     tapTen: ['Đón Tết cùng các anh — Tập {tap}', 'Dọn nghĩa trang đón Tết — Tập {tap}'],
     hook: ['Tết này, các anh cũng có hoa 🌼', 'Dọn mộ liệt sĩ đón Tết 🧧', 'Nhà nhà sum họp, mình về thăm các anh', 'Tết đến rồi, thắp nén nhang cho các anh 🙏', 'Có những người không còn về ăn Tết được nữa…', 'Ngày cuối năm ở nghĩa trang liệt sĩ', 'Mang Tết đến với các anh 🧧', 'Một cái Tết ấm cho những người nằm lại'],
     tenTap: ['Mang Tết về thăm các anh', 'Dọn mộ liệt sĩ đón Tết', 'Ngày cuối năm ở {noi}', 'Tết sum vầy, nhớ các anh'],
     mo: ['Tết sắp đến rồi, mình về thăm các anh.', 'Ngày cuối năm, nhà nhà sum họp.'], ket: ['Năm mới bình an, các anh nhé.', 'Chúc các anh một cái Tết ấm.'], manKet: 'Chúc các anh một cái Tết bình yên 🙏' },
+  tetduong: { ten: '🎆 Tết dương (1/1)', tu: [12, 24], den: [1, 2],
+    tapHook: ['Đón năm mới {nam} cùng các anh · Tập {tap} 🎆', 'Ngày cuối năm {namcu}, mình về thăm các anh · Tập {tap}', 'Tập {tap} · Năm mới bắt đầu ở nghĩa trang liệt sĩ ⭐'],
+    tapTen: ['Đón năm mới cùng các anh — Tập {tap}', 'Năm mới {nam} thăm các anh — Tập {tap}'],
+    hook: ['Năm mới {nam}, mình về thăm các anh 🎆', 'Ngày cuối cùng của năm {namcu} ở nghĩa trang liệt sĩ', 'Giao thừa dương lịch, nhớ về các anh 🙏', 'Năm mới bắt đầu bằng một việc ý nghĩa ⭐', 'Mọi người đi chơi năm mới, mình đi thăm các anh', 'Chúc các anh một năm mới bình yên 🙏', 'Pháo hoa rực rỡ, các anh vẫn nằm lại nơi đây', 'Việc đầu tiên của năm {nam}: thăm các anh 🙏'],
+    tenTap: ['Năm mới {nam} thăm các anh', 'Ngày cuối năm {namcu} ở {noi}', 'Đón năm mới cùng các anh'],
+    mo: ['Ngày cuối năm {namcu}, mình về {noi}.', 'Năm mới {nam} rồi, mình về thăm các anh.'], ket: ['Năm mới bình an, các anh nhé.', 'Hẹn các anh năm sau.'], manKet: 'Chúc các anh một năm mới bình yên 🙏' },
   thanhminh: { ten: '🌿 Thanh minh', tu: [3, 25], den: [4, 12],
     hook: ['Tảo mộ tiết Thanh minh 🙏', 'Thanh minh trong tiết tháng ba 🌿', 'Tiết Thanh minh, mình đi chăm mộ các anh', 'Mùa Thanh minh, có những ngôi mộ chưa ai ghé', 'Thanh minh này, các anh không cô đơn', 'Ai cũng tảo mộ người thân, còn các anh thì sao?'],
     tenTap: ['Tảo mộ liệt sĩ tiết Thanh minh', 'Thanh minh ở {noi}', 'Tiết Thanh minh tri ân các anh'],
@@ -2939,10 +2945,12 @@ const DIP = {
     mo: ['Ngày 22/12, mình về {noi}.', 'Ngày của những người lính, mình về thăm các anh.'], ket: ['Tri ân những người lính đã nằm lại.', 'Các anh mãi là những người lính trẻ.'], manKet: 'Tri ân những người lính đã nằm lại ⭐' }
 };
 const NAM_GOC = { le304: 1975, le277: 1947, le29: 1945, le2212: 1944 };
-const dienSo = (t, k) => t.replace(/\{so\}/g, NAM_GOC[k] ? String(new Date().getFullYear() - NAM_GOC[k]) : '');
+const namMoi = (d = new Date()) => d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear();
+const dienSo = (t, k) => t.replace(/\{so\}/g, NAM_GOC[k] ? String(new Date().getFullYear() - NAM_GOC[k]) : '').replace(/\{nam\}/g, String(namMoi())).replace(/\{namcu\}/g, String(namMoi() - 1));
 function dipSapToi(d = new Date()) {   // dịp lễ đang tới gần (theo khoảng ngày), không có thì ngày thường
   const md = (d.getMonth() + 1) * 100 + d.getDate();
   for (const k of ['le29', 'le2212', 'le277', 'le304', 'thanhminh', 'vulan']) { const z = DIP[k]; if (md >= z.tu[0] * 100 + z.tu[1] && md <= z.den[0] * 100 + z.den[1]) return k; }
+  if (md >= 1224 || md <= 102) return 'tetduong';
   const ct = conTet(d); if (ct != null ? ct <= 50 && ct >= -3 : md >= 105 && md <= 225) return 'tet';
   return 'thuong';
 }
@@ -2963,7 +2971,7 @@ function lenKeHoach(chuDe, noi, dip) {   // ghép kế hoạch ngẫu nhiên t�
     const z = DIP[dp], ds = t => dienSo(dien(t), dp);
     kh.dip = dp; kh.hook = tron3(z.hook, 3).map(ds);
     kh.ten = [...tron3(z.tenTap.filter(co), 2).map(ds), ...tron3(k.tenTap.filter(co), 1).map(dien)];
-    if (z.tapHook) { kh.hook = [z.tapHook[0], chon1(z.tapHook.slice(1)), ...tron3(z.hook, 2).map(ds)]; kh.ten = [chon1(z.tapTen), ...kh.ten.slice(0, 2)]; }   // chuỗi theo tập: câu có số tập + đếm ngược Tết, chọn sẵn câu đầu
+    if (z.tapHook) { kh.hook = [...[z.tapHook[0], chon1(z.tapHook.slice(1))].map(t => dienSo(t, dp)), ...tron3(z.hook, 2).map(ds)]; kh.ten = [dienSo(chon1(z.tapTen), dp), ...kh.ten.slice(0, 2)]; }   // chuỗi theo tập: câu có số tập + đếm ngược Tết, chọn sẵn câu đầu
     kh.canh[0].loi = ds(chon1(z.mo.filter(co))); kh.canh[5].loi = ds(chon1(z.ket)); kh.manKet = z.manKet;
   }
   const dg = DANG[chuDe] && dip !== 'thuong' ? DANG[chuDe][dip] : null;
@@ -3043,8 +3051,8 @@ const CAP = {
   nauvo: { cau: ['{ten} 🍳\nVợ còn ngủ, chồng vào bếp. Hôm nay nấu {noi2} ❤️ {dem}', 'Bữa sáng nhà mình 🥰 Vợ chấm mấy điểm đây? {dem}', 'Thử thách nấu sáng cho vợ — tập {tap} ✨ Mai nấu gì tiếp nhỉ?'],
     tag: ['#naucomchovo', '#buasang', '#chongnaucom', '#giadinh', '#amthuc', '#tiktokvietnam'] }
 };
-const TAG_DIP = { tet: ['#tet', '#tetnguyendan'], thanhminh: ['#thanhminh', '#tamo'], le304: ['#30thang4', '#thongnhatdatnuoc'], le277: ['#27thang7', '#thuongbinhlietsi'], le29: ['#quockhanh', '#2thang9'], vulan: ['#vulan', '#ramthangbay'], le2212: ['#22thang12', '#quandoinhandan'] };
-const DIP_CAU = { tet: 'Tết sắp đến, mình về thăm các anh. ', thanhminh: 'Tiết Thanh minh, ', le304: 'Kỷ niệm {so} năm ngày thống nhất đất nước 30/4. ', le277: 'Ngày Thương binh – Liệt sĩ 27/7. ', le29: 'Mừng Quốc khánh 2/9. ', vulan: 'Mùa Vu Lan, ', le2212: 'Kỷ niệm {so} năm ngày thành lập Quân đội nhân dân Việt Nam (22/12). ' };
+const TAG_DIP = { tetduong: ['#namoi', '#tetduonglich'], tet: ['#tet', '#tetnguyendan'], thanhminh: ['#thanhminh', '#tamo'], le304: ['#30thang4', '#thongnhatdatnuoc'], le277: ['#27thang7', '#thuongbinhlietsi'], le29: ['#quockhanh', '#2thang9'], vulan: ['#vulan', '#ramthangbay'], le2212: ['#22thang12', '#quandoinhandan'] };
+const DIP_CAU = { tetduong: 'Năm mới {nam} đến rồi, mình về thăm các anh. ', tet: 'Tết sắp đến, mình về thăm các anh. ', thanhminh: 'Tiết Thanh minh, ', le304: 'Kỷ niệm {so} năm ngày thống nhất đất nước 30/4. ', le277: 'Ngày Thương binh – Liệt sĩ 27/7. ', le29: 'Mừng Quốc khánh 2/9. ', vulan: 'Mùa Vu Lan, ', le2212: 'Kỷ niệm {so} năm ngày thành lập Quân đội nhân dân Việt Nam (22/12). ' };
 function goiYCaption() {
   const cd = KH && KH.bat ? KH.chuDe : ({ lietsy: 'lietsy', nghiatrang: 'nghiatrang', baolu: 'baolu', khoinghiep: 'khoinghiep', nauvo: 'nauvo' }[CFG.chuDe] || (KH ? KH.chuDe : 'dondep'));
   const m = CAP[cd] || CAP.dondep, noi = KH && KH.noi ? KH.noi : '', dip = cd === 'lietsy' && KH && KH.dip && KH.dip !== 'thuong' ? KH.dip : null, dm = CFG.dem || {};
