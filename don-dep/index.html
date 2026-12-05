@@ -310,7 +310,7 @@ details.nhom>summary small{min-width:0}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.0</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.1</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -470,6 +470,8 @@ details.nhom>summary small{min-width:0}
       <label class="c"><input type="checkbox" id="o-goc"> Giữ tiếng gốc ở đoạn tốc độ thường (tiếng lau, chà… nghe “đã tai”)</label>
       <label class="o"><span>Âm lượng tiếng gốc: <b id="am-goc-so"></b></span><input type="range" id="o-amgoc" min="0" max="100"></label>
       <label class="o"><span>🎙 Âm lượng lồng tiếng (nhạc tự nhỏ lại khi anh nói): <b id="am-giong-so"></b></span><input type="range" id="o-amgiong" min="0" max="150"></label>
+      <label class="o"><span>🎛 Lọc tạp âm (gió, xe, quạt, tiếng xì nền) — app tự học tiếng ồn ở chỗ im lặng rồi trừ đi</span><select id="o-locon"><option value="tat">Tắt</option><option value="nhe">Nhẹ — giữ giọng tự nhiên nhất</option><option value="vua">Vừa — khuyên dùng</option><option value="manh">Mạnh — chỗ rất ồn (giọng có thể hơi khác)</option></select></label>
+      <label class="c"><input type="checkbox" id="o-locgoc"> Lọc cả tiếng gốc của video (tiếng chổi, lau chùi vẫn giữ)</label>
       <label class="o"><span>Âm thanh hiệu ứng (vút khi chuyển cảnh, “ting” khi lộ cảnh sạch, “póc” khi hiện chữ): <b id="am-hu-so"></b></span><input type="range" id="o-amhu" min="0" max="100"></label>
       <p class="phu" style="margin:10px 0 0">Mẹo: nhạc trend nên thêm <b>trong TikTok lúc đăng</b> — nhạc có bản quyền gắn sẵn trong video dễ bị tắt tiếng.</p>
         </div>
@@ -643,7 +645,7 @@ const nhanSau = () => TN() ? 'SAU' : 'SAU ✨';
 const TIEUDE = ['Dọn căn phòng bừa nhất từ trước tới giờ 😳', 'Trước và sau khi dọn — khác hẳn luôn ✨', 'Cuối tuần dọn nhà cùng mình 🧹', 'Biến hoá căn bếp trong 1 buổi 🍳', 'Dọn tủ quần áo chill chill 👕', 'Xem dọn dẹp cho đã mắt 😌'];
 
 /* ---------- Trạng thái ---------- */
-const GOC = { phong: 'dama', ...PHONG.dama.dat, dai: 30, moDau: true, ket: true, bo: true, tieuDe: '', kenh: '', series: '', tap: 1, tenTap: '', ketChu: 'Follow để xem tập sau nha 🫶', ketBat: true, goc: true, cl: '1080', hook: 'kq', hookChu: '', chuDe: 'chung', daDung: [], kieuChu: 'dau', tiengGo: 'may', khungHook: 'mac', phuDe: true, theoNhip: true, amGiong: 100, anToan: true, hienVung: true, dem: { bat: false, mau: 'Ngày thứ {n}', n: 1, k: 1 }, kieuChuDoan: 'nhan', vien2: false, canSang: true, ketTieuDe: 'Xong rồi nè ✨', vt: {} };
+const GOC = { phong: 'dama', ...PHONG.dama.dat, dai: 30, moDau: true, ket: true, bo: true, tieuDe: '', kenh: '', series: '', tap: 1, tenTap: '', ketChu: 'Follow để xem tập sau nha 🫶', ketBat: true, goc: true, cl: '1080', hook: 'kq', hookChu: '', chuDe: 'chung', daDung: [], kieuChu: 'dau', tiengGo: 'may', locOn: 'vua', locGoc: true, khungHook: 'mac', phuDe: true, theoNhip: true, amGiong: 100, anToan: true, hienVung: true, dem: { bat: false, mau: 'Ngày thứ {n}', n: 1, k: 1 }, kieuChuDoan: 'nhan', vien2: false, canSang: true, ketTieuDe: 'Xong rồi nè ✨', vt: {} };
 let CFG = (() => { try { return { ...GOC, ...JSON.parse(nho.lay('ddv-cfg') || '{}') }; } catch (e) { return { ...GOC }; } })();
 /* nhiều series: 'ddv-series' = { dang: id, ds: { id: cfg } } — CFG luôn là cài đặt của series đang chọn */
 const SR = (() => { try { const v = JSON.parse(nho.lay('ddv-series') || 'null'); if (v && v.ds && v.ds[v.dang]) return v; } catch (e) {} const id = 's' + Date.now().toString(36); return { dang: id, ds: { [id]: { ...CFG } } }; })();
@@ -920,7 +922,7 @@ function tuSoanKH(kb) {   // chọn kịch bản ô → app tự soạn luôn k�
 $('#kb-chon').onclick = e => { const b = e.target.closest('[data-kb]'); if (!b) return; CFG.kichBan = b.dataset.kb; luu(); const moi = tuSoanKH(b.dataset.kb); napKB(); veO(); veKH(); if (S.o.some(o => o.cid)) dungTheoO(); if (moi) bao('Đã tự soạn kịch bản quay cho 6 ô — xem / in ở mục 📋 Hôm nay quay gì?', 4000); };
 $('#ds-o').addEventListener('click', e => {
   const r = e.target.closest('[data-oi]'); if (!r) return; const i = +r.dataset.oi, o = S.o[i], sau = () => { veO(); dongBoTieng(); veTL(); };
-  if (e.target.closest('[data-othu]')) batThu(o, sau); else if (e.target.closest('[data-onghe]')) ngheTieng(o); else if (e.target.closest('[data-oxt]')) { datTieng(o, null); sau(); }
+  if (e.target.closest('[data-othu]')) batThu(o, sau); else if (e.target.closest('[data-onloc]')) ngheLoc(o); else if (e.target.closest('[data-onghe]')) ngheTieng(o); else if (e.target.closest('[data-oxt]')) { datTieng(o, null); sau(); }
 });
 $('#ds-o').addEventListener('change', e => { const t = e.target.closest('[data-otf]'); if (t && t.files[0]) { const i = +t.closest('[data-oi]').dataset.oi; tiengTuFile(S.o[i], t.files[0], () => { veO(); dongBoTieng(); veTL(); }); t.value = ''; } });
 $('#ds-o').addEventListener('change', e => { const f = e.target.closest('[data-ofile]'); if (f && f.files[0]) { themClip([f.files[0]], +f.dataset.ofile); f.value = ''; } });
@@ -1755,7 +1757,7 @@ capST();
 /* ---------- Lồng tiếng: thu micro hoặc chọn file, gắn vào ô / đoạn ---------- */
 const REC = { mr: null, dich: null, t0: 0, hen: 0 };
 const nutTieng = (o, ma) => (REC.dich === o ? `<button class="nut nho do" data-${ma}thu data-dangthu>⏹ Dừng 0:00</button>` : `<button class="nut nho" data-${ma}thu>🎙 ${o.tieng ? 'Thu lại' : 'Thu lồng tiếng'}</button>`)
-  + (o.tieng ? `<button class="nut nho" data-${ma}nghe>▶ Nghe ${o.tieng.giay ? o.tieng.giay.toFixed(1) + 's' : ''}</button><button class="nut nho do" data-${ma}xt title="Xoá lồng tiếng">✕</button>` : `<label class="nut nho">📁 File ghi âm<input type="file" accept="audio/*" hidden data-${ma}tf></label>`);
+  + (o.tieng ? `<button class="nut nho" data-${ma}nghe title="Nghe bản gốc">▶ Gốc ${o.tieng.giay ? o.tieng.giay.toFixed(1) + 's' : ''}</button><button class="nut nho" data-${ma}nloc title="Nghe sau khi lọc tạp âm">🎛 Đã lọc</button><button class="nut nho do" data-${ma}xt title="Xoá lồng tiếng">✕</button>` : `<label class="nut nho">📁 File ghi âm<input type="file" accept="audio/*" hidden data-${ma}tf></label>`);
 async function batThu(dich, sau) {
   if (REC.mr) { const cu = REC.dich; REC.mr.stop(); if (cu === dich) return; await ngu(150); }
   if (!navigator.mediaDevices || !window.MediaRecorder) return bao('Trình duyệt này chưa thu âm được — dùng nút 📁 chọn file ghi âm', 5000);
@@ -1787,6 +1789,59 @@ async function doLoiNoi(tg) {   // tìm lúc bắt đầu / hết nói (năng l�
 }
 const loiDoc = d => { if (!d) return ''; if (d.loiDoc != null) return d.loiDoc; const o = d.oi != null && S.o[d.oi]; return o ? (o.loiDoc != null ? o.loiDoc : o.loi || '') : ''; };
 function tiengTuFile(dich, f, sau) { const url = URL.createObjectURL(f), a = new Audio(); a.preload = 'metadata'; a.src = url; a.onloadedmetadata = () => { datTieng(dich, f, isFinite(a.duration) ? a.duration : 0); URL.revokeObjectURL(url); sau(); }; a.onerror = () => { URL.revokeObjectURL(url); bao('Không đọc được file ghi âm này'); }; }
+/* ---------- 🎛 Lọc tạp âm: học tiếng ồn từ chỗ im lặng → trừ ồn theo tần số (STFT), cổng chặn ồn giữa câu, cắt gió ---------- */
+const MUC_LOC = { nhe: { a: 1.3, san: 0.14, cong: 0.4, gio: 90, ten: 'Nhẹ' }, vua: { a: 1.9, san: 0.07, cong: 0.22, gio: 130, ten: 'Vừa' }, manh: { a: 2.7, san: 0.035, cong: 0.1, gio: 170, ten: 'Mạnh' } };
+function fftTai(re, im, nguoc) {   // FFT cơ số 2 tại chỗ
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+  for (let len = 2; len <= n; len <<= 1) {
+    const g = 2 * Math.PI / len * (nguoc ? 1 : -1), wr = Math.cos(g), wi = Math.sin(g), nua = len >> 1;
+    for (let i = 0; i < n; i += len) { let cr = 1, ci = 0; for (let k = 0; k < nua; k++) { const a = i + k, b = a + nua, tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr; re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti; const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } }
+  }
+  if (nguoc) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+}
+function locOn(x, sr, muc) {   // x: Float32Array (mono) → Float32Array đã lọc
+  const M = MUC_LOC[muc]; if (!M || x.length < 4096) return x;
+  const N = 1024, HOP = 256, B = N / 2 + 1, cua = new Float32Array(N); for (let i = 0; i < N; i++) cua[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
+  const so = Math.floor((x.length - N) / HOP) + 1, nl = new Float32Array(so);
+  for (let f = 0; f < so; f++) { let e = 0; const o = f * HOP; for (let i = 0; i < N; i += 4) e += x[o + i] * x[o + i]; nl[f] = e; }
+  const xep = Array.from(nl).map((e, f) => [e, f]).sort((p, q) => p[0] - q[0]), yen = xep.slice(0, Math.max(3, Math.floor(so * 0.15))).map(z => z[1]);   // 15% khung yên nhất = mẫu tiếng ồn
+  const re = new Float64Array(N), im = new Float64Array(N), on = new Float64Array(B);
+  for (const f of yen) { const o = f * HOP; for (let i = 0; i < N; i++) { re[i] = x[o + i] * cua[i]; im[i] = 0; } fftTai(re, im, false); for (let k = 0; k < B; k++) on[k] += Math.hypot(re[k], im[k]); }
+  for (let k = 0; k < B; k++) on[k] /= yen.length;
+  const nlOn = yen.reduce((a, f) => a + nl[f], 0) / yen.length, kGio = Math.ceil(M.gio * N / sr);
+  const ra = new Float32Array(x.length), chuan = new Float32Array(x.length), Gt = new Float32Array(B).fill(1); let mo = M.cong;
+  const cong = new Float32Array(so);
+  for (let f = 0; f < so; f++) { const muc2 = nl[f] > nlOn * 4 ? 1 : nl[f] > nlOn * 2 ? 0.6 : M.cong; mo = muc2 > mo ? muc2 : mo * 0.85 + muc2 * 0.15; cong[f] = mo; }   // cổng: mở nhanh, đóng từ từ
+  for (let f = 0; f < so; f++) {
+    const o = f * HOP; for (let i = 0; i < N; i++) { re[i] = x[o + i] * cua[i]; im[i] = 0; } fftTai(re, im, false);
+    for (let k = 0; k < B; k++) {
+      const mag = Math.hypot(re[k], im[k]) + 1e-9; let g = Math.max(M.san, 1 - M.a * on[k] / mag);
+      if (k < kGio) g *= 0.12 + 0.88 * (k / kGio) * (k / kGio);   // cắt gió / ù trầm
+      g = g > Gt[k] ? g : Gt[k] * 0.6 + g * 0.4; Gt[k] = g;   // làm mượt theo thời gian, tránh tiếng "rè kim loại"
+      const gg = g * cong[f]; re[k] *= gg; im[k] *= gg; if (k > 0 && k < N / 2) { re[N - k] *= gg; im[N - k] *= gg; }
+    }
+    fftTai(re, im, true);
+    for (let i = 0; i < N; i++) { ra[o + i] += re[i] * cua[i]; chuan[o + i] += cua[i] * cua[i]; }
+  }
+  for (let i = 0; i < ra.length; i++) ra[i] = chuan[i] > 1e-3 ? ra[i] / chuan[i] : 0;
+  return ra;
+}
+function bufLoc(ctx, buf, muc, tu = 0, den = null) {   // AudioBuffer → AudioBuffer mono đã lọc (cắt đoạn [tu, den] giây nếu cần)
+  const sr = buf.sampleRate, a = Math.max(0, Math.floor(tu * sr)), b = Math.min(buf.length, den == null ? buf.length : Math.ceil(den * sr)), n = Math.max(0, b - a), m = new Float32Array(n);
+  for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < n; i++) m[i] += d[a + i] / buf.numberOfChannels; }
+  const loc = locOn(m, sr, muc), ra = ctx.createBuffer(1, Math.max(1, n), sr); ra.copyToChannel(loc.length ? loc : new Float32Array(1), 0); return ra;
+}
+const mucLoc = () => CFG.locOn && MUC_LOC[CFG.locOn] ? CFG.locOn : null;
+let ngheNguon = null;
+async function ngheLoc(o) {   // nghe thử giọng sau khi lọc
+  if (!o.tieng) return; const muc = mucLoc() || 'vua';
+  try { if (ngheDang) ngheDang.pause(); if (ngheNguon) ngheNguon.stop(); } catch (e) {}
+  const ac = new (window.AudioContext || window.webkitAudioContext)(); bao('Đang lọc ồn (' + MUC_LOC[muc].ten + ')…', 1500);
+  const buf = await ac.decodeAudioData(await o.tieng.blob.arrayBuffer()), lb = bufLoc(ac, buf, muc), src = ac.createBufferSource(); src.buffer = lb; src.connect(ac.destination); src.start(); ngheNguon = src;
+  src.onended = () => { try { ac.close(); } catch (e) {} };
+}
+const LOC_GOC = new Map();
 let ngheDang = null;
 function ngheTieng(o) { if (!o.tieng) return; try { if (ngheDang) ngheDang.pause(); } catch (e) {} ngheDang = new Audio(o.tieng.url); ngheDang.play().catch(() => {}); }
 const dongBoTieng = () => S.doan.forEach(d => { if (d.oi != null && S.o[d.oi]) d.tieng = S.o[d.oi].tieng || null; });
@@ -1911,6 +1966,7 @@ $('#tl-sua').addEventListener('click', e => {
   const dich = d.oi != null && S.o[d.oi] ? S.o[d.oi] : d, sau = () => { dongBoTieng(); if (CFG.cheDoO) veO(); veDoan(); };
   if (b.hasAttribute('data-tthu')) return batThu(dich, sau);
   if (b.hasAttribute('data-tnghe')) return ngheTieng(dich);
+  if (b.hasAttribute('data-tnloc')) return ngheLoc(dich);
   if (b.hasAttribute('data-txt')) { datTieng(dich, null); return sau(); }
   const f = b.dataset.tl;
   if (f === 'xoa') { S.doan.splice(i, 1); TL.chon = -1; capNhatTL(); }
@@ -1956,6 +2012,7 @@ $('#ds-doan').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const i = +b.closest('.doan').dataset.i, d = S.doan[i];
   if (b.hasAttribute('data-dthu')) return batThu(d, veDoan);
   if (b.hasAttribute('data-dnghe')) return ngheTieng(d);
+  if (b.hasAttribute('data-dnloc')) return ngheLoc(d);
   if (b.hasAttribute('data-dxt')) { datTieng(d, null); return veDoan(); }
   if (b.hasAttribute('data-xoa')) S.doan.splice(i, 1);
   else if (b.hasAttribute('data-len') && i > 0) S.doan.splice(i - 1, 0, S.doan.splice(i, 1)[0]);
@@ -2075,7 +2132,8 @@ async function lamTieng(T, sr) {
       const tg = m.d.tieng; if (!tg || !tg.blob) continue;
       if (!tg.buf) { try { tg.buf = await giaiMa.decodeAudioData(await tg.blob.arrayBuffer()); } catch (e) { tg.buf = null; } }
       const bd = m.s + 0.2; if (!tg.buf || bd >= T - 0.2) continue;
-      const src = oc.createBufferSource(); src.buffer = tg.buf; src.connect(loc); src.start(bd, 0, Math.max(0.1, T - bd - 0.05)); giong.push([bd, bd + Math.min(tg.buf.duration, T - bd)]);
+      const mL = mucLoc(); let bDung = tg.buf; if (mL) { if (!tg.loc || tg.loc.muc !== mL) tg.loc = { muc: mL, buf: bufLoc(giaiMa, tg.buf, mL) }; bDung = tg.loc.buf; }
+      const src = oc.createBufferSource(); src.buffer = bDung; src.connect(loc); src.start(bd, 0, Math.max(0.1, T - bd - 0.05)); giong.push([bd, bd + Math.min(tg.buf.duration, T - bd)]);
     }
   }
   const coGiong = (a, b) => giong.some(([x, y]) => x < b && y > a);
@@ -2086,9 +2144,11 @@ async function lamTieng(T, sr) {
         const c = clipCua(d.cid), buf = c && await tiengClip(c, giaiMa);
         if (buf && d.a < buf.duration) {
           const src = oc.createBufferSource(), g = oc.createGain(), v = CFG.amGoc / 100 * (coGiong(s, s + l) ? 0.3 : 1);
-          src.buffer = buf; src.playbackRate.value = d.toc;
+          const mL = CFG.locGoc !== false && mucLoc(), den = Math.min(d.b, buf.duration);
+          let bDung = buf, tu = d.a; if (mL) { const kh = c.id + ':' + d.a.toFixed(2) + ':' + den.toFixed(2) + ':' + mL; if (!LOC_GOC.has(kh)) LOC_GOC.set(kh, bufLoc(giaiMa, buf, mL, d.a, den)); bDung = LOC_GOC.get(kh); tu = 0; }   // tiếng gốc: lọc gió, xe, xì nền
+          src.buffer = bDung; src.playbackRate.value = d.toc;
           g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + 0.06); g.gain.setValueAtTime(v, Math.max(s + 0.06, s + l - 0.08)); g.gain.linearRampToValueAtTime(0, s + l);
-          src.connect(g).connect(oc.destination); src.start(s, d.a, Math.min(d.b, buf.duration) - d.a); coGoc.push([s, s + l]);
+          src.connect(g).connect(oc.destination); src.start(s, tu, den - d.a); coGoc.push([s, s + l]);
         }
       }
     }
@@ -2268,13 +2328,14 @@ const hop = (id, k) => { const e = $(id); e.onchange = () => { CFG[k] = e.checke
 const chu = (id, k) => { const e = $(id); e.oninput = () => { CFG[k] = k === 'tap' ? Math.max(1, +e.value || 1) : nfc(e.value.trim()); luu(); veLai(); }; };
 const keo = (id, k, so) => { const e = $(id); e.oninput = () => { CFG[k] = +e.value; $(so).textContent = CFG[k] + '%'; luu(); }; };
 const sel = (id, k) => { const e = $(id); e.onchange = () => { CFG[k] = e.value; luu(); veLai(); }; };
-[['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-vien2', 'vien2'], ['#o-cansang', 'canSang'], ['#o-nhip', 'theoNhip'], ['#o-phude', 'phuDe'], ['#o-antoan', 'anToan'], ['#o-hienvung', 'hienVung'], ['#o-ketbat', 'ketBat']].forEach(a => hop(...a));
+[['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-vien2', 'vien2'], ['#o-cansang', 'canSang'], ['#o-nhip', 'theoNhip'], ['#o-phude', 'phuDe'], ['#o-antoan', 'anToan'], ['#o-hienvung', 'hienVung'], ['#o-locgoc', 'locGoc'], ['#o-ketbat', 'ketBat']].forEach(a => hop(...a));
 [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu'], ['#o-kettd', 'ketTieuDe'], ['#o-thoithat', 'thoiThat']].forEach(a => chu(...a));
 [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so'], ['#o-amgiong', 'amGiong', '#am-giong-so']].forEach(a => keo(...a));
 sel('#o-chuyen', 'chuyen'); sel('#o-ts', 'ts');
 $('#o-kieudoan').innerHTML = Object.entries(KIEU_DOAN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 $('#o-kieudoan').onchange = e => { CFG.kieuChuDoan = e.target.value; luu(); const z = S.doan.findIndex(d => !d.loai && d.chu); if (z >= 0 && !TG.chay) { TG.t = mocDoan()[z].s + Math.min(0.9, dodai(S.doan[z]) / 2); veKhung(); } };
 $('#o-khunghook').innerHTML = Object.entries(KHUNG_HOOK).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+$('#o-locon').onchange = e => { CFG.locOn = e.target.value; luu(); bao(e.target.value === 'tat' ? 'Đã tắt lọc tạp âm' : 'Lọc tạp âm: ' + MUC_LOC[e.target.value].ten + ' — bấm 🎛 Đã lọc ở ô có lồng tiếng để nghe thử', 3500); };
 $('#o-tienggo').onchange = e => { CFG.tiengGo = e.target.value; luu(); bao(e.target.value === 'tat' ? 'Đã tắt tiếng gõ chữ' : 'Tiếng gõ có trong video xuất ra (xem trước không có tiếng)', 3000); };
 $('#o-khunghook').onchange = e => { CFG.khungHook = e.target.value; luu(); dungXem(); if (buHook()) { TG.t = Math.min(0.9, buHook() * 0.45); veKhung(); } else bao('Đang tắt hook — chọn kiểu hook trước để thấy khung'); };
 $('#o-kieuchu').innerHTML = Object.entries(KIEU_CHU).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
@@ -2333,10 +2394,10 @@ $('#goi-dem').onclick = e => { const b = e.target.closest('button'); if (!b) ret
 $('#mau-nhanh').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; CFG.mau = b.dataset.m; luu(); veMau(); veLai(); };
 function napO() {   // đổ cài đặt lên giao diện
   vePhong(); veMau(); veSeries();
-  [['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-vien2', 'vien2'], ['#o-cansang', 'canSang'], ['#o-nhip', 'theoNhip'], ['#o-phude', 'phuDe'], ['#o-antoan', 'anToan'], ['#o-hienvung', 'hienVung'], ['#o-ketbat', 'ketBat']].forEach(([id, k]) => $(id).checked = !!CFG[k]);
+  [['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-vien2', 'vien2'], ['#o-cansang', 'canSang'], ['#o-nhip', 'theoNhip'], ['#o-phude', 'phuDe'], ['#o-antoan', 'anToan'], ['#o-hienvung', 'hienVung'], ['#o-locgoc', 'locGoc'], ['#o-ketbat', 'ketBat']].forEach(([id, k]) => $(id).checked = !!CFG[k]);
   [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu'], ['#o-kettd', 'ketTieuDe'], ['#o-thoithat', 'thoiThat']].forEach(([id, k]) => $(id).value = CFG[k] ?? ''); $('#o-thoithat-o').hidden = CFG.hook !== 'dongho';
   [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so'], ['#o-amgiong', 'amGiong', '#am-giong-so']].forEach(([id, k, so]) => { $(id).value = CFG[k]; $(so).textContent = CFG[k] + '%'; });
-  $('#o-chuyen').value = CFG.chuyen; $('#o-kieudoan').value = CFG.kieuChuDoan || 'nhan'; $('#o-ts').value = CFG.ts; $('#o-hook').value = CFG.hook; $('#o-kieuchu').value = CFG.kieuChu || 'dau'; $('#o-khunghook').value = CFG.khungHook || 'mac'; $('#o-tienggo').value = CFG.tiengGo || 'may'; $('#o-hookchu').value = CFG.hookChu || ''; veKhoHook();
+  $('#o-chuyen').value = CFG.chuyen; $('#o-kieudoan').value = CFG.kieuChuDoan || 'nhan'; $('#o-ts').value = CFG.ts; $('#o-hook').value = CFG.hook; $('#o-kieuchu').value = CFG.kieuChu || 'dau'; $('#o-khunghook').value = CFG.khungHook || 'mac'; $('#o-tienggo').value = CFG.tiengGo || 'may'; $('#o-locon').value = CFG.locOn || 'vua'; $('#o-hookchu').value = CFG.hookChu || ''; veKhoHook();
   chips($('#dai'), { 15: '15 giây', 30: '30 giây', 45: '45 giây', 60: '60 giây', 90: '90 giây' }, 'dai');
   chips($('#loc'), LOC, 'loc', veLai);
   chips($('#font'), FONTS, 'font', async () => { await napFont(); veLai(); });
