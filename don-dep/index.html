@@ -447,7 +447,7 @@ h4{font-size:12.5px;letter-spacing:.06em}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.6</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.7</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -1041,7 +1041,9 @@ const kbHienTai = () => CFG.kichBan && KICH_BAN[CFG.kichBan] ? CFG.kichBan : (['
 S.o = [];
 function napKB() {   // dựng danh sách ô theo kịch bản, giữ đoạn đã thả theo vị trí ô
   const kb = KICH_BAN[kbHienTai()], cu = S.o;
-  S.o = kb.o.map((m, i) => ({ ...m, cid: cu[i] ? cu[i].cid : null, chu: cu[i] && cu[i].sua ? cu[i].chu : m.chu, sua: !!(cu[i] && cu[i].sua) }));
+  S.o = kb.o.map((m, i) => { const z = cu[i] || {}, o = { ...m, cid: z.cid || null, chu: z.sua ? z.chu : m.chu, sua: !!z.sua };
+    if (z.cid) ['tieng', 'loiDoc', 'goc'].forEach(k => { if (z[k] != null) o[k] = z[k]; });   // đổi kịch bản: giữ lồng tiếng, lời đọc, tiếng gốc của ô đã quay
+    return o; });
   cu.slice(kb.o.length).forEach(z => { if (z.cid && !S.o.some(o => o.cid === z.cid)) boClip(z.cid); });
   apKHVaoO();
 }
@@ -2458,6 +2460,11 @@ async function tiengClip(c, ctx) {
 }
 async function lamTieng(T, sr) {
   const oc = new OfflineAudioContext(2, Math.ceil(T * sr), sr), giaiMa = new AudioContext({ sampleRate: sr });
+  {   // tiếng tổng qua bộ chặn đỉnh: lồng tiếng + nhạc + tiếng gốc + hiệu ứng chồng nhau không bị rè
+    const chan = oc.createDynamicsCompressor(), vao = oc.createGain(), ra0 = oc.destination;
+    chan.threshold.value = -2; chan.knee.value = 0; chan.ratio.value = 20; chan.attack.value = 0.002; chan.release.value = 0.12;
+    vao.connect(chan).connect(ra0); try { Object.defineProperty(oc, 'destination', { value: vao, configurable: true }); } catch (e) {}
+  }
   const coGoc = [], giong = [];
   if ((CFG.amGiong ?? 100) > 0) {   // lồng tiếng: lọc ù + nén cho giọng rõ, đặt sau đầu đoạn 0.2 s
     const loc = oc.createBiquadFilter(), nen = oc.createDynamicsCompressor(), gg = oc.createGain();
