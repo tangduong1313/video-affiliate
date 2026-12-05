@@ -262,7 +262,7 @@ details.nhom>summary small{min-width:0}
 @media (max-width:860px){
   .khung{height:min(60vh,calc((100vw - 32px) * 16 / 9));width:auto;max-width:100%;margin:0 auto}
   .trai .dk,.trai .tl,.trai details{max-width:100%}
-  html,body{overflow-x:hidden}
+  html,body{overflow-x:clip}   /* clip (không phải hidden) để thanh bước vẫn dính trên cùng */
 }
 @media (max-width:520px){details.nhom>summary small{display:none}}
 @media (max-width:860px){
@@ -521,12 +521,23 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
 @media (max-width:520px){.vp-form{grid-template-columns:repeat(2,minmax(0,1fr))}.vp-canh-nut small{display:none}}
 
 /*/VP_CSS*/
+
+/* đi tới + sáng lên + quay về */
+.sang-len{animation:sangLen 1.8s ease-out}
+@keyframes sangLen{0%{box-shadow:0 0 0 0 rgba(94,234,212,.0)}12%{box-shadow:0 0 0 4px rgba(94,234,212,.85),0 0 30px rgba(94,234,212,.45)}100%{box-shadow:0 0 0 0 rgba(94,234,212,0)}}
+.ve-cu{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;border:1px solid rgba(94,234,212,.6);background:rgba(10,30,28,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#ccfbf1;font-weight:800;font-size:14px;padding:10px 15px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.5);animation:veCuVao .25s ease-out}
+@keyframes veCuVao{from{transform:translateY(12px);opacity:0}}
+@media (min-width:861px){.ve-cu{bottom:24px}}
+.buoc-nav a.dang{background:none!important;box-shadow:none!important;color:var(--mo)}
+.buoc-nav a.dang i{box-shadow:0 0 0 2px rgba(94,234,212,.7)}
+.buoc-nav a.o-day{background:linear-gradient(135deg,rgba(34,195,166,.32),rgba(14,165,233,.22))!important;box-shadow:0 0 0 1px rgba(94,234,212,.45) inset!important;color:#fff!important}
+.khoi.buoc,.khung,#kh-kq,#vung-o{scroll-margin-top:118px}
 </style>
 </head>
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v7.0</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v7.1</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <button class="nut nho vp-mo" id="vp-mo" title="Văn phòng AI: đội Hoa – Nam – Vy soạn tập mới, xếp lịch, phân tích kênh">🏢<span class="cn"> Văn phòng AI</span></button><a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -3108,11 +3119,11 @@ function batDauKH() {
   if (['le304', 'le29', 'le2212'].includes(KH.dip)) CFG.khungHook = 'bang';
   if (!CFG.series) CFG.series = k.series;
   KH.bat = true; luuKH(); luu(); napO(); veKH(); if (S.doan.length) dungTheoO();
-  $('#vung-o').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  diToi('#vung-o');
   bao('Đã mở dự án: 6 ô có sẵn hướng dẫn quay — bấm 📹 Quay ở từng ô khi ra hiện trường', 5000);
 }
 $('#kh-cd').innerHTML = Object.entries(KE_HOACH).map(([k, v]) => { const [ic, ...ten] = v.ten.split(' '); return `<button class="the-chon" data-khcd="${k}"><i>${ic}</i><span><b>${esc(ten.join(' '))}</b></span></button>`; }).join('');
-$('#kh-cd').onclick = e => { const b = e.target.closest('[data-khcd]'); if (!b) return; const noi = $('#kh-noi').value; KH = lenKeHoach(b.dataset.khcd, noi, dipSapToi()); luuKH(); veKH(); };
+$('#kh-cd').onclick = e => { const b = e.target.closest('[data-khcd]'); if (!b) return; const noi = $('#kh-noi').value; KH = lenKeHoach(b.dataset.khcd, noi, dipSapToi()); luuKH(); KH_MO.add('tong'); veKH(); setTimeout(() => diToi('#kh-kq', 'start', false), 60); };
 $('#kh-dip').onclick = e => { const b = e.target.closest('[data-khdip]'); if (!b || !KH) return; const bat = KH.bat; KH = lenKeHoach(KH.chuDe, $('#kh-noi').value, b.dataset.khdip); KH.bat = bat; luuKH(); if (bat) { CFG.tenTap = KH.ten[0]; CFG.hookChu = KH.hook[0]; if (KH.manKet) CFG.ketTieuDe = KH.manKet; luu(); napO(); veLai(); } veKH(); };
 $('#kh-tao').onclick = () => { const cd = KH ? KH.chuDe : ({ lietsy: 'lietsy', nghiatrang: 'nghiatrang', baolu: 'baolu', khoinghiep: 'khoinghiep', nauvo: 'nauvo' }[CFG.chuDe] || 'dondep'); KH = lenKeHoach(cd, $('#kh-noi').value, KH ? KH.dip : dipSapToi()); luuKH(); veKH(); };
 /* gợi ý caption + hashtag khi đăng — theo chủ đề, dịp, nơi, bộ đếm. Việc thiện nguyện: không nhắc tiền / miễn phí */
@@ -3198,11 +3209,42 @@ napO(); veClip(); capNut(); veKhung(); napFont().then(veLai); veKH();
   $$('details[data-nho]').forEach(d => { if (mo[d.dataset.nho] != null) d.open = !!mo[d.dataset.nho]; d.addEventListener('toggle', () => { mo[d.dataset.nho] = d.open; nho.dat('ddv-mo', JSON.stringify(mo)); }); });
 })();
 if (!nho.lay('ddv-hd')) $('#hd-dau').hidden = false; $('#hd-tat').onclick = () => { $('#hd-dau').hidden = true; nho.dat('ddv-hd', '1'); };
-$('#td-xem').onclick = () => { $('#cv').scrollIntoView({ behavior: 'smooth', block: 'start' }); TG.chay ? dungXem() : xem(); };
-$('#td-dung').onclick = () => { if (!S.clips.length) { $('#b2').scrollIntoView({ behavior: 'smooth' }); return bao('Thả video vào bước 2 trước đã'); } dungLai(); };
-$('#td-xuat').onclick = () => { $('#b4').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#b-xuat').click(); };
+$('#td-xem').onclick = () => { diToi(innerWidth <= 860 ? '.khung' : '#cv'); TG.chay ? dungXem() : xem(); };
+$('#td-dung').onclick = () => { if (!S.clips.length) { diToi('#b2'); return bao('Thả video vào bước 2 trước đã'); } dungLai(); };
+$('#td-xuat').onclick = () => { diToi('#b4'); $('#b-xuat').click(); };
 const capTD = () => { $('#td-xem').textContent = TG.chay ? '⏸ Dừng' : '▶ Xem'; }; setInterval(capTD, 400);
 capBuoc();
+/* ---------- đi tới chỗ cần làm: cuộn tới + sáng lên + nút ↩ quay về chỗ cũ; thanh bước biết anh đang ở đâu ---------- */
+const DI = { cu: null, hen: 0 };
+const CHO = [['b1', 'Kế hoạch'], ['b2', 'Quay & thả'], ['b3', 'Chỉnh'], ['b4', 'Xuất']];
+function choHienTai() {   // phần đang nằm giữa màn hình
+  const giua = innerHeight * 0.4, kv = document.querySelector('.khung');
+  if (kv && kv.offsetParent) { const r = kv.getBoundingClientRect(); if (r.top < giua && r.bottom > giua && innerWidth <= 860) return ['cv', 'Video'] ; }
+  for (const [id, ten] of CHO) { const e = document.getElementById(id); if (!e) continue; const r = e.getBoundingClientRect(); if (r.top <= giua && r.bottom >= giua) return [id, ten]; }
+  return scrollY < 200 ? ['dau', 'Đầu trang'] : ['', 'chỗ cũ'];
+}
+function diToi(el, block = 'start', nho1 = true) {
+  if (typeof el === 'string') el = $(el); if (!el) return;
+  const r = el.getBoundingClientRect();
+  if (nho1 && (r.top < -40 || r.top > innerHeight * 0.6)) { DI.cu = { y: scrollY, ten: choHienTai()[1] }; hienVeCu(); }
+  el.scrollIntoView({ behavior: 'smooth', block });
+  el.classList.remove('sang-len'); void el.offsetWidth; el.classList.add('sang-len'); clearTimeout(el._hs); el._hs = setTimeout(() => el.classList.remove('sang-len'), 2000);
+}
+function hienVeCu() {
+  const b = $('#ve-cu'); if (!b || !DI.cu) return; b.innerHTML = '↩ Về ' + esc(DI.cu.ten); b.hidden = false;
+  clearTimeout(DI.hen); DI.hen = setTimeout(() => { b.hidden = true; }, 25000);
+}
+if (!$('#ve-cu')) { const nv = document.createElement('button'); nv.className = 've-cu'; nv.id = 've-cu'; nv.hidden = true; document.body.appendChild(nv); }
+$('#ve-cu').onclick = () => { if (!DI.cu) return; window.scrollTo({ top: DI.cu.y, behavior: 'smooth' }); DI.cu = null; $('#ve-cu').hidden = true; };
+document.addEventListener('click', e => {   // mọi liên kết #b1..#b4 (thanh bước, nút "Thả video"…) → cuộn mượt + sáng lên
+  const a = e.target.closest('a[href^="#b"]'); if (!a) return; const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
+  e.preventDefault(); diToi(el);
+});
+let henDay;
+window.addEventListener('scroll', () => { clearTimeout(henDay); henDay = setTimeout(() => {
+  const [id] = choHienTai(); $$('#buoc-nav a').forEach(a => a.classList.toggle('o-day', a.getAttribute('href') === '#' + id));
+  if (DI.cu && Math.abs(scrollY - DI.cu.y) < 80) { DI.cu = null; $('#ve-cu').hidden = true; }
+}, 120); }, { passive: true });
 /* ---------- thẻ "Việc tiếp theo": luôn chỉ 1 việc cần làm + nút bấm luôn ---------- */
 function viecTiep() {
   const tap = +CFG.tap || 1;
@@ -3233,14 +3275,14 @@ $('#tiep').addEventListener('click', e => {
   else if (a === 'chontu') $('#f-clip').click();
   else if (a === 'xem') $('#td-xem').click();
   else if (a === 'xuat') $('#td-xuat').click();
-  else if (a === 'b1') $('#b1').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  else if (a === 'chiase') { const c = $('#b-chiase') || $('#kq a.nut'); if (c) { c.click(); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+  else if (a === 'b1') diToi('#b1');
+  else if (a === 'chiase') { const c = $('#b-chiase') || $('#kq a.nut'); if (c) { c.click(); diToi(c, 'center'); } }
   else if (a === 'taptoi') {
     if (!confirm(`Bắt đầu tập ${(+CFG.tap || 1) + 1}?\nCác video của tập này sẽ được bỏ khỏi app để quay tập mới (video đã xuất vẫn còn trong máy).`)) return;
     const t = $('#b-taptoi'); if (t) t.click();
     S.o.forEach(o => { o.cid = null; delete o.tieng; }); [...S.clips].forEach(c => boClip(c.id)); S.doan = []; S.ts = null; window.__kq = null; $('#kq').innerHTML = '';
     if (KH) { KH = lenKeHoach(KH.chuDe, KH.noi, KH.dip); luuKH(); }
-    veDoan(); if (CFG.cheDoO) { napKB(); veO(); } veKH(); capNut(); veKhung(); $('#b1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    veDoan(); if (CFG.cheDoO) { napKB(); veO(); } veKH(); capNut(); veKhung(); diToi('#b1');
   }
   setTimeout(veTiep, 300);
 });
@@ -3443,7 +3485,7 @@ function vpDungKb(id) {
   KH = goc; luuKH(); KH_MO.add('tong'); veKH();
   (n.canh || []).forEach((c, i) => { if (c.chu && S.o[i] && !S.o[i].sua) S.o[i].chu = c.chu; });
   if (x.tt === 'cho') vpSua(id, { tt: 'xong', gy: 'Anh đã dùng làm kế hoạch quay' });
-  vpDong(); setTimeout(() => $('#b1').scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  vpDong(); setTimeout(() => diToi('#kh-kq'), 150);
   bao('✍️ Đã đưa ý tưởng của Hoa vào Kế hoạch quay — xem, in, rồi bấm 🎬 Bắt đầu quay', 5000);
 }
 

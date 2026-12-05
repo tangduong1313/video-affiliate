@@ -124,7 +124,7 @@ function vpDungKb(id) {
   KH = goc; luuKH(); KH_MO.add('tong'); veKH();
   (n.canh || []).forEach((c, i) => { if (c.chu && S.o[i] && !S.o[i].sua) S.o[i].chu = c.chu; });
   if (x.tt === 'cho') vpSua(id, { tt: 'xong', gy: 'Anh đã dùng làm kế hoạch quay' });
-  vpDong(); setTimeout(() => $('#b1').scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  vpDong(); setTimeout(() => diToi('#kh-kq'), 150);
   bao('✍️ Đã đưa ý tưởng của Hoa vào Kế hoạch quay — xem, in, rồi bấm 🎬 Bắt đầu quay', 5000);
 }
 
