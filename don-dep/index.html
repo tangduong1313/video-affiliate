@@ -431,7 +431,7 @@ h4{font-size:12.5px;letter-spacing:.06em}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.4</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.5</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -2855,6 +2855,30 @@ const KE_HOACH = {
     chuanBi: ['Chuẩn bị nguyên liệu từ tối hôm trước', 'Lau sạch bếp, mặt bàn trước khi quay', 'Hỏi ý vợ trước khi quay mặt'] }
 };
 KE_HOACH.khoinghiep.canh = KE_HOACH.dondep.canh;
+
+/* dạng series theo chủ đề (ngoài dịp lễ liệt sĩ): khởi nghiệp vệ sinh — những ngày đầu / 1 ngày làm việc */
+const DANG = {
+  khoinghiep: {
+    thuong: { ten: '🧽 Ca dọn thường' },
+    ngaydau: { ten: '🚀 Những ngày đầu khởi nghiệp',
+      tapHook: ['Ngày thứ {tap} khởi nghiệp công ty vệ sinh 🧹', 'Những ngày đầu khởi nghiệp · Ngày {tap} 💪', 'Từ con số 0 làm công ty vệ sinh · Ngày {tap}'],
+      tapTen: ['Những ngày đầu khởi nghiệp — Ngày {tap}', 'Khởi nghiệp vệ sinh — Ngày {tap}'],
+      moc: ['Vì sao mình bỏ việc để làm nghề vệ sinh?', 'Sắm bộ đồ nghề đầu tiên 🧰', 'Làm thử ở nhà người quen trước đã', 'Đăng bài tìm khách đầu tiên… và chờ 📱', 'Ca đầu tiên, run tay thật sự 🫣', 'Sai lầm đầu tiên và bài học nhớ đời', 'Khách đầu tiên gọi lại lần hai 🥹', 'Có thêm người đồng hành đầu tiên 🤝', 'Áo đồng phục đầu tiên của công ty 👕', 'Ca khó nhất tháng đầu tiên 😵', 'Lần đầu nhận dọn cả văn phòng 🏢', 'Tháng đầu tiên nhìn lại 📒'],
+      mo: ['Ngày thứ {tap} khởi nghiệp, hôm nay mình nhận ca {noi}.', 'Mới bắt đầu nên việc gì cũng tự làm hết.', 'Khởi nghiệp với hai bàn tay và bộ đồ nghề.'],
+      ket: ['Mỗi ngày học thêm một chút.', 'Còn nhiều thứ phải học lắm, theo dõi mình nha.', 'Ngày mai lại tiếp tục.'],
+      manKet: 'Hành trình khởi nghiệp còn dài — theo dõi mình nha 💪',
+      cb: ['Cuối ngày nói 1 câu cảm xúc vào camera (để làm cảnh kết)', 'Quay thêm đồ nghề, xe, đường đi nếu có'] },
+    motngay: { ten: '⏰ 1 ngày làm việc',
+      tapHook: ['Một ngày làm việc của công ty vệ sinh nhỏ ⏰', '1 ngày đi dọn nhà thuê có gì? 👀', 'Theo mình đi làm 1 ngày nha 🧹'],
+      tapTen: ['Một ngày làm nghề vệ sinh', '24 giờ của dân dọn dẹp', 'Theo chân đội vệ sinh — {noi}'],
+      moc: ['5 giờ sáng, ngày làm việc bắt đầu ⏰', 'Hôm nay 2 ca, liệu có kịp? 😅', 'Ăn trưa vội rồi chạy ca tiếp 🍱', 'Kết thúc ngày làm việc lúc trời tối 🌙'],
+      mo: ['5 giờ sáng, chất đồ nghề lên xe rồi đi.', 'Ca đầu tiên hôm nay là {noi}.', 'Một ngày làm việc của mình bắt đầu.'],
+      ket: ['Xong một ngày làm việc, về nhà nghỉ thôi.', 'Mệt nhưng vui, mai lại tiếp.', 'Đó là một ngày của dân vệ sinh.'],
+      manKet: 'Một ngày của dân vệ sinh — mai lại tiếp 💪',
+      huong: { 0: 'Vừa tới nhà khách: quay toàn cảnh lúc bừa, đứng yên 5 giây (nếu có, quay thêm cảnh chất đồ lên xe lúc sáng sớm để mở đầu).', 4: 'Quay nghỉ trưa / thu dọn đồ nghề / dặn dò khách, 3–4 giây — cho thấy nhịp một ngày làm việc.' },
+      cb: ['Sáng sớm quay thêm: chuẩn bị đồ nghề, trên đường đi', 'Ghi giờ bắt đầu – kết thúc để hook ⏱ “mấy tiếng → 30 giây” đúng', 'Lúc về quay 1 câu tổng kết ngày'] }
+  }
+};
 /* dịp lễ cho series liệt sĩ: hook / tên tập / câu mở – kết / màn kết. {so} = số năm kỷ niệm (tính theo năm hiện tại). Không nhắc tiền. */
 const DIP = {
   thuong: { ten: '📅 Ngày thường' },
@@ -2917,13 +2941,24 @@ function lenKeHoach(chuDe, noi, dip) {   // ghép kế hoạch ngẫu nhiên t�
     if (z.tapHook) { kh.hook = [z.tapHook[0], chon1(z.tapHook.slice(1)), ...tron3(z.hook, 2).map(ds)]; kh.ten = [chon1(z.tapTen), ...kh.ten.slice(0, 2)]; }   // chuỗi theo tập: câu có số tập + đếm ngược Tết, chọn sẵn câu đầu
     kh.canh[0].loi = ds(chon1(z.mo.filter(co))); kh.canh[5].loi = ds(chon1(z.ket)); kh.manKet = z.manKet;
   }
+  const dg = DANG[chuDe] && dip !== 'thuong' ? DANG[chuDe][dip] : null;
+  if (dg) {   // dạng series của chủ đề (VD khởi nghiệp: những ngày đầu / 1 ngày làm việc)
+    const tap = String(CFG.tap || 1), dt = t => dien(t).replace(/\{tap\}/g, tap);
+    kh.dip = dip;
+    const moc = dip === 'ngaydau' ? dg.moc[((+tap || 1) - 1) % dg.moc.length] : chon1(dg.moc);
+    kh.hook = [dg.tapHook[0], moc, chon1(dg.tapHook.slice(1)), ...tron3(hk, 1)];
+    kh.ten = [chon1(dg.tapTen.filter(co)).replace(/\{noi\}/g, n), ...kh.ten.slice(0, 2)];
+    kh.canh[0].loi = dt(chon1(dg.mo.filter(co))); kh.canh[5].loi = dt(chon1(dg.ket)); kh.manKet = dg.manKet;
+    if (dg.huong) Object.entries(dg.huong).forEach(([i, h]) => { if (kh.canh[+i]) kh.canh[+i].huong = h; });
+    if (dg.cb) kh.chuanBi = [...dg.cb.map(t => ({ t, xong: false })), ...kh.chuanBi];
+  }
   const rieng = hookRieng().filter(t => !kh.hook.includes(t)); if (rieng.length) kh.hook.push(chon1(rieng));   // câu anh tự lưu: luôn có 1 câu để chọn
   return kh;
 }
 function veDip() {
-  const cd = KH ? KH.chuDe : null, o = $('#kh-dip'); o.hidden = cd !== 'lietsy'; if (o.hidden) return;
-  const dang = KH.dip || 'thuong', toi = dipSapToi();
-  o.innerHTML = '<span style="font-size:13px;color:var(--mo)">Dịp:</span>' + Object.entries(DIP).map(([k, v]) => `<button class="chip${k === dang ? ' on' : ''}" data-khdip="${k}">${v.ten}${k === toi && k !== 'thuong' ? ' · sắp tới' : ''}</button>`).join('');
+  const cd = KH ? KH.chuDe : null, o = $('#kh-dip'), bang = cd === 'lietsy' ? DIP : DANG[cd]; o.hidden = !bang; if (o.hidden) return;
+  const dang = KH.dip && bang[KH.dip] ? KH.dip : 'thuong', toi = cd === 'lietsy' ? dipSapToi() : '';
+  o.innerHTML = `<span style="font-size:13px;color:var(--mo)">${cd === 'lietsy' ? 'Dịp' : 'Dạng'}:</span>` + Object.entries(bang).map(([k, v]) => `<button class="chip${k === dang ? ' on' : ''}" data-khdip="${k}">${v.ten}${k === toi && k !== 'thuong' ? ' · sắp tới' : ''}</button>`).join('');
 }
 function veKH() {
   veDip();
