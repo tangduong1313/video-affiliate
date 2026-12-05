@@ -372,12 +372,19 @@ details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:
 }
 #bao{background:rgba(6,46,40,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(94,234,212,.5);border-radius:14px}
 @media (prefers-reduced-motion:reduce){.khung .trong .bieu-trong{animation:none}}
+
+/* sửa chữ ngay trên video */
+.khung .o-sua{position:absolute;z-index:6;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:rgba(10,12,16,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px solid var(--nhan);box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.khung .o-sua textarea{width:100%;min-height:44px;resize:none;border:0;outline:none;background:transparent;color:#fff;font-weight:800;font-size:16px;line-height:1.35;font-family:inherit;text-align:center;padding:4px 2px}
+.khung .o-sua .hang{gap:6px;justify-content:center}
+.khung .o-sua .nut{padding:7px 12px;font-size:14px}
+.khung .o-sua small{color:var(--mo);font-size:11.5px;text-align:center}
 </style>
 </head>
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.9</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v6.0</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -394,7 +401,7 @@ details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:
     <details class="nhom nho-gon" id="suatay-mo" data-nho="suatay"><summary><span>✋ Sửa tay trên video</span><small>kéo chữ, kéo / phóng hình</small></summary>
     <div class="suatay" id="suatay">
       <div class="hang" style="justify-content:space-between"><b id="st-ten">✋ Sửa tay trên video</b><span class="hang" style="gap:4px"><button class="nut nho" id="st-nho" title="Nhỏ lại">－</button><button class="nut nho" id="st-to" title="To lên">＋</button><button class="nut nho" id="st-sua" title="Sửa nội dung chữ">✏️ Sửa chữ</button><button class="nut nho do" id="st-xoa" title="Xoá chữ này khỏi video" disabled>🗑</button><button class="nut nho" id="st-ve" title="Về chỗ cũ">↺</button></span></div>
-      <small id="st-hd">Dừng video → <b>kéo chữ</b> để dời · <b>kéo hình</b> để dời khung (＋ phóng to trước) · chạm 2 lần vào chữ để sửa.</small>
+      <small id="st-hd">Dừng video → <b>chạm 2 lần vào chữ</b> để gõ sửa ngay trên video · <b>kéo chữ</b> để dời · <b>kéo hình</b> để dời khung (＋ phóng to trước).</small>
       <div class="hang" style="margin-top:6px"><button class="nut nho" id="st-them">＋ Thêm chữ vào đoạn đang xem</button></div>
       <label class="c" style="margin-top:6px;font-size:13px"><input type="checkbox" id="o-hienvung"> 📱 Hiện vùng TikTok che (vùng đỏ — chỉ hiện khi dừng xem, không vào video)</label>
     </div>
@@ -1868,6 +1875,10 @@ CV.addEventListener('pointerdown', e => {
   if (!S.doan.length || S.ban) return;
   if (TG.chay) dungXem();
   const p = diemCV(e), h = [...HIT].reverse().find(z => p.x >= z.x0 - 5 && p.x <= z.x1 + 5 && p.y >= z.y0 - 5 && p.y <= z.y1 + 5), kq = tim(Math.min(TG.t, tong() - 0.001));
+  const bay = performance.now(), lan2 = h && ST.cham && bay - ST.cham.t < 420 && ST.cham.k === h.k && ST.cham.d === h.d && Math.hypot(p.x - ST.cham.x, p.y - ST.cham.y) < 30;
+  ST.cham = h ? { t: bay, k: h.k, d: h.d, x: p.x, y: p.y } : null;
+  if (lan2 && O_SUA[h.k]) { e.preventDefault(); ST.chon = { k: h.k, d: h.d }; ST.keo = null; ST.cham = null; capST(); moSuaTren(ST.chon); return; }
+  if (oSua) dongSuaTren();
   if (h) ST.chon = { k: h.k, d: h.d };
   else if (kq && !kq.d.loai) ST.chon = { k: 'khung', d: kq.d };
   else { ST.chon = null; capST(); veST(); return; }
@@ -1888,7 +1899,7 @@ CV.addEventListener('pointermove', e => {
 });
 const thaST = () => { if (ST.keo) { ST.keo = null; luu(); } };
 CV.addEventListener('pointerup', thaST); CV.addEventListener('pointercancel', thaST);
-CV.addEventListener('dblclick', () => { if (ST.chon && ST.chon.k !== 'khung') suaChu(); });
+CV.addEventListener('dblclick', () => { if (!oSua && ST.chon && ST.chon.k !== 'khung') suaChu(); });
 CV.addEventListener('wheel', e => { if (!ST.chon) return; e.preventDefault(); coGian(e.deltaY < 0 ? 1.08 : 1 / 1.08); }, { passive: false });
 function coGian(f) {
   const c = ST.chon; if (!c) return;
@@ -1908,8 +1919,58 @@ $('#st-ve').onclick = () => {
 function datChuDoan(d, v) {   // đổi chữ 1 đoạn, nhớ luôn vào ô để dựng lại không hiện lại chữ cũ
   d.chu = nfc(v || ''); if (d.oi != null && S.o[d.oi]) { S.o[d.oi].chu = d.chu; S.o[d.oi].sua = true; if (CFG.cheDoO) veO(); }
 }
+
+/* ---------- sửa chữ ngay trên màn hình (chạm 2 lần vào chữ) ---------- */
+const giuMau = (cu, moi) => {   // câu gốc có {tap}/{tet}: gõ lại vẫn giữ số tập tự nhảy
+  let v = moi; if (/\{tap\}/.test(cu || '')) v = v.replace(new RegExp('Tập\\s*' + (CFG.tap || 1) + '(?!\\d)'), 'Tập {tap}');
+  const ct = conTet(); if (/\{tet\}/.test(cu || '') && ct > 1) v = v.replace(new RegExp('Còn\\s*' + ct + '\\s*ngày'), 'Còn {tet} ngày'); return v;
+};
+const O_SUA = {   // mỗi loại chữ: lấy nội dung đang hiện / ghi nội dung mới
+  hook: { lay: () => hookChu(), ghi: v => { CFG.hookChu = giuMau(CFG.hookChu, v); $('#o-hookchu').value = CFG.hookChu; } },
+  tieuDe: { lay: () => tieuDe(), ghi: v => { CFG.tieuDe = giuMau(CFG.tieuDe || CFG.tenTap, v); $('#o-tieude').value = CFG.tieuDe; } },
+  tap: { lay: () => CFG.series || '', ghi: v => { CFG.series = v; $('#o-series').value = v; } },
+  kenh: { lay: () => CFG.kenh || '', ghi: v => { CFG.kenh = v; $('#o-kenh').value = v; } },
+  ket: { lay: () => CFG.ketTieuDe || 'Xong rồi nè ✨', ghi: v => { CFG.ketTieuDe = v; $('#o-kettd').value = v; } },
+  chu: { lay: c => c.d.chu || '', ghi: (v, c) => { datChuDoan(c.d, v); veDoan(); } }
+};
+let oSua = null;
+function moSuaTren(c) {
+  if (!c || !O_SUA[c.k]) return false;
+  dongSuaTren(true); dungXem();
+  const h = HIT.find(z => z.k === c.k && (c.k !== 'chu' || z.d === c.d)), khung = CV.parentElement, r = CV.getBoundingClientRect(), rk = khung.getBoundingClientRect();
+  const sx = r.width / 360, sy = r.height / 640, cu = O_SUA[c.k].lay(c);
+  const el = document.createElement('div'); el.className = 'o-sua';
+  el.innerHTML = `<textarea rows="2" maxlength="140" enterkeyhint="done"></textarea><div class="hang"><button class="nut chinh" data-os="xong">✓ Xong</button>${c.k === 'chu' ? '<button class="nut do" data-os="xoa">🗑 Xoá</button>' : ''}<button class="nut" data-os="huy">Huỷ</button></div><small>Gõ là video đổi ngay · Enter = xong</small>`;
+  const w = Math.max(r.width * 0.86, h ? (h.x1 - h.x0) * sx + 20 : 0);
+  el.style.width = Math.min(r.width - 12, w) + 'px'; el.style.left = (r.left - rk.left + (r.width - Math.min(r.width - 12, w)) / 2) + 'px'; khung.appendChild(el);
+  {   // đặt ô gõ trên hoặc dưới dòng chữ (không che) để thấy video đổi ngay khi gõ
+    const eh = el.offsetHeight || 120, tren = h ? h.y0 * sy : r.height * 0.3, duoi = h ? h.y1 * sy : r.height * 0.3;
+    let top = tren > eh + 14 ? tren - eh - 10 : duoi + 10; top = clamp(top, 6, r.height - eh - 6);
+    el.style.top = (r.top - rk.top + top) + 'px';
+  }
+  const ta = el.querySelector('textarea'); ta.value = cu;
+  const cao = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight) + 'px'; };
+  oSua = { el, c, cu, ta }; cao();
+  ta.addEventListener('input', () => { cao(); O_SUA[c.k].ghi(nfc(ta.value.replace(/\n/g, ' ')), c); veLai(); });
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); dongSuaTren(); } else if (e.key === 'Escape') { e.preventDefault(); dongSuaTren(false, true); } });
+  ta.addEventListener('blur', () => setTimeout(() => { if (oSua && oSua.el === el && !el.contains(document.activeElement)) dongSuaTren(); }, 150));
+  el.addEventListener('pointerdown', e => { if (e.target.closest('[data-os]')) e.preventDefault(); });   // bấm nút không làm mất bàn phím trước
+  el.addEventListener('click', e => { const b = e.target.closest('[data-os]'); if (!b) return; const k = b.dataset.os;
+    if (k === 'xoa') { ta.value = ''; O_SUA.chu.ghi('', c); ST.chon = null; dongSuaTren(); bao('Đã xoá chữ trên đoạn này', 2500); }
+    else dongSuaTren(false, k === 'huy'); });
+  setTimeout(() => { ta.focus(); try { ta.setSelectionRange(0, ta.value.length); } catch (e) {} }, 30);
+  if (r.top < 70 || r.top > innerHeight * 0.5) CV.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return true;
+}
+function dongSuaTren(im, huy) {
+  const o = oSua; if (!o) return; oSua = null;
+  if (huy) O_SUA[o.c.k].ghi(o.cu, o.c); else if (!im) O_SUA[o.c.k].ghi(nfc(o.ta.value.replace(/\n/g, ' ').trim()), o.c);
+  o.el.remove(); if (o.c.k === 'hook') try { veKhoHook(); } catch (e) {}
+  luu(); capST(); veST();
+}
 function suaChu() {
   const c = ST.chon; if (!c || c.k === 'khung') return;
+  if (c.k !== 'pd' && moSuaTren(c)) return;
   const hoi = (cu, nhan) => { const v = prompt(nhan, cu || ''); return v === null ? null : nfc(v.trim()); };
   if (c.k === 'hook') { const v = hoi(hookChu(), 'Câu hook:'); if (v !== null) { CFG.hookChu = v; $('#o-hookchu').value = v; veKhoHook(); } }
   else if (c.k === 'tieuDe') { const v = hoi(tieuDe(), 'Tiêu đề đầu video:'); if (v !== null) { CFG.tieuDe = v; $('#o-tieude').value = v; } }
@@ -1927,10 +1988,10 @@ $('#st-them').onclick = () => {
   if (!S.doan.length) return bao('Bấm 🪄 Tự dựng trước đã');
   dungXem(); const kq = tim(Math.min(TG.t, tong() - 0.001));
   if (!kq || kq.d.loai) return bao('Đang ở hook / màn trước-sau / màn kết — kéo thanh thời gian tới đoạn video thường');
-  const v = prompt('Chữ hiện trên đoạn này:', kq.d.chu || ''); if (v === null) return;
-  kq.d.chu = nfc(v.trim()); veDoan(); ST.chon = kq.d.chu ? { k: 'chu', d: kq.d } : null;
-  if (kq.loc < 0.3 || kq.l - kq.loc < 0.3) TG.t = kq.s + Math.min(0.5, kq.l / 2);
-  capST(); veST();
+  if (!kq.d.chu) datChuDoan(kq.d, 'Chữ mới');
+  veDoan(); ST.chon = { k: 'chu', d: kq.d };
+  if (kq.loc < 0.6 || kq.l - kq.loc < 0.3) TG.t = kq.s + Math.min(0.9, kq.l / 2);
+  capST(); veKhung().then(() => moSuaTren(ST.chon));
 };
 capST();
 
