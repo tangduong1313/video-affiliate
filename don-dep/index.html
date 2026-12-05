@@ -183,7 +183,8 @@ details.o-hd[open]>summary::after{content:" ˅"}
 .kh-dang{position:relative;overflow:hidden}
 .kh-thanh{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:7px}
 .kh-thanh i{display:block;height:100%;border-radius:3px;background:var(--nhan);transition:width .3s}
-#kh-dip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+#kh-dip{flex-wrap:wrap;gap:6px;padding-bottom:2px}
+#kh-dip .chip{padding:5px 10px;font-size:13px}
 #kh-dip::-webkit-scrollbar{display:none}
 #kh-dip>*{flex:none}
 #kb-chon{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -536,7 +537,7 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
 .buoc-nav a.dang{background:none!important;box-shadow:none!important;color:var(--mo)}
 .buoc-nav a.dang i{box-shadow:0 0 0 2px rgba(94,234,212,.7)}
 .buoc-nav a.o-day{background:linear-gradient(135deg,rgba(34,195,166,.32),rgba(14,165,233,.22))!important;box-shadow:0 0 0 1px rgba(94,234,212,.45) inset!important;color:#fff!important}
-.khoi.buoc,.khung,#kh-kq,#vung-o{scroll-margin-top:118px}
+.khoi.buoc,.khung,#kh-kq,#kh-dip,#vung-o{scroll-margin-top:118px}
 
 .kenh-xuat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(94,234,212,.35);background:rgba(34,195,166,.07)}
 .kenh-xuat span{font-weight:800;font-size:14px}.kenh-xuat input{flex:1;min-width:150px}.kenh-xuat small{flex-basis:100%;color:var(--mo);font-size:12px}
@@ -545,7 +546,7 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v7.5</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v7.6</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <button class="nut nho vp-mo" id="vp-mo" title="Văn phòng AI: đội Hoa – Nam – Vy soạn tập mới, xếp lịch, phân tích kênh">🏢<span class="cn"> Văn phòng AI</span></button><a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -3170,7 +3171,7 @@ function batDauKH() {
   bao('Đã mở dự án: 6 ô có sẵn hướng dẫn quay — bấm 📹 Quay ở từng ô khi ra hiện trường', 5000);
 }
 $('#kh-cd').innerHTML = Object.entries(KE_HOACH).map(([k, v]) => { const [ic, ...ten] = v.ten.split(' '); return `<button class="the-chon" data-khcd="${k}"><i>${ic}</i><span><b>${esc(ten.join(' '))}</b></span></button>`; }).join('');
-$('#kh-cd').onclick = e => { const b = e.target.closest('[data-khcd]'); if (!b) return; const noi = $('#kh-noi').value; KH = lenKeHoach(b.dataset.khcd, noi, dipSapToi()); luuKH(); KH_MO.add('tong'); veKH(); setTimeout(() => diToi('#kh-kq', 'start', false), 60); };
+$('#kh-cd').onclick = e => { const b = e.target.closest('[data-khcd]'); if (!b) return; if (KH && KH.chuDe !== b.dataset.khcd) $('#kh-noi').value = ''; /* đổi chủ đề → bỏ nơi quay / tên món của chủ đề trước */ const noi = $('#kh-noi').value; KH = lenKeHoach(b.dataset.khcd, noi, dipSapToi()); luuKH(); KH_MO.add('tong'); veKH(); setTimeout(() => diToi(choKH(), 'start', false), 60); };
 $('#kh-dip').onclick = e => { const b = e.target.closest('[data-khdip]'); if (!b || !KH) return; const bat = KH.bat; KH = lenKeHoach(KH.chuDe, $('#kh-noi').value, b.dataset.khdip); KH.bat = bat; luuKH(); if (bat) { CFG.tenTap = KH.ten[0]; CFG.hookChu = KH.hook[0]; if (KH.manKet) CFG.ketTieuDe = KH.manKet; luu(); napO(); veLai(); } veKH(); };
 $('#kh-tao').onclick = () => { const cd = KH ? KH.chuDe : ({ lietsy: 'lietsy', nghiatrang: 'nghiatrang', baolu: 'baolu', khoinghiep: 'khoinghiep', nauvo: 'nauvo' }[CFG.chuDe] || 'dondep'); KH = lenKeHoach(cd, $('#kh-noi').value, KH ? KH.dip : dipSapToi()); luuKH(); veKH(); };
 /* gợi ý caption + hashtag khi đăng — theo chủ đề, dịp, nơi, bộ đếm. Việc thiện nguyện: không nhắc tiền / miễn phí */
@@ -3263,6 +3264,7 @@ const capTD = () => { $('#td-xem').textContent = TG.chay ? '⏸ Dừng' : '▶ X
 capBuoc();
 /* ---------- đi tới chỗ cần làm: cuộn tới + sáng lên + nút ↩ quay về chỗ cũ; thanh bước biết anh đang ở đâu ---------- */
 const DI = { cu: null, hen: 0 };
+const choKH = () => { const d = $('#kh-dip'); return d && !d.hidden ? '#kh-dip' : '#kh-kq'; };   // có hàng Dịp / Dạng thì dừng ở đó (không để thanh trên che mất)
 const CHO = [['b1', 'Kế hoạch'], ['b2', 'Quay & thả'], ['b3', 'Chỉnh'], ['b4', 'Xuất']];
 function choHienTai() {   // phần đang nằm giữa màn hình
   const giua = innerHeight * 0.4, kv = document.querySelector('.khung');
@@ -3533,7 +3535,7 @@ function vpDungKb(id) {
   KH = goc; luuKH(); KH_MO.add('tong'); veKH();
   (n.canh || []).forEach((c, i) => { if (c.chu && S.o[i] && !S.o[i].sua) S.o[i].chu = c.chu; });
   if (x.tt === 'cho') vpSua(id, { tt: 'xong', gy: 'Anh đã dùng làm kế hoạch quay' });
-  vpDong(); setTimeout(() => diToi('#kh-kq'), 150);
+  vpDong(); setTimeout(() => diToi(choKH()), 150);
   bao('✍️ Đã đưa ý tưởng của Hoa vào Kế hoạch quay — xem, in, rồi bấm 🎬 Bắt đầu quay', 5000);
 }
 
