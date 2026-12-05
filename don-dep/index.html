@@ -310,7 +310,7 @@ details.nhom>summary small{min-width:0}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.1</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.2</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -471,7 +471,8 @@ details.nhom>summary small{min-width:0}
       <label class="o"><span>Âm lượng tiếng gốc: <b id="am-goc-so"></b></span><input type="range" id="o-amgoc" min="0" max="100"></label>
       <label class="o"><span>🎙 Âm lượng lồng tiếng (nhạc tự nhỏ lại khi anh nói): <b id="am-giong-so"></b></span><input type="range" id="o-amgiong" min="0" max="150"></label>
       <label class="o"><span>🎛 Lọc tạp âm (gió, xe, quạt, tiếng xì nền) — app tự học tiếng ồn ở chỗ im lặng rồi trừ đi</span><select id="o-locon"><option value="tat">Tắt</option><option value="nhe">Nhẹ — giữ giọng tự nhiên nhất</option><option value="vua">Vừa — khuyên dùng</option><option value="manh">Mạnh — chỗ rất ồn (giọng có thể hơi khác)</option></select></label>
-      <label class="c"><input type="checkbox" id="o-locgoc"> Lọc cả tiếng gốc của video (tiếng chổi, lau chùi vẫn giữ)</label>
+      <label class="c"><input type="checkbox" id="o-locgoc"> Lọc ồn cả tiếng gốc ở <b>mọi</b> đoạn (mặc định tắt — chỉ lọc lồng tiếng, giữ nguyên tiếng chổi quét, lau chùi)</label>
+      <p class="goi-y-nho" style="margin-top:6px">💡 Muốn lọc / tắt tiếng gốc <b>riêng từng đoạn</b>: chạm đoạn đó trên 🎞 dòng thời gian → chọn <b>Tiếng gốc: Giữ nguyên / Lọc ồn / Tắt</b>. Chỉ đoạn chạy tốc độ thường mới có tiếng gốc.</p>
       <label class="o"><span>Âm thanh hiệu ứng (vút khi chuyển cảnh, “ting” khi lộ cảnh sạch, “póc” khi hiện chữ): <b id="am-hu-so"></b></span><input type="range" id="o-amhu" min="0" max="100"></label>
       <p class="phu" style="margin:10px 0 0">Mẹo: nhạc trend nên thêm <b>trong TikTok lúc đăng</b> — nhạc có bản quyền gắn sẵn trong video dễ bị tắt tiếng.</p>
         </div>
@@ -645,12 +646,13 @@ const nhanSau = () => TN() ? 'SAU' : 'SAU ✨';
 const TIEUDE = ['Dọn căn phòng bừa nhất từ trước tới giờ 😳', 'Trước và sau khi dọn — khác hẳn luôn ✨', 'Cuối tuần dọn nhà cùng mình 🧹', 'Biến hoá căn bếp trong 1 buổi 🍳', 'Dọn tủ quần áo chill chill 👕', 'Xem dọn dẹp cho đã mắt 😌'];
 
 /* ---------- Trạng thái ---------- */
-const GOC = { phong: 'dama', ...PHONG.dama.dat, dai: 30, moDau: true, ket: true, bo: true, tieuDe: '', kenh: '', series: '', tap: 1, tenTap: '', ketChu: 'Follow để xem tập sau nha 🫶', ketBat: true, goc: true, cl: '1080', hook: 'kq', hookChu: '', chuDe: 'chung', daDung: [], kieuChu: 'dau', tiengGo: 'may', locOn: 'vua', locGoc: true, khungHook: 'mac', phuDe: true, theoNhip: true, amGiong: 100, anToan: true, hienVung: true, dem: { bat: false, mau: 'Ngày thứ {n}', n: 1, k: 1 }, kieuChuDoan: 'nhan', vien2: false, canSang: true, ketTieuDe: 'Xong rồi nè ✨', vt: {} };
+const GOC = { phong: 'dama', ...PHONG.dama.dat, dai: 30, moDau: true, ket: true, bo: true, tieuDe: '', kenh: '', series: '', tap: 1, tenTap: '', ketChu: 'Follow để xem tập sau nha 🫶', ketBat: true, goc: true, cl: '1080', hook: 'kq', hookChu: '', chuDe: 'chung', daDung: [], kieuChu: 'dau', tiengGo: 'may', locOn: 'vua', locGoc: false, khungHook: 'mac', phuDe: true, theoNhip: true, amGiong: 100, anToan: true, hienVung: true, dem: { bat: false, mau: 'Ngày thứ {n}', n: 1, k: 1 }, kieuChuDoan: 'nhan', vien2: false, canSang: true, ketTieuDe: 'Xong rồi nè ✨', vt: {} };
 let CFG = (() => { try { return { ...GOC, ...JSON.parse(nho.lay('ddv-cfg') || '{}') }; } catch (e) { return { ...GOC }; } })();
 /* nhiều series: 'ddv-series' = { dang: id, ds: { id: cfg } } — CFG luôn là cài đặt của series đang chọn */
 const SR = (() => { try { const v = JSON.parse(nho.lay('ddv-series') || 'null'); if (v && v.ds && v.ds[v.dang]) return v; } catch (e) {} const id = 's' + Date.now().toString(36); return { dang: id, ds: { [id]: { ...CFG } } }; })();
 Object.values(SR.ds).forEach(c => { if (CU_DS[c.phong] && JSON.stringify(c.dsChuyen) === CU_DS[c.phong]) c.dsChuyen = [...PHONG[c.phong].dat.dsChuyen]; });
 CFG = { ...GOC, ...SR.ds[SR.dang] };
+if (!nho.lay('ddv-locgoc2')) { Object.values(SR.ds).forEach(c => c.locGoc = false); CFG.locGoc = false; nho.dat('ddv-locgoc2', '1'); }
 const luu = () => { nho.dat('ddv-cfg', JSON.stringify(CFG)); SR.ds[SR.dang] = { ...CFG }; nho.dat('ddv-series', JSON.stringify(SR)); if (typeof veSeries === 'function') veSeries(); };
 const tenSeries = c => nfc(c.series) || 'Series chưa đặt tên';
 function veSeries() {
@@ -899,7 +901,7 @@ async function dungTheoO() {
   const seg = co.map(({ o, i, c }) => {
     const a = Math.min(0.05, c.dur * 0.02), b = Math.max(a + 0.2, c.dur - 0.03), l = b - a;
     const toc = o.kieu === 'nhe' && l > 4 ? Math.min(3, Math.round(l / 3.5 * 10) / 10) : 1;
-    const d = { cid: c.id, a, b, toc, chu: nfc(o.chu || ''), oi: i, okieu: o.kieu, tieng: o.tieng || null, vao: o.vao || null }, z = cu.get(i);
+    const d = { cid: c.id, a, b, toc, chu: nfc(o.chu || ''), oi: i, okieu: o.kieu, tieng: o.tieng || null, vao: o.vao || null, goc: o.goc || null }, z = cu.get(i);
     if (z && z.cid === c.id) ['vt', 'zm', 'px', 'py'].forEach(k => { if (z[k] != null) d[k] = z[k]; });
     return d;
   });
@@ -1859,7 +1861,8 @@ function veTL() {
   h += '</div>';
   mocDoan().forEach(({ i, s, d }) => {
     const l = dodai(d), x = s * Z, w = Math.max(6, l * Z - 2), c = d.loai ? null : clipCua(d.cid), chon = i === TL.chon;
-    const nh = d.loai ? '' : `<span class="nh">${d.oi != null ? 'ô ' + (d.oi + 1) : i}${d.toc !== 1 ? ' · x' + (+d.toc.toFixed(2)) : ''}</span>`;
+    const gocD = d.loai ? 'giu' : (d.goc || (d.oi != null && S.o[d.oi] && S.o[d.oi].goc) || (CFG.locGoc ? 'loc' : 'giu'));
+    const nh = d.loai ? '' : `<span class="nh">${d.oi != null ? 'ô ' + (d.oi + 1) : i}${d.toc !== 1 ? ' · x' + (+d.toc.toFixed(2)) : ''}${gocD === 'loc' ? ' · 🎛' : gocD === 'tat' ? ' · 🔇' : ''}</span>`;
     h += `<div class="tl-doan${d.loai ? ' db' : ''}${chon ? ' chon' : ''}" data-ti="${i}" style="left:${x}px;width:${w}px${c ? `;background-image:url('${c.thumb}')` : ''}">${d.loai ? { hook: '⚡', ts: '⇆', ket: '🎬' }[d.loai] : ''}${nh}${chon ? '<div class="tl-mep t" data-mep="t">‹</div><div class="tl-mep p" data-mep="p">›</div>' : ''}</div>`;
     if (d.chu && !d.loai) h += `<div class="tl-chu" style="left:${x}px;width:${w}px">${esc(d.chu)}</div>`;
     if (d.tieng) { const g = d.tieng.giay || 1; h += `<div class="tl-giong" style="left:${x + 0.2 * Z}px;width:${Math.max(10, g * Z)}px">🎙 ${g.toFixed(1)}s</div>`; }
@@ -1884,6 +1887,7 @@ function veTLSua() {
       <select data-tl="toc">${tocs.map(v => `<option value="${v}"${v === d.toc ? ' selected' : ''}>${v === 1 ? 'tốc độ thường' : v < 1 ? 'chậm x' + v : 'nhanh x' + (+v.toFixed(2))}</option>`).join('')}</select></div>
     <input type="text" maxlength="60" placeholder="Chữ trên đoạn này (để trống = không chữ)" value="${esc(d.chu)}" data-tl="chu" style="margin-top:6px">
     ${i > 0 ? `<label class="hang" style="gap:4px;margin-top:6px">🔀 Chuyển cảnh vào: <select data-tl="vao"><option value="tu">Tự động (${esc((CHUYEN[kieuChuyenTu(i)] || kieuChuyenTu(i)))})</option>${Object.entries(CHUYEN).filter(([k]) => k !== 'tu' && k !== 'tron2').map(([k, v]) => `<option value="${k}"${d.vao === k ? ' selected' : ''}>${v}</option>`).join('')}<option value="cat"${d.vao === 'cat' ? ' selected' : ''}>│ Cắt thẳng</option></select></label>` : ''}
+    <label class="hang" style="gap:4px;margin-top:6px">🔊 Tiếng gốc: <select data-tl="goc">${[['giu', 'Giữ nguyên (tiếng chổi, lau chùi…)'], ['loc', '🎛 Lọc ồn (gió, xe…)'], ['tat', '🔇 Tắt tiếng gốc']].map(([k, v]) => `<option value="${k}"${(d.goc || (d.oi != null && S.o[d.oi] && S.o[d.oi].goc) || (CFG.locGoc ? 'loc' : 'giu')) === k ? ' selected' : ''}>${v}</option>`).join('')}</select>${d.toc > 1.6 ? '<small style="display:inline;color:var(--mo)">· đoạn tua nhanh không có tiếng gốc</small>' : ''}</label>
     <div class="hang" style="margin-top:6px" data-tlt>${nutTieng(dich, 't')}</div>
     <div class="hang" style="margin-top:6px"><button class="nut nho" data-tl="khung">🖼 Kéo khung hình</button><button class="nut nho" data-tl="tach">✂ Tách ở đầu đọc</button><button class="nut nho do" data-tl="xoa">✕ Bỏ đoạn</button></div>`;
 }
@@ -1957,6 +1961,7 @@ $('#tl-sua').addEventListener('change', e => {
   const f = e.target.dataset.tl, d = S.doan[TL.chon]; if (!d) return;
   if (f === 'toc') { d.toc = +e.target.value; capNhatTL(); }
   else if (f === 'giay') { d.giay = clamp(+e.target.value || 2, 1, 8); capNhatTL(true); }
+  else if (f === 'goc') { d.goc = e.target.value; if (d.oi != null && S.o[d.oi]) S.o[d.oi].goc = d.goc; veTL(); bao({ giu: 'Đoạn này giữ nguyên tiếng gốc', loc: 'Đoạn này sẽ lọc ồn tiếng gốc khi xuất', tat: 'Đoạn này tắt tiếng gốc' }[d.goc], 2500); }
   else if (f === 'vao') { d.vao = e.target.value; if (d.oi != null && S.o[d.oi]) { S.o[d.oi].vao = d.vao; S.o[d.oi].vaoTay = true; } const m = mocDoan()[TL.chon]; TG.t = Math.max(0, m.s - 0.25); veDoan(); veKhung(); bao('Đã đổi chuyển cảnh: ' + (CHUYEN[d.vao] || 'Cắt thẳng'), 2500); }
   else if (e.target.closest('[data-ttf]') && e.target.files[0]) { const dich = d.oi != null && S.o[d.oi] ? S.o[d.oi] : d; tiengTuFile(dich, e.target.files[0], () => { dongBoTieng(); if (CFG.cheDoO) veO(); veDoan(); }); }
 });
@@ -2140,11 +2145,12 @@ async function lamTieng(T, sr) {
   if (CFG.goc && CFG.amGoc > 0) {
     for (const m of mocDoan()) {
       const d = m.d, l = dodai(d), s = m.s;
-      if (!d.loai && d.toc >= 0.5 && d.toc <= 1.6) {
+      const cdGoc = d.loai ? 'giu' : (d.goc || (d.oi != null && S.o[d.oi] && S.o[d.oi].goc) || (CFG.locGoc ? 'loc' : 'giu'));   // tiếng gốc đoạn này: giữ / lọc ồn / tắt
+      if (!d.loai && d.toc >= 0.5 && d.toc <= 1.6 && cdGoc !== 'tat') {
         const c = clipCua(d.cid), buf = c && await tiengClip(c, giaiMa);
         if (buf && d.a < buf.duration) {
           const src = oc.createBufferSource(), g = oc.createGain(), v = CFG.amGoc / 100 * (coGiong(s, s + l) ? 0.3 : 1);
-          const mL = CFG.locGoc !== false && mucLoc(), den = Math.min(d.b, buf.duration);
+          const mL = cdGoc === 'loc' && (mucLoc() || 'vua'), den = Math.min(d.b, buf.duration);
           let bDung = buf, tu = d.a; if (mL) { const kh = c.id + ':' + d.a.toFixed(2) + ':' + den.toFixed(2) + ':' + mL; if (!LOC_GOC.has(kh)) LOC_GOC.set(kh, bufLoc(giaiMa, buf, mL, d.a, den)); bDung = LOC_GOC.get(kh); tu = 0; }   // tiếng gốc: lọc gió, xe, xì nền
           src.buffer = bDung; src.playbackRate.value = d.toc;
           g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + 0.06); g.gain.setValueAtTime(v, Math.max(s + 0.06, s + l - 0.08)); g.gain.linearRampToValueAtTime(0, s + l);
