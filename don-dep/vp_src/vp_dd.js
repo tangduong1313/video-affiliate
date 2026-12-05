@@ -1,5 +1,6 @@
 /* ---------- VĂN PHÒNG AI EDIT DỌN DẸP (05/12/2026) — đội AI chạy trên PC20, dùng chung máy chủ Văn phòng Affiliate, nhóm 'dd' ---------- */
 const VP_URL = '__VP_URL__';
+const VP_KHOA_CONG = 'dd068c866078907c9d8d';   // khoá chỉ mở Văn phòng Dọn Dẹp (máy chủ giới hạn lệnh) → anh không phải nhập mã
 const VPN = {
   bk: { ten: 'Hoa', vai: 'Biên kịch tập mới', bt: '✍️', mau: '#ff6b8a' },
   lich: { ten: 'Nam', vai: 'Lịch đăng & nhắc quay', bt: '📅', mau: '#ffd84d' },
@@ -8,7 +9,7 @@ const VPN = {
 const VP_TAB = { tin: '📰 Bản tin', kb: '✍️ Ý tưởng tập', lich: '📅 Lịch', so: '📈 Kênh & video', tn: '💬 Nhắn đội' };
 const VP = { k: '', ds: [], luc: '', luot: '', loi: '', dang: false, tab: 'tin', nvTn: 'bk', mo: false, hen: 0 };
 let BUOC = '';
-try { VP.k = nho.lay('xva-vp') || ''; const c = JSON.parse(nho.lay('ddv-vp-ds') || 'null'); if (c && c.ds) Object.assign(VP, { ds: c.ds, luc: c.luc || '', luot: c.luot || '' }); const t = nho.lay('ddv-vp-tab'); if (VP_TAB[t]) VP.tab = t; } catch (e) {}
+try { VP.k = nho.lay('xva-vp') || VP_KHOA_CONG; const c = JSON.parse(nho.lay('ddv-vp-ds') || 'null'); if (c && c.ds) Object.assign(VP, { ds: c.ds, luc: c.luc || '', luot: c.luot || '' }); const t = nho.lay('ddv-vp-tab'); if (VP_TAB[t]) VP.tab = t; } catch (e) {}
 const vpNgay = d => (d || new Date()).toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
 const vpGio = tg => { const s = String(tg || ''); if (!s) return ''; return s.slice(11, 16) + (s.slice(0, 10) === vpNgay() ? ' hôm nay' : ' · ' + s.slice(8, 10) + '/' + s.slice(5, 7)); };
 const vpNd = x => x && typeof x.nd === 'object' && x.nd ? x.nd : {};
@@ -30,7 +31,7 @@ async function vpPost(b) { const r = await fetch(VP_URL, { method: 'POST', body:
 async function vpTai(im) {
   if (!VP.k || VP.dang) return; VP.dang = true; if (!im) vpVe();
   try { const j = await vpGet(); Object.assign(VP, { ds: j.ds || [], luc: j.luc || '', luot: j.luot || '', loi: '' }); try { nho.dat('ddv-vp-ds', JSON.stringify({ ds: VP.ds, luc: VP.luc, luot: VP.luot })); } catch (e) {} }
-  catch (e) { VP.loi = e.message === 'khoa' ? 'Khoá kết nối không đúng' : 'Chưa tải được (mạng?)'; }
+  catch (e) { if (e.message === 'khoa' && VP.k !== VP_KHOA_CONG) { VP.k = VP_KHOA_CONG; VP.dang = false; return vpTai(im); } VP.loi = e.message === 'khoa' ? 'Chưa kết nối được văn phòng' : 'Chưa tải được (mạng?)'; }
   VP.dang = false; vpVe(); vpHuy();
 }
 async function vpSua(id, ph, bao1) { const x = VP.ds.find(z => z.id === id); if (x) Object.assign(x, ph); vpVe(); try { await vpPost({ a: 'sua', id, ...ph }); if (bao1) bao(bao1, 2500); } catch (e) { bao('Chưa lưu được — thử lại sau', 3000); } }
