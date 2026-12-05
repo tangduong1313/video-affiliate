@@ -153,7 +153,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.0 · làm series TikTok · miễn phí</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v4.1 · làm series TikTok · miễn phí</small></div></div>
   <a class="nut nho" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng Video</a>
 </header>
 
@@ -181,6 +181,7 @@ label.c{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
       <h3>📋 Hôm nay quay gì?</h3>
       <p class="phu" style="margin:0 0 8px">Trước khi ra hiện trường: chọn chủ đề → app gợi ý tên tập, câu hook, <b>6 cảnh cần quay và cách quay</b>, câu nói để lồng tiếng, việc cần chuẩn bị. Bấm <b>Bắt đầu dự án</b> là 6 ô bên dưới có sẵn hướng dẫn + nút 📹 Quay.</p>
       <div class="hang" id="kh-cd"></div>
+      <div class="hang" id="kh-dip" style="margin-top:8px"></div>
       <div class="hang" style="margin-top:8px"><input type="text" id="kh-noi" maxlength="60" placeholder="Nơi quay / cho ai (không bắt buộc)" style="flex:1;width:auto;min-width:180px"><button class="nut chinh" id="kh-tao">✨ Lên kế hoạch</button></div>
       <div id="kh-kq"></div>
     </div>
@@ -355,6 +356,7 @@ const KHO_HOOK = {
   nauvo: { ten: '🍳 Nấu sáng cho vợ', ds: ['Dậy sớm nấu cơm sáng cho vợ 🍳', 'Vợ còn ngủ, chồng vào bếp 🤫', 'Bữa sáng hôm nay vợ được ăn gì? 👀', 'Chồng nấu, vợ chỉ việc ăn 🥰', '15 phút có ngay bữa sáng cho vợ ⏱', 'Thử thách nấu sáng cho vợ cả tuần 💪', 'Vợ dậy thấy bàn ăn thế này 😍', 'Hôm nay nấu món vợ thích nhất ❤️', 'Chồng nhà người ta là đây 😎', 'Nấu sáng cho vợ trước giờ đi làm ☀️', 'Vợ chấm mấy điểm bữa sáng này? 🤔', 'Bữa sáng đơn giản mà vợ khen nức nở 🫶'] },
   nghiatrang: { ten: '🌼 Dọn nghĩa trang', ds: ['Chăm sóc những ngôi mộ bị lãng quên 🙏', 'Ngôi mộ này lâu lắm rồi không ai chăm sóc…', 'Cỏ mọc kín cả bia mộ 🌿', 'Hôm nay mình đi dọn mộ 🙏', 'Không ai nhớ… thì mình nhớ 🌼', 'Lau sạch bia để tên người được nhìn rõ', 'Dọn nghĩa trang trước Thanh minh 🌼', 'Một việc nhỏ cho người đã khuất 🙏', 'Từ phủ rêu thành sạch sẽ khang trang', 'Làm bằng cả tấm lòng 🙏', 'Xem đến cuối để thấy sự khác biệt 🙏', 'Ai cũng có người thân nằm lại nơi đây'] },
   lietsy: { ten: '⭐ Nghĩa trang liệt sĩ', ds: ['Dọn mộ các anh hùng liệt sĩ 🙏', 'Tri ân những người đã nằm xuống vì Tổ quốc 🙏', 'Uống nước nhớ nguồn 🌼', 'Các anh đã ngã xuống để chúng ta được bình yên', 'Một ngày dọn nghĩa trang liệt sĩ', 'Lau sạch từng tấm bia ghi công 🙏', 'Có những ngôi mộ vẫn chưa biết tên…', 'Thắp nén nhang tri ân các anh hùng 🙏', 'Dọn nghĩa trang liệt sĩ trước ngày 27/7 🌼', 'Tuổi trẻ của các anh ở lại nơi đây', 'Việc nhỏ để nhớ ơn các anh ❤️', 'Các anh không cô đơn đâu ❤️'] },
+  dipLe: { ten: '📅 Liệt sĩ theo dịp lễ', ds: [] },
   baolu: { ten: '🌊 Khắc phục bão lũ', ds: ['Nước rút rồi, giờ mới là lúc vất vả nhất 💪', 'Bùn ngập tới đầu gối trong nhà bà con 😢', 'Cùng bà con dọn nhà sau lũ 🤝', 'Sau bão, ngôi nhà chỉ còn thế này…', 'Cùng dọn bùn với bà con vùng lũ 🙏', 'Lũ đi rồi, mình ở lại dọn cùng bà con 💪', 'Một ngày dọn bùn ở vùng lũ', 'Từ nhà ngập bùn thành nơi ở được lại 🏠', 'Ai cũng có thể góp một tay 🤝', 'Bà con nhìn nhà sạch lại mà rưng rưng 🥹', 'Dọn trường sau lũ để các em đi học lại 📚', 'Thương lắm bà con vùng lũ ❤️'] },
   cuaanh: { ten: '⭐ Câu của anh', ds: [] }
 };
@@ -370,7 +372,7 @@ const BO_GOI_Y = {
 };
 const KHO_RIENG = 'ddv-hook-rieng';
 const hookRieng = () => { try { return JSON.parse(nho.lay(KHO_RIENG) || '[]'); } catch (e) { return []; } };
-const dsHook = k => k === 'cuaanh' ? hookRieng() : (KHO_HOOK[k] || KHO_HOOK.chung).ds;
+const dsHook = k => k === 'cuaanh' ? hookRieng() : k === 'dipLe' ? (() => { const d = dipSapToi(), ks = d !== 'thuong' ? [d, ...Object.keys(DIP).filter(z => z !== d)] : Object.keys(DIP); return ks.flatMap(z => (DIP[z].hook || []).map(t => dienSo(t, z))); })() : (KHO_HOOK[k] || KHO_HOOK.chung).ds;   // dịp lễ: dịp sắp tới lên đầu
 const HOOK_GIAY = { kq: 1.8, chu: 1.3, nhanh: 1.7, chia: 1.9, phim: 2.8, mau: 2.6, lau: 2.0, sosanh: 2.6, khoanh: 2.4, dongho: 2.4 };
 /* ---------- Nhịp nhạc: điểm cắt rơi đúng phách ---------- */
 const BPM = { tram: 60, nhe: 84, soi: 116 };   // nhạc app tự tạo: phách đầu ở giây 0
@@ -2080,20 +2082,73 @@ const KE_HOACH = {
     chuanBi: ['Chuẩn bị nguyên liệu từ tối hôm trước', 'Lau sạch bếp, mặt bàn trước khi quay', 'Hỏi ý vợ trước khi quay mặt'] }
 };
 KE_HOACH.khoinghiep.canh = KE_HOACH.dondep.canh;
+/* dịp lễ cho series liệt sĩ: hook / tên tập / câu mở – kết / màn kết. {so} = số năm kỷ niệm (tính theo năm hiện tại). Không nhắc tiền. */
+const DIP = {
+  thuong: { ten: '📅 Ngày thường' },
+  tet: { ten: '🧧 Tết', tu: [1, 5], den: [2, 25],
+    hook: ['Tết này, các anh cũng có hoa 🌼', 'Dọn mộ liệt sĩ đón Tết 🧧', 'Nhà nhà sum họp, mình về thăm các anh', 'Tết đến rồi, thắp nén nhang cho các anh 🙏', 'Có những người không còn về ăn Tết được nữa…', 'Ngày cuối năm ở nghĩa trang liệt sĩ', 'Mang Tết đến với các anh 🧧', 'Một cái Tết ấm cho những người nằm lại'],
+    tenTap: ['Mang Tết về thăm các anh', 'Dọn mộ liệt sĩ đón Tết', 'Ngày cuối năm ở {noi}', 'Tết sum vầy, nhớ các anh'],
+    mo: ['Tết sắp đến rồi, mình về thăm các anh.', 'Ngày cuối năm, nhà nhà sum họp.'], ket: ['Năm mới bình an, các anh nhé.', 'Chúc các anh một cái Tết ấm.'], manKet: 'Chúc các anh một cái Tết bình yên 🙏' },
+  thanhminh: { ten: '🌿 Thanh minh', tu: [3, 25], den: [4, 12],
+    hook: ['Tảo mộ tiết Thanh minh 🙏', 'Thanh minh trong tiết tháng ba 🌿', 'Tiết Thanh minh, mình đi chăm mộ các anh', 'Mùa Thanh minh, có những ngôi mộ chưa ai ghé', 'Thanh minh này, các anh không cô đơn', 'Ai cũng tảo mộ người thân, còn các anh thì sao?'],
+    tenTap: ['Tảo mộ liệt sĩ tiết Thanh minh', 'Thanh minh ở {noi}', 'Tiết Thanh minh tri ân các anh'],
+    mo: ['Tiết Thanh minh, mình về {noi}.', 'Mùa tảo mộ, mình đi chăm mộ các anh.'], ket: ['Thanh minh này, các anh không cô đơn.', 'Hẹn các anh mùa sau.'], manKet: 'Thanh minh tưởng nhớ các anh hùng 🙏' },
+  le304: { ten: '⭐ 30/4 – 1/5', tu: [4, 13], den: [5, 2],
+    hook: ['Kỷ niệm {so} năm ngày thống nhất đất nước ⭐', 'Ngày 30/4, nhớ về những người đã ngã xuống ⭐', 'Đất nước thống nhất, các anh nằm lại nơi đây', 'Nghỉ lễ 30/4 – 1/5, mình làm một việc ý nghĩa 🙏', 'Hòa bình hôm nay đổi bằng máu xương các anh', 'Mừng ngày thống nhất, tri ân các anh hùng ⭐', 'Kỳ nghỉ lễ của mình bắt đầu ở nghĩa trang liệt sĩ'],
+    tenTap: ['Tri ân các anh ngày thống nhất', 'Nghỉ lễ 30/4 ở {noi}', '{so} năm thống nhất — nhớ các anh'],
+    mo: ['Nghỉ lễ 30/4, mình về {noi}.', 'Ngày thống nhất, mình về thăm các anh.'], ket: ['Hòa bình hôm nay là nhờ các anh.', 'Đất nước thống nhất rồi, các anh yên nghỉ nhé.'], manKet: 'Mãi nhớ ơn những người đã ngã xuống vì độc lập ⭐' },
+  le277: { ten: '🙏 27/7', tu: [7, 1], den: [7, 28],
+    hook: ['Ngày 27/7, cả nước hướng về các anh 🙏', 'Tháng 7 tri ân — mình về nghĩa trang liệt sĩ', 'Tháng 7, tháng của lòng biết ơn', 'Uống nước nhớ nguồn — ngày Thương binh Liệt sĩ', 'Dọn mộ liệt sĩ trước ngày 27/7 🌼', '{so} năm ngày Thương binh – Liệt sĩ 🙏', 'Đêm 27/7, nghĩa trang sáng ánh nến'],
+    tenTap: ['Tháng 7 tri ân các anh', 'Trước ngày 27/7 ở {noi}', '{so} năm ngày Thương binh – Liệt sĩ'],
+    mo: ['Tháng 7 về rồi, mình về {noi}.', 'Sắp đến ngày 27/7, mình đi chăm mộ các anh.'], ket: ['Tháng 7 tri ân, nhớ ơn các anh.', 'Uống nước nhớ nguồn.'], manKet: 'Tri ân các anh hùng liệt sĩ — 27/7 🙏' },
+  le29: { ten: '⭐ 2/9', tu: [8, 25], den: [9, 3],
+    hook: ['Quốc khánh 2/9, nhớ về những người làm nên hòa bình ⭐', 'Nghỉ lễ 2/9, mình về thăm các anh', 'Độc lập hôm nay có máu xương các anh', 'Mừng Quốc khánh, tri ân các anh hùng ⭐', '{so} năm Quốc khánh — nhớ những người nằm lại'],
+    tenTap: ['Quốc khánh tri ân các anh', 'Nghỉ lễ 2/9 ở {noi}', '{so} năm độc lập — nhớ các anh'],
+    mo: ['Nghỉ lễ 2/9, mình về {noi}.', 'Ngày Quốc khánh, mình về thăm các anh.'], ket: ['Độc lập hôm nay là nhờ các anh.', 'Nhớ ơn các anh trong ngày Quốc khánh.'], manKet: 'Nhớ ơn các anh trong ngày Quốc khánh ⭐' },
+  vulan: { ten: '🌸 Vu Lan', tu: [8, 1], den: [9, 15],
+    hook: ['Rằm tháng Bảy, thắp nén nhang cho các anh 🙏', 'Mùa Vu Lan, nhớ những người không còn người thân thăm viếng', 'Có những ngôi mộ mùa Vu Lan vẫn chưa ai ghé', 'Tháng Bảy âm lịch, mình đi chăm mộ các anh', 'Mùa báo hiếu, mình nhớ đến các anh'],
+    tenTap: ['Mùa Vu Lan ở {noi}', 'Rằm tháng Bảy tri ân các anh', 'Vu Lan nhớ các anh'],
+    mo: ['Mùa Vu Lan, mình về {noi}.', 'Rằm tháng Bảy, mình đi thăm các anh.'], ket: ['Mùa Vu Lan, các anh không cô đơn.', 'Cầu mong các anh yên nghỉ.'], manKet: 'Mùa Vu Lan, các anh không cô đơn 🙏' },
+  le2212: { ten: '⭐ 22/12', tu: [12, 5], den: [12, 23],
+    hook: ['Ngày 22/12, nhớ về những người lính đã nằm lại ⭐', 'Ngày Quân đội nhân dân, tri ân các anh', 'Họ đã từng là những người lính trẻ…', '{so} năm Quân đội nhân dân Việt Nam ⭐', 'Mừng ngày 22/12, mình về thăm các anh'],
+    tenTap: ['Ngày 22/12 tri ân các anh', 'Thăm các anh ở {noi} ngày 22/12', '{so} năm Quân đội nhân dân — nhớ các anh'],
+    mo: ['Ngày 22/12, mình về {noi}.', 'Ngày của những người lính, mình về thăm các anh.'], ket: ['Tri ân những người lính đã nằm lại.', 'Các anh mãi là những người lính trẻ.'], manKet: 'Tri ân những người lính đã nằm lại ⭐' }
+};
+const NAM_GOC = { le304: 1975, le277: 1947, le29: 1945, le2212: 1944 };
+const dienSo = (t, k) => t.replace(/\{so\}/g, NAM_GOC[k] ? String(new Date().getFullYear() - NAM_GOC[k]) : '');
+function dipSapToi(d = new Date()) {   // dịp lễ đang tới gần (theo khoảng ngày), không có thì ngày thường
+  const md = (d.getMonth() + 1) * 100 + d.getDate();
+  for (const k of ['le29', 'le2212', 'le277', 'le304', 'thanhminh', 'tet', 'vulan']) { const z = DIP[k]; if (md >= z.tu[0] * 100 + z.tu[1] && md <= z.den[0] * 100 + z.den[1]) return k; }
+  return 'thuong';
+}
 const KH_KHOA = 'ddv-kehoach';
 let KH = (() => { try { return JSON.parse(nho.lay(KH_KHOA) || 'null'); } catch (e) { return null; } })();
 const luuKH = () => { try { nho.dat(KH_KHOA, JSON.stringify(KH)); } catch (e) {} };
 const chon1 = a => a[Math.floor(Math.random() * a.length)];
 const tron3 = (a, n) => [...a].sort(() => Math.random() - 0.5).slice(0, n);
-function lenKeHoach(chuDe, noi) {   // ghép kế hoạch ngẫu nhiên từ kho mẫu
+function lenKeHoach(chuDe, noi, dip) {   // ghép kế hoạch ngẫu nhiên từ kho mẫu (series liệt sĩ: theo dịp lễ)
   const k = KE_HOACH[chuDe], n = nfc(noi || '').trim(), dien = t => t.replace(/\{noi\}/g, n), co = t => n || !t.includes('{noi}');
   const kb = KICH_BAN[k.kb].o, dung = new Set(CFG.daDung || []), hk = dsHook(k.chuDe);
-  return { chuDe, noi: n, kb: k.kb, bat: false,
+  const kh = { chuDe, noi: n, kb: k.kb, bat: false, dip: 'thuong',
     ten: tron3(k.tenTap.filter(co), 3).map(dien), hook: tron3(hk.filter(t => !dung.has(t)).length >= 3 ? hk.filter(t => !dung.has(t)) : hk, 3),
     canh: kb.map((o, i) => ({ ten: o.ten, vai: o.vai || '', goi: o.goi, huong: chon1(k.canh[i].huong), loi: dien(chon1(k.loi[i].filter(co))) })),
     chuanBi: [...k.chuanBi, ...CHUNG_CB].map(t => ({ t, xong: false })), chonTen: 0, chonHook: 0 };
+  const dp = chuDe === 'lietsy' && DIP[dip] && DIP[dip].hook ? dip : null;
+  if (dp) {   // dịp lễ: hook, tên tập, câu mở / kết, màn kết theo dịp
+    const z = DIP[dp], ds = t => dienSo(dien(t), dp);
+    kh.dip = dp; kh.hook = tron3(z.hook, 3).map(ds);
+    kh.ten = [...tron3(z.tenTap.filter(co), 2).map(ds), ...tron3(k.tenTap.filter(co), 1).map(dien)];
+    kh.canh[0].loi = ds(chon1(z.mo.filter(co))); kh.canh[5].loi = ds(chon1(z.ket)); kh.manKet = z.manKet;
+  }
+  return kh;
+}
+function veDip() {
+  const cd = KH ? KH.chuDe : null, o = $('#kh-dip'); o.hidden = cd !== 'lietsy'; if (o.hidden) return;
+  const dang = KH.dip || 'thuong', toi = dipSapToi();
+  o.innerHTML = '<span style="font-size:13px;color:var(--mo)">Dịp:</span>' + Object.entries(DIP).map(([k, v]) => `<button class="chip${k === dang ? ' on' : ''}" data-khdip="${k}">${v.ten}${k === toi && k !== 'thuong' ? ' · sắp tới' : ''}</button>`).join('');
 }
 function veKH() {
+  veDip();
   const o = $('#kh-kq'); $$('[data-khcd]').forEach(b => b.classList.toggle('on', !!KH && b.dataset.khcd === KH.chuDe));
   if (KH && $('#kh-noi') !== document.activeElement) $('#kh-noi').value = KH.noi || '';
   if (KH && KE_HOACH[KH.chuDe]) $('#kh-noi').placeholder = KE_HOACH[KH.chuDe].noiMau;
@@ -2118,20 +2173,21 @@ function apKHVaoO() {   // ghi hướng dẫn quay + câu gợi ý nói vào t�
 function batDauKH() {
   const k = KE_HOACH[KH.chuDe]; if (!k) return;
   const nut = document.querySelector(`[data-bo="${k.bo}"]`); if (nut) nut.click();   // áp bộ gợi ý hợp chủ đề (phong cách, hook, nhạc, bộ đếm…)
-  CFG.cheDoO = true; CFG.kichBan = k.kb; CFG.tenTap = KH.ten[KH.chonTen] || ''; CFG.tieuDe = ''; CFG.hookChu = KH.hook[KH.chonHook] || '';
+  CFG.cheDoO = true; CFG.kichBan = k.kb; CFG.tenTap = KH.ten[KH.chonTen] || ''; CFG.tieuDe = ''; CFG.hookChu = KH.hook[KH.chonHook] || ''; if (KH.manKet) CFG.ketTieuDe = KH.manKet;
   if (!CFG.series) CFG.series = k.series;
   KH.bat = true; luuKH(); luu(); napO(); veKH(); if (S.doan.length) dungTheoO();
   $('#vung-o').scrollIntoView({ behavior: 'smooth', block: 'start' });
   bao('Đã mở dự án: 6 ô có sẵn hướng dẫn quay — bấm 📹 Quay ở từng ô khi ra hiện trường', 5000);
 }
 $('#kh-cd').innerHTML = Object.entries(KE_HOACH).map(([k, v]) => `<button class="chip" data-khcd="${k}">${v.ten}</button>`).join('');
-$('#kh-cd').onclick = e => { const b = e.target.closest('[data-khcd]'); if (!b) return; const noi = $('#kh-noi').value; KH = lenKeHoach(b.dataset.khcd, noi); luuKH(); veKH(); };
-$('#kh-tao').onclick = () => { const cd = KH ? KH.chuDe : ({ lietsy: 'lietsy', nghiatrang: 'nghiatrang', baolu: 'baolu', khoinghiep: 'khoinghiep', nauvo: 'nauvo' }[CFG.chuDe] || 'dondep'); KH = lenKeHoach(cd, $('#kh-noi').value); luuKH(); veKH(); };
+$('#kh-cd').onclick = e => { const b = e.target.closest('[data-khcd]'); if (!b) return; const noi = $('#kh-noi').value; KH = lenKeHoach(b.dataset.khcd, noi, dipSapToi()); luuKH(); veKH(); };
+$('#kh-dip').onclick = e => { const b = e.target.closest('[data-khdip]'); if (!b || !KH) return; const bat = KH.bat; KH = lenKeHoach(KH.chuDe, $('#kh-noi').value, b.dataset.khdip); KH.bat = bat; luuKH(); if (bat) { CFG.tenTap = KH.ten[0]; CFG.hookChu = KH.hook[0]; if (KH.manKet) CFG.ketTieuDe = KH.manKet; luu(); napO(); veLai(); } veKH(); };
+$('#kh-tao').onclick = () => { const cd = KH ? KH.chuDe : ({ lietsy: 'lietsy', nghiatrang: 'nghiatrang', baolu: 'baolu', khoinghiep: 'khoinghiep', nauvo: 'nauvo' }[CFG.chuDe] || 'dondep'); KH = lenKeHoach(cd, $('#kh-noi').value, KH ? KH.dip : dipSapToi()); luuKH(); veKH(); };
 $('#kh-kq').addEventListener('click', e => {
   const t = e.target.closest('[data-khten]'), h = e.target.closest('[data-khhook]');
   if (t) { KH.chonTen = +t.dataset.khten; luuKH(); if (KH.bat) { CFG.tenTap = KH.ten[KH.chonTen]; luu(); napO(); veLai(); } return veKH(); }
   if (h) { KH.chonHook = +h.dataset.khhook; luuKH(); if (KH.bat) { CFG.hookChu = KH.hook[KH.chonHook]; luu(); napO(); veLai(); } return veKH(); }
-  if (e.target.closest('#kh-lai')) { const bat = KH.bat; KH = lenKeHoach(KH.chuDe, $('#kh-noi').value); KH.bat = bat; luuKH(); if (bat) { apKHVaoO(); veO(); } return veKH(); }
+  if (e.target.closest('#kh-lai')) { const bat = KH.bat; KH = lenKeHoach(KH.chuDe, $('#kh-noi').value, KH.dip); KH.bat = bat; luuKH(); if (bat) { apKHVaoO(); veO(); } return veKH(); }
   if (e.target.closest('#kh-bat')) return batDauKH();
   if (e.target.closest('#kh-xoa')) { KH = null; luuKH(); apKHVaoO(); if (CFG.cheDoO) veO(); return veKH(); }
 });
