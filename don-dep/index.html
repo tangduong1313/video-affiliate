@@ -377,7 +377,7 @@ details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.8</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v5.9</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -393,7 +393,7 @@ details.nhom>summary::after{margin-left:auto;flex:none;display:grid;place-items:
     </div>
     <details class="nhom nho-gon" id="suatay-mo" data-nho="suatay"><summary><span>✋ Sửa tay trên video</span><small>kéo chữ, kéo / phóng hình</small></summary>
     <div class="suatay" id="suatay">
-      <div class="hang" style="justify-content:space-between"><b id="st-ten">✋ Sửa tay trên video</b><span class="hang" style="gap:4px"><button class="nut nho" id="st-nho" title="Nhỏ lại">－</button><button class="nut nho" id="st-to" title="To lên">＋</button><button class="nut nho" id="st-sua" title="Sửa nội dung chữ">✏️ Sửa chữ</button><button class="nut nho" id="st-ve" title="Về chỗ cũ">↺</button></span></div>
+      <div class="hang" style="justify-content:space-between"><b id="st-ten">✋ Sửa tay trên video</b><span class="hang" style="gap:4px"><button class="nut nho" id="st-nho" title="Nhỏ lại">－</button><button class="nut nho" id="st-to" title="To lên">＋</button><button class="nut nho" id="st-sua" title="Sửa nội dung chữ">✏️ Sửa chữ</button><button class="nut nho do" id="st-xoa" title="Xoá chữ này khỏi video" disabled>🗑</button><button class="nut nho" id="st-ve" title="Về chỗ cũ">↺</button></span></div>
       <small id="st-hd">Dừng video → <b>kéo chữ</b> để dời · <b>kéo hình</b> để dời khung (＋ phóng to trước) · chạm 2 lần vào chữ để sửa.</small>
       <div class="hang" style="margin-top:6px"><button class="nut nho" id="st-them">＋ Thêm chữ vào đoạn đang xem</button></div>
       <label class="c" style="margin-top:6px;font-size:13px"><input type="checkbox" id="o-hienvung"> 📱 Hiện vùng TikTok che (vùng đỏ — chỉ hiện khi dừng xem, không vào video)</label>
@@ -602,7 +602,7 @@ const FONTS = { 'Be Vietnam Pro': 'Hiện đại', 'Montserrat': 'Mạnh mẽ', 
 (() => { const MOT = /"(Anton|Pacifico|Patrick Hand)"/, fd = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
   if (fd && fd.set) Object.defineProperty(CanvasRenderingContext2D.prototype, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { if (MOT.test(v)) v = String(v).replace(/^((?:italic )?)\d{3} /, '$1400 '); fd.set.call(this, v); } }); })();
 const MAU_DEM = ['Ngôi mộ thứ {n} được chăm sóc', 'Đã chăm sóc {n} ngôi mộ', 'Ngôi nhà thứ {n} được dọn sau lũ', 'Ngày thứ {n}', 'Hành trình ngày thứ {n}', 'Bữa sáng thứ {n} cho vợ'];
-const KIEU_DOAN = { nhan: '🏷 Nhãn màu bật lên', duoi: '📺 Lower-third như truyền hình', dienanh: '🎬 Điện ảnh (chữ mảnh, hiện mờ dần)' };
+const KIEU_DOAN = { tat: '🚫 Không hiện chữ trên đoạn nào', nhan: '🏷 Nhãn màu bật lên', duoi: '📺 Lower-third như truyền hình', dienanh: '🎬 Điện ảnh (chữ mảnh, hiện mờ dần)' };
 const MAU_NHANH = ['#22c3a6', '#38bdf8', '#f4b183', '#facc15', '#f472b6', '#a78bfa', '#e5e7eb'];
 const LOC = { goc: ['Gốc', 'none'], sang: ['Sáng trong', 'brightness(1.08) contrast(1.06) saturate(1.12)'], trang: ['Trắng sạch', 'brightness(1.14) contrast(1.04) saturate(.92)'], am: ['Ấm áp', 'brightness(1.05) sepia(.14) saturate(1.18)'], dienanh: ['Điện ảnh', 'contrast(1.16) saturate(.86) brightness(.98)'] };
 const NHAC = { tram: 'Trầm lắng', nhe: 'Chill nhẹ', soi: 'Sôi động', file: 'File của anh', tat: 'Không nhạc' };
@@ -1682,7 +1682,7 @@ function veLop(x, W, H, t, kq) {
       x.font = `800 ${4.4 * u}px ${F()}`; const so = v >= 10 ? Math.round(v) : Math.round(v * 10) / 10, tx = '⏩ x' + so, tw = x.measureText('⏩ x' + (d.toc >= 10 ? Math.round(d.toc) : Math.round(d.toc * 10) / 10)).width + 5 * u;
       const a = clamp((v - 1.4) / 0.6, 0, 1); x.globalAlpha = a; x.fillStyle = 'rgba(0,0,0,.5)'; rr(x, W - 4 * u - tw, H * (AT() ? 0.085 : 0.06), tw, 8 * u, 4 * u); x.fill(); x.fillStyle = '#fff'; x.fillText(tx, W - 4 * u - tw / 2, H * (AT() ? 0.085 : 0.06) + 4.2 * u); x.globalAlpha = 1;
     }
-    if (d.chu) {
+    if (d.chu && CFG.kieuChuDoan !== 'tat') {
       const kieu = CFG.kieuChuDoan || 'nhan', ra = clamp((kq.l - kq.loc) / 0.25, 0, 1);
       x.save();
       if (kieu === 'duoi') {   // lower-third như truyền hình: vạch màu nhấn mọc lên, chữ trượt ra từ sau vạch
@@ -1859,7 +1859,7 @@ const diemCV = e => { const r = CV.getBoundingClientRect(); return { x: (e.clien
 function capST() {
   const c = ST.chon; if (c && $('#suatay-mo')) $('#suatay-mo').open = true; $('#suatay').classList.toggle('on', !!c);
   $('#st-ten').textContent = c ? '✋ Đang chọn: ' + TEN_ST[c.k] : '✋ Sửa tay trên video';
-  $('#st-sua').disabled = !c || c.k === 'khung'; $('#st-nho').disabled = $('#st-to').disabled = $('#st-ve').disabled = !c;
+  $('#st-sua').disabled = !c || c.k === 'khung'; $('#st-xoa').disabled = !c || c.k !== 'chu'; $('#st-nho').disabled = $('#st-to').disabled = $('#st-ve').disabled = !c;
 }
 function vtGhi(c, o) { if (c.k === 'chu') c.d.vt = o; else CFG.vt = { ...(CFG.vt || {}), [c.k]: o }; }
 let stDang = false, stCho = false;
@@ -1905,6 +1905,9 @@ $('#st-ve').onclick = () => {
   else { const v = { ...(CFG.vt || {}) }; delete v[c.k]; CFG.vt = v; }
   luu(); veST(); bao('Đã đưa ' + TEN_ST[c.k].toLowerCase() + ' về chỗ cũ');
 };
+function datChuDoan(d, v) {   // đổi chữ 1 đoạn, nhớ luôn vào ô để dựng lại không hiện lại chữ cũ
+  d.chu = nfc(v || ''); if (d.oi != null && S.o[d.oi]) { S.o[d.oi].chu = d.chu; S.o[d.oi].sua = true; if (CFG.cheDoO) veO(); }
+}
 function suaChu() {
   const c = ST.chon; if (!c || c.k === 'khung') return;
   const hoi = (cu, nhan) => { const v = prompt(nhan, cu || ''); return v === null ? null : nfc(v.trim()); };
@@ -1915,10 +1918,11 @@ function suaChu() {
   else if (c.k === 'ket') {
     const a = hoi(CFG.ketTieuDe || 'Xong rồi nè ✨', 'Dòng chữ to ở màn kết:');
     if (a !== null) { CFG.ketTieuDe = a; $('#o-kettd').value = a; const b = hoi(CFG.ketChu, 'Dòng chữ nhỏ bên dưới:'); if (b !== null) { CFG.ketChu = b; $('#o-ketchu').value = b; } }
-  } else if (c.k === 'chu') { const v = hoi(c.d.chu, 'Chữ trên đoạn này (xoá hết = bỏ chữ):'); if (v !== null) { c.d.chu = v; veDoan(); if (!v) ST.chon = null; } }
+  } else if (c.k === 'chu') { const v = hoi(c.d.chu, 'Chữ trên đoạn này (xoá hết = bỏ chữ):'); if (v !== null) { datChuDoan(c.d, v); veDoan(); if (!v) ST.chon = null; } }
   luu(); capST(); veST();
 }
 $('#st-sua').onclick = suaChu;
+$('#st-xoa').onclick = () => { const c = ST.chon; if (!c || c.k !== 'chu') return; datChuDoan(c.d, ''); ST.chon = null; veDoan(); luu(); capST(); veST(); bao('Đã xoá chữ trên đoạn này — muốn có lại thì gõ ở ô của đoạn đó', 3500); };
 $('#st-them').onclick = () => {
   if (!S.doan.length) return bao('Bấm 🪄 Tự dựng trước đã');
   dungXem(); const kq = tim(Math.min(TG.t, tong() - 0.001));
@@ -2178,14 +2182,14 @@ function capTom() { const T = tong(); $('#tom').innerHTML = S.doan.length ? `Vid
 $('#ds-doan').onchange = e => {
   const f = e.target.dataset.f; if (!f) return; const i = +e.target.closest('.doan').dataset.i, d = S.doan[i];
   if (f === 'loiDoc') return;
-  if (f === 'chu') d.chu = nfc(e.target.value.trim());
+  if (f === 'chu') datChuDoan(d, e.target.value.trim());
   else if (f === 'giay') d.giay = clamp(+e.target.value || 2.5, 1, 8);
   else if (f === 'toc') d.toc = +e.target.value;
   else { const c = clipCua(d.cid), v = clamp(+e.target.value || 0, 0, c.dur); d[f] = v; if (d.b - d.a < 0.2) { if (f === 'a') d.a = Math.max(0, d.b - 0.2); else d.b = Math.min(c.dur, d.a + 0.2); } }
   if (f !== 'chu') S.ts = null;
   veDoan(); veKhung();
 };
-$('#ds-doan').addEventListener('input', e => { if (e.target.dataset.f === 'loiDoc') { S.doan[+e.target.closest('.doan').dataset.i].loiDoc = nfc(e.target.value); veLai(); return; } if (e.target.dataset.f === 'chu') { S.doan[+e.target.closest('.doan').dataset.i].chu = nfc(e.target.value.trim()); veLai(); } });
+$('#ds-doan').addEventListener('input', e => { if (e.target.dataset.f === 'loiDoc') { S.doan[+e.target.closest('.doan').dataset.i].loiDoc = nfc(e.target.value); veLai(); return; } if (e.target.dataset.f === 'chu') { const d = S.doan[+e.target.closest('.doan').dataset.i]; d.chu = nfc(e.target.value.trim()); if (d.oi != null && S.o[d.oi]) { S.o[d.oi].chu = d.chu; S.o[d.oi].sua = true; } veLai(); } });
 $('#ds-doan').addEventListener('change', e => { const t = e.target.closest('[data-dtf]'); if (t && t.files[0]) { const d = S.doan[+t.closest('.doan').dataset.i]; tiengTuFile(d, t.files[0], veDoan); t.value = ''; } });
 $('#ds-doan').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const i = +b.closest('.doan').dataset.i, d = S.doan[i];
