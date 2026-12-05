@@ -520,6 +520,8 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
 .vp-ketnoi p{color:var(--mo);font-size:13.5px}.vp-ketnoi input{flex:1;min-width:0}.vp-ketnoi small{display:block;margin-top:8px;color:var(--mo);font-size:12px}
 @media (max-width:520px){.vp-form{grid-template-columns:repeat(2,minmax(0,1fr))}.vp-canh-nut small{display:none}}
 
+.vp-kenh{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#5eead4;background:rgba(94,234,212,.12);border-radius:8px;padding:1px 7px}
+
 /*/VP_CSS*/
 
 /* đi tới + sáng lên + quay về */
@@ -535,12 +537,15 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
 .buoc-nav a.dang i{box-shadow:0 0 0 2px rgba(94,234,212,.7)}
 .buoc-nav a.o-day{background:linear-gradient(135deg,rgba(34,195,166,.32),rgba(14,165,233,.22))!important;box-shadow:0 0 0 1px rgba(94,234,212,.45) inset!important;color:#fff!important}
 .khoi.buoc,.khung,#kh-kq,#vung-o{scroll-margin-top:118px}
+
+.kenh-xuat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(94,234,212,.35);background:rgba(34,195,166,.07)}
+.kenh-xuat span{font-weight:800;font-size:14px}.kenh-xuat input{flex:1;min-width:150px}.kenh-xuat small{flex-basis:100%;color:var(--mo);font-size:12px}
 </style>
 </head>
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v7.3</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v7.4</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <button class="nut nho vp-mo" id="vp-mo" title="Văn phòng AI: đội Hoa – Nam – Vy soạn tập mới, xếp lịch, phân tích kênh">🏢<span class="cn"> Văn phòng AI</span></button><a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -629,7 +634,7 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
       <label class="o"><span>Tiêu đề 3 giây đầu (để người xem dừng lại) — để trống thì dùng tên tập</span><input type="text" id="o-tieude" maxlength="80" placeholder="VD: Dọn căn bếp bừa nhất từ trước tới giờ 😳"></label>
       <div class="goi" id="goi-td"></div>
       <div class="luoi2">
-        <label class="o"><span>Tên kênh (góc dưới, để trống thì không hiện)</span><input type="text" id="o-kenh" maxlength="30" placeholder="@kenhcuaanh"></label>
+        <label class="o"><span>Kênh TikTok của series này (mỗi series 1 kênh riêng được · hiện góc dưới video)</span><input type="text" id="o-kenh" maxlength="30" placeholder="@kenhcuaanh"></label>
         <label class="o"><span>Câu ở màn kết</span><input type="text" id="o-ketchu" maxlength="50"></label>
       </div>
       <label class="o"><span>Dòng chữ to ở màn kết</span><input type="text" id="o-kettd" maxlength="40" placeholder="Xong rồi nè"></label>
@@ -723,6 +728,7 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
     <section class="khoi buoc" id="b4">
       <div class="buoc-dau"><span class="so">4</span><h3>Xuất & đăng</h3><small>video MP4, caption, ảnh bìa</small></div>
       <div class="hang"><span style="font-size:14px">Chất lượng:</span><button class="chip" data-cl="1080">1080×1920 (nét)</button><button class="chip" data-cl="720">720×1280 (nhẹ)</button></div>
+      <label class="kenh-xuat"><span>📺 Đăng lên kênh</span><input type="text" id="o-kenh4" maxlength="30" placeholder="@kenh — mỗi series 1 kênh"><small id="kenh4-tt"></small></label>
       <div style="margin-top:12px"><button class="nut chinh lon" id="b-xuat">⬇ Xuất video MP4</button></div>
       <div class="hang" style="margin-top:8px"><button class="nut" id="b-cap">📝 Gợi ý caption + hashtag để đăng</button></div><div id="cap"></div>
       <div class="hang" style="margin-top:8px"><button class="nut" id="b-bia" disabled>🖼 Tải ảnh bìa tập này</button><small class="phu" style="margin:0">Ảnh bìa cùng kiểu cho cả series — đặt làm ảnh bìa khi đăng TikTok</small></div>
@@ -912,9 +918,10 @@ if (!nho.lay('ddv-locgoc2')) { Object.values(SR.ds).forEach(c => c.locGoc = fals
 if (!nho.lay('ddv-lap0')) { [...Object.values(SR.ds), CFG].forEach(c => { c.lap = false; if (c.ketTieuDe === 'Xong rồi nè ✨') c.ketTieuDe = 'Xong rồi nè'; }); nho.dat('ddv-lap0', '1'); }
 const luu = () => { nho.dat('ddv-cfg', JSON.stringify(CFG)); SR.ds[SR.dang] = { ...CFG }; nho.dat('ddv-series', JSON.stringify(SR)); if (typeof veSeries === 'function') veSeries(); };
 const tenSeries = c => nfc(c.series) || 'Series chưa đặt tên';
+const kenhDep = k => { k = nfc(k || '').trim(); return k ? (k[0] === '@' ? k : '@' + k) : ''; };
 function veSeries() {
   const o = $('#ds-series'); if (!o) return;
-  o.innerHTML = Object.entries(SR.ds).map(([id, c]) => `<button class="chip${id === SR.dang ? ' on' : ''}" data-sid="${id}">${esc(tenSeries(c))} <small style="opacity:.7">· tập ${c.tap || 1}</small></button>`).join('');
+  o.innerHTML = Object.entries(SR.ds).map(([id, c]) => `<button class="chip${id === SR.dang ? ' on' : ''}" data-sid="${id}">${esc(tenSeries(c))} <small style="opacity:.7">· tập ${c.tap || 1}${c.kenh ? ' · ' + esc(kenhDep(c.kenh)) : ' · chưa có kênh'}</small></button>`).join('');
 }
 function chuyenSeries(id) {
   if (!SR.ds[id] || S.ban) return;
@@ -2711,7 +2718,7 @@ async function xuat() {
     tt.textContent = `Xong trong ${Math.round((performance.now() - t0) / 1000)} giây · ${(blob.size / 1048576).toFixed(1)} MB · ${T.toFixed(1)} giây · ${W}×${H}${ac ? '' : ' · (máy không mã hoá được tiếng — video không có tiếng)'}`;
     const tepRa = new File([blob], ten, { type: 'video/mp4' }); let coChiaSe = false; try { coChiaSe = !!(navigator.canShare && navigator.canShare({ files: [tepRa] })); } catch (e) {}
     $('#kq').innerHTML = `<video src="${url}" controls playsinline></video>
-      ${coChiaSe ? `<button class="nut chinh lon" id="b-chiase" style="margin-top:10px">📤 Lưu vào Ảnh / Đăng TikTok</button><small class="phu" style="display:block;margin-top:6px">Bấm → chọn <b>Lưu video</b> (vào app Ảnh) hoặc <b>TikTok</b>. Caption đã tự chép sẵn — vào TikTok chỉ cần dán vào ô mô tả.</small>` : ''}
+      ${coChiaSe ? `<button class="nut chinh lon" id="b-chiase" style="margin-top:10px">📤 Lưu vào Ảnh / Đăng TikTok</button><small class="phu" style="display:block;margin-top:6px">${CFG.kenh ? `📺 Đăng lên kênh <b>${esc(kenhDep(CFG.kenh))}</b> — trong TikTok nhớ chuyển đúng tài khoản (Hồ sơ → bấm tên ở trên cùng). ` : ''}Bấm → chọn <b>Lưu video</b> (vào app Ảnh) hoặc <b>TikTok</b>. Caption đã tự chép sẵn — vào TikTok chỉ cần dán vào ô mô tả.</small>` : ''}
       <div class="hang" style="margin-top:10px"><a class="nut${coChiaSe ? '' : ' chinh'}" href="${url}" download="${ten}">⬇ Tải video về máy</a><button class="nut" id="b-taptoi">➡ Chuyển sang tập ${(+CFG.tap || 1) + 1}</button></div>${coChiaSe ? '' : '<small class="phu">Điện thoại: bấm tải, hoặc mở video rồi giữ tay để lưu</small>'}`;
     if (coChiaSe) $('#b-chiase').onclick = () => {   // gọi chép + chia sẻ ngay trong lần chạm (Safari đòi vậy)
       let cap = ''; try { cap = (goiYCaption() || [])[0] || ''; } catch (e) {}
@@ -2778,11 +2785,16 @@ $('#bo-goi-y').onclick = e => {
 };
 $('#o-chuyen').innerHTML = Object.entries(CHUYEN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 const hop = (id, k) => { const e = $(id); e.onchange = () => { CFG[k] = e.checked; luu(); if (/ramp/.test(k)) veDoan(); veLai(); }; };
-const chu = (id, k) => { const e = $(id); e.oninput = () => { CFG[k] = k === 'tap' ? Math.max(1, +e.value || 1) : nfc(e.value.trim()); luu(); veLai(); }; };
+const chu = (id, k) => { const e = $(id); e.oninput = () => { CFG[k] = k === 'tap' ? Math.max(1, +e.value || 1) : nfc(e.value.trim()); luu(); veLai(); if (k === 'kenh') veKenh4(); }; };
+function veKenh4() {   // ô kênh ở bước Xuất: luôn là kênh của series đang làm
+  const e = $('#o-kenh4'); if (!e) return; if (document.activeElement !== e) e.value = CFG.kenh || '';
+  const t = $('#kenh4-tt'); if (t) t.textContent = CFG.kenh ? `Series “${tenSeries(CFG)}” → ${kenhDep(CFG.kenh)}` : `Series “${tenSeries(CFG)}” chưa có kênh — gõ tên kênh để không đăng nhầm`;
+}
 const keo = (id, k, so) => { const e = $(id); e.oninput = () => { CFG[k] = +e.value; $(so).textContent = CFG[k] + '%'; luu(); }; };
 const sel = (id, k) => { const e = $(id); e.onchange = () => { CFG[k] = e.value; luu(); veLai(); }; };
 [['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-vien2', 'vien2'], ['#o-cansang', 'canSang'], ['#o-nhip', 'theoNhip'], ['#o-phude', 'phuDe'], ['#o-antoan', 'anToan'], ['#o-hienvung', 'hienVung'], ['#o-locgoc', 'locGoc'], ['#o-ketbat', 'ketBat'], ['#o-annhan', 'anNhan']].forEach(a => hop(...a));
 [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu'], ['#o-kettd', 'ketTieuDe'], ['#o-thoithat', 'thoiThat']].forEach(a => chu(...a));
+$('#o-kenh4').oninput = e => { CFG.kenh = nfc(e.target.value.trim()); $('#o-kenh').value = CFG.kenh; luu(); veLai(); veKenh4(); };
 [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so'], ['#o-amgiong', 'amGiong', '#am-giong-so']].forEach(a => keo(...a));
 sel('#o-chuyen', 'chuyen'); sel('#o-ts', 'ts');
 $('#o-kieudoan').innerHTML = Object.entries(KIEU_DOAN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
@@ -2824,7 +2836,7 @@ $('#ds-series').onclick = e => { const b = e.target.closest('[data-sid]'); if (b
 $('#b-series-moi').onclick = () => {
   const ten = nfc($('#o-series-moi').value.trim()); if (!ten) { $('#o-series-moi').focus(); return bao('Gõ tên series mới vào ô bên cạnh'); }
   const id = 's' + Date.now().toString(36);
-  SR.ds[id] = { ...CFG, series: ten, tap: 1, tenTap: '', tieuDe: '', hookChu: '', daDung: [] };   // giữ phong cách đang dùng, bắt đầu lại từ tập 1
+  SR.ds[id] = { ...CFG, series: ten, tap: 1, tenTap: '', tieuDe: '', hookChu: '', daDung: [], kenh: '' };   // giữ phong cách đang dùng, bắt đầu lại từ tập 1
   $('#o-series-moi').value = ''; chuyenSeries(id);
 };
 let henXoa = 0;
@@ -2849,6 +2861,7 @@ $('#mau-nhanh').onclick = e => { const b = e.target.closest('[data-m]'); if (!b)
 function napO() {   // đổ cài đặt lên giao diện
   vePhong(); veMau(); veSeries();
   [['#o-modau', 'moDau'], ['#o-ket', 'ket'], ['#o-bo', 'bo'], ['#o-badge', 'badge'], ['#o-goc', 'goc'], ['#o-ramp', 'ramp'], ['#o-kb', 'kb'], ['#o-lap', 'lap'], ['#o-thanh', 'thanh'], ['#o-vig', 'vig'], ['#o-hat', 'hat'], ['#o-vien2', 'vien2'], ['#o-cansang', 'canSang'], ['#o-nhip', 'theoNhip'], ['#o-phude', 'phuDe'], ['#o-antoan', 'anToan'], ['#o-hienvung', 'hienVung'], ['#o-locgoc', 'locGoc'], ['#o-ketbat', 'ketBat'], ['#o-annhan', 'anNhan']].forEach(([id, k]) => $(id).checked = !!CFG[k]);
+  try { veKenh4(); } catch (e) {}
   [['#o-tieude', 'tieuDe'], ['#o-kenh', 'kenh'], ['#o-series', 'series'], ['#o-tap', 'tap'], ['#o-tentap', 'tenTap'], ['#o-ketchu', 'ketChu'], ['#o-kettd', 'ketTieuDe'], ['#o-thoithat', 'thoiThat']].forEach(([id, k]) => $(id).value = CFG[k] ?? ''); $('#o-thoithat-o').hidden = CFG.hook !== 'dongho';
   [['#o-amnhac', 'amNhac', '#am-nhac-so'], ['#o-amgoc', 'amGoc', '#am-goc-so'], ['#o-amhu', 'amHu', '#am-hu-so'], ['#o-amgiong', 'amGiong', '#am-giong-so']].forEach(([id, k, so]) => { $(id).value = CFG[k]; $(so).textContent = CFG[k] + '%'; });
   $('#o-chuyen').value = CFG.chuyen; $('#o-kieudoan').value = CFG.kieuChuDoan || 'nhan'; $('#o-ts').value = CFG.ts; $('#o-hook').value = CFG.hook; $('#o-kieuchu').value = CFG.kieuChu || 'dau'; $('#o-khunghook').value = CFG.khungHook || 'mac'; $('#o-tienggo').value = CFG.tiengGo || 'may'; $('#o-locon').value = CFG.locOn || 'vua'; $('#o-hookchu').value = CFG.hookChu || ''; veKhoHook();
@@ -3144,9 +3157,9 @@ function batDauKH() {
   const k = KE_HOACH[KH.chuDe]; if (!k) return;
   if (CFG.chuDe && CFG.chuDe !== 'chung' && CFG.chuDe !== k.chuDe && CFG.series) {   // đổi sang chủ đề khác → dùng series riêng của chủ đề đó (không lẫn tên / số tập)
     let id = Object.keys(SR.ds).find(i => SR.ds[i].chuDe === k.chuDe || SR.ds[i].series === k.series);
-    if (!id) { id = 's' + Date.now().toString(36); SR.ds[id] = { ...CFG, series: k.series, tap: 1, tenTap: '', tieuDe: '', hookChu: '', daDung: [], chuDe: k.chuDe }; }
+    if (!id) { id = 's' + Date.now().toString(36); SR.ds[id] = { ...CFG, series: k.series, tap: 1, tenTap: '', tieuDe: '', hookChu: '', daDung: [], chuDe: k.chuDe, kenh: '' }; DI.kenhMoi = 1; }
     const giu = { chuDe: KH.chuDe, noi: KH.noi, dip: KH.dip, chonTen: KH.chonTen, chonHook: KH.chonHook };
-    chuyenSeries(id); KH = lenKeHoach(giu.chuDe, giu.noi, giu.dip); KH.chonTen = Math.min(giu.chonTen || 0, KH.ten.length - 1); KH.chonHook = Math.min(giu.chonHook || 0, KH.hook.length - 1);
+    chuyenSeries(id); if (DI.kenhMoi) { DI.kenhMoi = 0; setTimeout(() => bao('📺 Series mới “' + k.series + '” — nhớ gõ kênh TikTok riêng cho series này ở bước ④ Xuất', 6000), 1500); } KH = lenKeHoach(giu.chuDe, giu.noi, giu.dip); KH.chonTen = Math.min(giu.chonTen || 0, KH.ten.length - 1); KH.chonHook = Math.min(giu.chonHook || 0, KH.hook.length - 1);
   }
   const nut = document.querySelector(`[data-bo="${k.bo}"]`); if (nut) nut.click();   // áp bộ gợi ý hợp chủ đề (phong cách, hook, nhạc, bộ đếm…)
   CFG.cheDoO = true; CFG.kichBan = k.kb; CFG.tenTap = KH.ten[KH.chonTen] || ''; CFG.tieuDe = ''; CFG.hookChu = KH.hook[KH.chonHook] || ''; if (KH.manKet) CFG.ketTieuDe = KH.manKet;
@@ -3283,7 +3296,7 @@ window.addEventListener('scroll', () => { clearTimeout(henDay); henDay = setTime
 function viecTiep() {
   const tap = +CFG.tap || 1;
   if (S.ban) return { k: 'ban', ic: '⏳', t: 'App đang làm…', s: 'Đợi chút nhé — xong là báo ngay', nut: [] };
-  if (window.__kq) return { k: 'xong', ic: '🎉', t: 'Video xuất xong rồi!', s: 'Lưu vào Ảnh hoặc đăng TikTok — caption đã có sẵn ở bước 4', nut: [['📤 Lưu / Đăng', 'chiase', 1], ['➡ Làm tập ' + (tap + 1), 'taptoi']] };
+  if (window.__kq) return { k: 'xong', ic: '🎉', t: 'Video xuất xong rồi!', s: CFG.kenh ? 'Đăng lên kênh ' + kenhDep(CFG.kenh) + ' — caption đã có sẵn ở bước 4' : 'Lưu vào Ảnh hoặc đăng TikTok — caption đã có sẵn ở bước 4', nut: [['📤 Lưu / Đăng', 'chiase', 1], ['➡ Làm tập ' + (tap + 1), 'taptoi']] };
   if (S.doan.length) {
     const i = CFG.cheDoO ? S.o.findIndex(o => !o.cid) : -1;
     if (i >= 0) return { k: 'thieu' + i, ic: '🎬', t: `Còn thiếu ô ${i + 1}: ${S.o[i].ten}`, s: 'Video đã dựng tạm — quay thêm cho đủ, hoặc xuất luôn', nut: [['📹 Quay ô ' + (i + 1), 'quay:' + i, 1], ['⬇ Xuất luôn', 'xuat']] };
@@ -3439,7 +3452,7 @@ async function vpGuiTT(ep) {
     const nd = { luc: new Date().toISOString(), series: CFG.series || '', tap: +CFG.tap || 1, tenTap: tieuDe(), boGoiY: CFG.boGoiY || '', kenh: CFG.kenh || '',
       keHoach: KH ? { chuDe: KH.chuDe, dip: KH.dip, dang: KH.bat ? 'đang quay' : 'chưa bắt đầu', ten: dienTap(KH.ten[KH.chonTen] || ''), hook: dienTap(KH.hook[KH.chonHook] || '') } : null,
       hookDaDung: (CFG.daDung || []).slice(-40), cauHookCuaAnh: hookRieng().slice(-20), dipSapToi: dipSapToi(), conTet: conTet(),
-      cacSeries: Object.values(SR.ds || {}).map(c => ({ series: c.series || '', tap: +c.tap || 1, chuDe: c.chuDe || '', boGoiY: c.boGoiY || '' })) };
+      cacSeries: Object.values(SR.ds || {}).map(c => ({ series: c.series || '', tap: +c.tap || 1, chuDe: c.chuDe || '', boGoiY: c.boGoiY || '', kenh: c.kenh || '' })) };
     await vpPost({ a: 'ttapp', nd }); nho.dat('ddv-vp-tt', String(Date.now()));
   } catch (e) {}
 }
@@ -3469,7 +3482,7 @@ function vpKb() {
   const ds = VP.ds.filter(x => x.loai === 'kb' && x.tt !== 'cu').sort((a, b) => (a.tt === 'cho' ? 0 : 1) - (b.tt === 'cho' ? 0 : 1) || vpMoi(a, b));
   if (!ds.length) return vpRong('✍️', 'Hoa chưa soạn ý tưởng tập nào. Mỗi sáng Hoa soạn tập tiếp theo cho từng series theo dịp sắp tới — bấm “Dùng làm kế hoạch quay” là có ngay 6 cảnh, câu hook, câu nói.');
   return ds.map(x => { const n = vpNd(x), cd = KE_HOACH[n.chuDe] || {};
-    return `<div class="vp-the vp-kb${x.tt !== 'cho' ? ' xong' : ''}" id="vpkb-${x.id}"><div class="vp-dau"><b>${CD_IC[n.chuDe] || '🎬'} ${esc(dienTap(n.ten || x.tieu))}</b><small>${esc(cd.ten || '')}${n.dip && DIP[n.dip] ? ' · ' + DIP[n.dip].ten : ''} · ${vpGio(x.tg)}${x.tt === 'xong' ? ' · ✓ đã dùng' : x.tt === 'bo' ? ' · đã bỏ' : ''}</small></div>
+    return `<div class="vp-the vp-kb${x.tt !== 'cho' ? ' xong' : ''}" id="vpkb-${x.id}"><div class="vp-dau"><b>${CD_IC[n.chuDe] || '🎬'} ${esc(dienTap(n.ten || x.tieu))}</b><small>${esc(cd.ten || '')}${n.kenh ? ' · 📺 ' + esc(kenhDep(n.kenh)) : ''}${n.dip && DIP[n.dip] ? ' · ' + DIP[n.dip].ten : ''} · ${vpGio(x.tg)}${x.tt === 'xong' ? ' · ✓ đã dùng' : x.tt === 'bo' ? ' · đã bỏ' : ''}</small></div>
       ${n.vi ? `<p class="vp-vi">💡 ${esc(n.vi)}</p>` : ''}
       <div class="vp-hook">${(n.hook || []).map((t, i) => `<span class="chip${i ? '' : ' on'}">${esc(dienSo(dienTap(t), n.dip))}</span>`).join('')}</div>
       <details><summary>🎬 6 cảnh quay & câu nói</summary><ol class="vp-canh">${(n.canh || []).map(c => `<li><b>${esc(c.ten || '')}</b> ${esc(c.huong || '')}<br><i>🎙 “${esc(c.loi || '')}”</i>${c.chu ? `<br><small>Chữ trên video: ${esc(c.chu)}</small>` : ''}</li>`).join('')}</ol>${n.manKet ? `<p><small>Màn kết: ${esc(n.manKet)}</small></p>` : ''}</details>
@@ -3480,7 +3493,7 @@ function vpLich() {
   const hn = vpNgay(), ds = VP.ds.filter(x => x.loai === 'lich' && x.tt !== 'cu').sort((a, b) => String(vpNd(a).ngay + (vpNd(a).gio || '')).localeCompare(String(vpNd(b).ngay + (vpNd(b).gio || ''))));
   if (!ds.length) return vpRong('📅', 'Nam chưa xếp lịch. Lịch gồm ngày quay, ngày đăng, giờ đăng đẹp và nhắc chuẩn bị theo dịp sắp tới.');
   return `<div class="vp-lich">${ds.map(x => { const n = vpNd(x), qua = (n.ngay || '') < hn, hom = n.ngay === hn;
-    return `<div class="vp-lich-dong${hom ? ' hom' : ''}${qua ? ' qua' : ''}${x.tt === 'xong' ? ' xong' : ''}"><div class="vp-ngay"><b>${String(n.ngay || '').slice(8, 10)}/${String(n.ngay || '').slice(5, 7)}</b><small>${hom ? 'Hôm nay' : esc(n.thu || '')}${n.gio ? ' · ' + esc(n.gio) : ''}</small></div><div class="vp-lich-nd"><b>${esc(n.viec || x.tieu)}</b>${n.ghiChu ? `<small>${esc(n.ghiChu)}</small>` : ''}</div>${x.tt === 'cho' ? `<button class="nut nho" data-vp-xong="${x.id}">✓</button>` : '<span class="vp-ok">✓</span>'}</div>`; }).join('')}</div>`;
+    return `<div class="vp-lich-dong${hom ? ' hom' : ''}${qua ? ' qua' : ''}${x.tt === 'xong' ? ' xong' : ''}"><div class="vp-ngay"><b>${String(n.ngay || '').slice(8, 10)}/${String(n.ngay || '').slice(5, 7)}</b><small>${hom ? 'Hôm nay' : esc(n.thu || '')}${n.gio ? ' · ' + esc(n.gio) : ''}</small></div><div class="vp-lich-nd"><b>${esc(n.viec || x.tieu)}</b>${n.kenh ? `<span class="vp-kenh">📺 ${esc(kenhDep(n.kenh))}</span>` : ''}${n.ghiChu ? `<small>${esc(n.ghiChu)}</small>` : ''}</div>${x.tt === 'cho' ? `<button class="nut nho" data-vp-xong="${x.id}">✓</button>` : '<span class="vp-ok">✓</span>'}</div>`; }).join('')}</div>`;
 }
 function vpSo() {
   const pt = VP.ds.filter(x => x.loai === 'pt').sort(vpMoi)[0], so = VP.ds.filter(x => x.loai === 'so').sort((a, b) => String(vpNd(b).ngay).localeCompare(String(vpNd(a).ngay))), kenh = (CFG.kenh || '').replace(/^@/, '');
@@ -3551,7 +3564,7 @@ $('#vp-trang').addEventListener('click', async e => {
   if (b.id === 'vs-luu') {
     const g = id => $(id).value.trim(), so = id => g(id) === '' ? '' : Math.max(0, +g(id) || 0);
     if (g('#vs-view') === '') return bao('Nhập ít nhất lượt xem');
-    const nd = { ngay: g('#vs-ngay'), ten: g('#vs-ten'), hook: g('#vs-hook'), view: so('#vs-view'), like: so('#vs-like'), binhLuan: so('#vs-bl'), share: so('#vs-share'), follow: so('#vs-fl'), xemHet: so('#vs-het'), link: g('#vs-link'), series: CFG.series || '', tap: +CFG.tap || 1 };
+    const nd = { ngay: g('#vs-ngay'), ten: g('#vs-ten'), hook: g('#vs-hook'), view: so('#vs-view'), like: so('#vs-like'), binhLuan: so('#vs-bl'), share: so('#vs-share'), follow: so('#vs-fl'), xemHet: so('#vs-het'), link: g('#vs-link'), series: CFG.series || '', tap: +CFG.tap || 1, kenh: CFG.kenh || '' };
     b.disabled = true; try { await vpPost({ a: 'so', tieu: nd.ten || 'Video ' + nd.ngay, nd }); bao('📈 Đã lưu — Vy sẽ phân tích ở lượt sau', 3000); await vpTai(true); } catch (x) { bao('Chưa lưu được', 3000); } b.disabled = false; return;
   }
   if (d.vpHop !== undefined) { if (!VG.batHop || !VG.batHop()) bao('Văn phòng đang ngoài giờ, chưa có ai để họp.'); return; }

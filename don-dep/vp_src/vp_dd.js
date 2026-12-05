@@ -44,7 +44,7 @@ async function vpGuiTT(ep) {
     const nd = { luc: new Date().toISOString(), series: CFG.series || '', tap: +CFG.tap || 1, tenTap: tieuDe(), boGoiY: CFG.boGoiY || '', kenh: CFG.kenh || '',
       keHoach: KH ? { chuDe: KH.chuDe, dip: KH.dip, dang: KH.bat ? 'đang quay' : 'chưa bắt đầu', ten: dienTap(KH.ten[KH.chonTen] || ''), hook: dienTap(KH.hook[KH.chonHook] || '') } : null,
       hookDaDung: (CFG.daDung || []).slice(-40), cauHookCuaAnh: hookRieng().slice(-20), dipSapToi: dipSapToi(), conTet: conTet(),
-      cacSeries: Object.values(SR.ds || {}).map(c => ({ series: c.series || '', tap: +c.tap || 1, chuDe: c.chuDe || '', boGoiY: c.boGoiY || '' })) };
+      cacSeries: Object.values(SR.ds || {}).map(c => ({ series: c.series || '', tap: +c.tap || 1, chuDe: c.chuDe || '', boGoiY: c.boGoiY || '', kenh: c.kenh || '' })) };
     await vpPost({ a: 'ttapp', nd }); nho.dat('ddv-vp-tt', String(Date.now()));
   } catch (e) {}
 }
@@ -74,7 +74,7 @@ function vpKb() {
   const ds = VP.ds.filter(x => x.loai === 'kb' && x.tt !== 'cu').sort((a, b) => (a.tt === 'cho' ? 0 : 1) - (b.tt === 'cho' ? 0 : 1) || vpMoi(a, b));
   if (!ds.length) return vpRong('✍️', 'Hoa chưa soạn ý tưởng tập nào. Mỗi sáng Hoa soạn tập tiếp theo cho từng series theo dịp sắp tới — bấm “Dùng làm kế hoạch quay” là có ngay 6 cảnh, câu hook, câu nói.');
   return ds.map(x => { const n = vpNd(x), cd = KE_HOACH[n.chuDe] || {};
-    return `<div class="vp-the vp-kb${x.tt !== 'cho' ? ' xong' : ''}" id="vpkb-${x.id}"><div class="vp-dau"><b>${CD_IC[n.chuDe] || '🎬'} ${esc(dienTap(n.ten || x.tieu))}</b><small>${esc(cd.ten || '')}${n.dip && DIP[n.dip] ? ' · ' + DIP[n.dip].ten : ''} · ${vpGio(x.tg)}${x.tt === 'xong' ? ' · ✓ đã dùng' : x.tt === 'bo' ? ' · đã bỏ' : ''}</small></div>
+    return `<div class="vp-the vp-kb${x.tt !== 'cho' ? ' xong' : ''}" id="vpkb-${x.id}"><div class="vp-dau"><b>${CD_IC[n.chuDe] || '🎬'} ${esc(dienTap(n.ten || x.tieu))}</b><small>${esc(cd.ten || '')}${n.kenh ? ' · 📺 ' + esc(kenhDep(n.kenh)) : ''}${n.dip && DIP[n.dip] ? ' · ' + DIP[n.dip].ten : ''} · ${vpGio(x.tg)}${x.tt === 'xong' ? ' · ✓ đã dùng' : x.tt === 'bo' ? ' · đã bỏ' : ''}</small></div>
       ${n.vi ? `<p class="vp-vi">💡 ${esc(n.vi)}</p>` : ''}
       <div class="vp-hook">${(n.hook || []).map((t, i) => `<span class="chip${i ? '' : ' on'}">${esc(dienSo(dienTap(t), n.dip))}</span>`).join('')}</div>
       <details><summary>🎬 6 cảnh quay & câu nói</summary><ol class="vp-canh">${(n.canh || []).map(c => `<li><b>${esc(c.ten || '')}</b> ${esc(c.huong || '')}<br><i>🎙 “${esc(c.loi || '')}”</i>${c.chu ? `<br><small>Chữ trên video: ${esc(c.chu)}</small>` : ''}</li>`).join('')}</ol>${n.manKet ? `<p><small>Màn kết: ${esc(n.manKet)}</small></p>` : ''}</details>
@@ -85,7 +85,7 @@ function vpLich() {
   const hn = vpNgay(), ds = VP.ds.filter(x => x.loai === 'lich' && x.tt !== 'cu').sort((a, b) => String(vpNd(a).ngay + (vpNd(a).gio || '')).localeCompare(String(vpNd(b).ngay + (vpNd(b).gio || ''))));
   if (!ds.length) return vpRong('📅', 'Nam chưa xếp lịch. Lịch gồm ngày quay, ngày đăng, giờ đăng đẹp và nhắc chuẩn bị theo dịp sắp tới.');
   return `<div class="vp-lich">${ds.map(x => { const n = vpNd(x), qua = (n.ngay || '') < hn, hom = n.ngay === hn;
-    return `<div class="vp-lich-dong${hom ? ' hom' : ''}${qua ? ' qua' : ''}${x.tt === 'xong' ? ' xong' : ''}"><div class="vp-ngay"><b>${String(n.ngay || '').slice(8, 10)}/${String(n.ngay || '').slice(5, 7)}</b><small>${hom ? 'Hôm nay' : esc(n.thu || '')}${n.gio ? ' · ' + esc(n.gio) : ''}</small></div><div class="vp-lich-nd"><b>${esc(n.viec || x.tieu)}</b>${n.ghiChu ? `<small>${esc(n.ghiChu)}</small>` : ''}</div>${x.tt === 'cho' ? `<button class="nut nho" data-vp-xong="${x.id}">✓</button>` : '<span class="vp-ok">✓</span>'}</div>`; }).join('')}</div>`;
+    return `<div class="vp-lich-dong${hom ? ' hom' : ''}${qua ? ' qua' : ''}${x.tt === 'xong' ? ' xong' : ''}"><div class="vp-ngay"><b>${String(n.ngay || '').slice(8, 10)}/${String(n.ngay || '').slice(5, 7)}</b><small>${hom ? 'Hôm nay' : esc(n.thu || '')}${n.gio ? ' · ' + esc(n.gio) : ''}</small></div><div class="vp-lich-nd"><b>${esc(n.viec || x.tieu)}</b>${n.kenh ? `<span class="vp-kenh">📺 ${esc(kenhDep(n.kenh))}</span>` : ''}${n.ghiChu ? `<small>${esc(n.ghiChu)}</small>` : ''}</div>${x.tt === 'cho' ? `<button class="nut nho" data-vp-xong="${x.id}">✓</button>` : '<span class="vp-ok">✓</span>'}</div>`; }).join('')}</div>`;
 }
 function vpSo() {
   const pt = VP.ds.filter(x => x.loai === 'pt').sort(vpMoi)[0], so = VP.ds.filter(x => x.loai === 'so').sort((a, b) => String(vpNd(b).ngay).localeCompare(String(vpNd(a).ngay))), kenh = (CFG.kenh || '').replace(/^@/, '');
@@ -156,7 +156,7 @@ $('#vp-trang').addEventListener('click', async e => {
   if (b.id === 'vs-luu') {
     const g = id => $(id).value.trim(), so = id => g(id) === '' ? '' : Math.max(0, +g(id) || 0);
     if (g('#vs-view') === '') return bao('Nhập ít nhất lượt xem');
-    const nd = { ngay: g('#vs-ngay'), ten: g('#vs-ten'), hook: g('#vs-hook'), view: so('#vs-view'), like: so('#vs-like'), binhLuan: so('#vs-bl'), share: so('#vs-share'), follow: so('#vs-fl'), xemHet: so('#vs-het'), link: g('#vs-link'), series: CFG.series || '', tap: +CFG.tap || 1 };
+    const nd = { ngay: g('#vs-ngay'), ten: g('#vs-ten'), hook: g('#vs-hook'), view: so('#vs-view'), like: so('#vs-like'), binhLuan: so('#vs-bl'), share: so('#vs-share'), follow: so('#vs-fl'), xemHet: so('#vs-het'), link: g('#vs-link'), series: CFG.series || '', tap: +CFG.tap || 1, kenh: CFG.kenh || '' };
     b.disabled = true; try { await vpPost({ a: 'so', tieu: nd.ten || 'Video ' + nd.ngay, nd }); bao('📈 Đã lưu — Vy sẽ phân tích ở lượt sau', 3000); await vpTai(true); } catch (x) { bao('Chưa lưu được', 3000); } b.disabled = false; return;
   }
   if (d.vpHop !== undefined) { if (!VG.batHop || !VG.batHop()) bao('Văn phòng đang ngoài giờ, chưa có ai để họp.'); return; }
