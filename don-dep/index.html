@@ -541,12 +541,17 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
 
 .kenh-xuat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(94,234,212,.35);background:rgba(34,195,166,.07)}
 .kenh-xuat span{font-weight:800;font-size:14px}.kenh-xuat input{flex:1;min-width:150px}.kenh-xuat small{flex-basis:100%;color:var(--mo);font-size:12px}
+
+.ai-giong{margin-top:10px;padding:12px;border-radius:14px;border:1px solid rgba(167,139,250,.45);background:linear-gradient(160deg,rgba(167,139,250,.12),rgba(14,165,233,.05))}
+.ai-giong>b{display:block;font-size:14.5px}.ai-giong>small{display:block;color:var(--mo);font-size:12.5px;line-height:1.45;margin-top:3px}
+.nut-ai{border-color:rgba(167,139,250,.55)!important;color:#ddd6fe!important}
+@media (max-width:520px){.o-the .hang[data-oi]{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div id="giu-video" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:-1"></div>
 <header class="top">
-  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v7.6</small></div></div>
+  <div class="logo"><i>🧹</i><div>Edit Dọn Dẹp <small>v7.7</small></div></div>
   <nav class="buoc-nav" id="buoc-nav"><a href="#b1" data-b="1"><i>1</i>Kế hoạch</a><a href="#b2" data-b="2"><i>2</i>Quay & thả</a><a href="#b3" data-b="3"><i>3</i>Chỉnh</a><a href="#b4" data-b="4"><i>4</i>Xuất</a></nav>
   <button class="nut nho vp-mo" id="vp-mo" title="Văn phòng AI: đội Hoa – Nam – Vy soạn tập mới, xếp lịch, phân tích kênh">🏢<span class="cn"> Văn phòng AI</span></button><a class="nut nho ve" href="../" title="Về app Xưởng Video Affiliate">↩ Xưởng</a>
 </header>
@@ -709,6 +714,14 @@ ol.vp-canh li{margin-bottom:8px}ol.vp-canh i{color:#c4b5fd;font-style:normal}
       <label class="c"><input type="checkbox" id="o-goc"> Giữ tiếng gốc ở đoạn tốc độ thường (tiếng lau, chà… nghe “đã tai”)</label>
       <label class="o"><span>Âm lượng tiếng gốc: <b id="am-goc-so"></b></span><input type="range" id="o-amgoc" min="0" max="100"></label>
       <label class="o"><span>🎙 Âm lượng lồng tiếng (nhạc tự nhỏ lại khi anh nói): <b id="am-giong-so"></b></span><input type="range" id="o-amgiong" min="0" max="150"></label>
+      <div class="ai-giong" id="ai-giong">
+        <b>🤖 Giọng đọc AI (ElevenLabs) — giọng Adam</b>
+        <small>Gõ lời ở ô của từng đoạn rồi bấm <b>🤖 Adam</b> là có lồng tiếng + phụ đề. Cần tài khoản ElevenLabs của anh (elevenlabs.io → Profile → API Keys). Khoá chỉ lưu trên máy này, không gửi đi đâu ngoài ElevenLabs.</small>
+        <label class="o"><span>Khoá API ElevenLabs</span><input type="password" id="el-khoa" autocomplete="off" placeholder="sk_… (dán 1 lần là nhớ)"></label>
+        <div class="luoi2"><label class="o"><span>Giọng</span><select id="el-giong"><option value="pNInz6obpgDQGcFmaJgB">Adam — nam trầm (hay dùng trên TikTok)</option><option value="khac">Giọng khác (dán mã giọng)…</option></select></label>
+        <label class="o" id="el-ma-o" hidden><span>Mã giọng (voice ID)</span><input type="text" id="el-ma" placeholder="VD: pNInz6obpgDQGcFmaJgB"></label></div>
+        <div class="hang" style="margin-top:8px"><button class="nut nho" id="el-thu">▶ Nghe thử giọng</button><small id="el-tt" class="nhan-nho"></small></div>
+      </div>
       <label class="o"><span>🎛 Lọc tạp âm (gió, xe, quạt, tiếng xì nền) — app tự học tiếng ồn ở chỗ im lặng rồi trừ đi</span><select id="o-locon"><option value="tat">Tắt</option><option value="nhe">Nhẹ — giữ giọng tự nhiên nhất</option><option value="vua">Vừa — khuyên dùng</option><option value="manh">Mạnh — chỗ rất ồn (giọng có thể hơi khác)</option></select></label>
       <label class="c"><input type="checkbox" id="o-locgoc"> Lọc ồn cả tiếng gốc ở <b>mọi</b> đoạn (mặc định tắt — chỉ lọc lồng tiếng, giữ nguyên tiếng chổi quét, lau chùi)</label>
       <p class="goi-y-nho" style="margin-top:6px">💡 Muốn lọc / tắt tiếng gốc <b>riêng từng đoạn</b>: chạm đoạn đó trên 🎞 dòng thời gian → chọn <b>Tiếng gốc: Giữ nguyên / Lọc ồn / Tắt</b>. Chỉ đoạn chạy tốc độ thường mới có tiếng gốc.</p>
@@ -1214,6 +1227,7 @@ function tuSoanKH(kb) {   // chọn kịch bản ô → app tự soạn luôn k�
 $('#kb-chon').onclick = e => { const b = e.target.closest('[data-kb]'); if (!b) return; CFG.kichBan = b.dataset.kb; luu(); const moi = tuSoanKH(b.dataset.kb); napKB(); veO(); veKH(); if (S.o.some(o => o.cid)) dungTheoO(); if (moi) bao('Đã tự soạn kịch bản quay cho 6 ô — xem / in ở mục 📋 Hôm nay quay gì?', 4000); };
 $('#ds-o').addEventListener('click', e => {
   const r = e.target.closest('[data-oi]'); if (!r) return; const i = +r.dataset.oi, o = S.o[i], sau = () => { veO(); dongBoTieng(); veTL(); };
+  if (e.target.closest('[data-oai]')) return docAI(o, sau);
   if (e.target.closest('[data-othu]')) batThu(o, sau); else if (e.target.closest('[data-onloc]')) ngheLoc(o); else if (e.target.closest('[data-onghe]')) ngheTieng(o); else if (e.target.closest('[data-oxt]')) { datTieng(o, null); sau(); }
 });
 $('#ds-o').addEventListener('change', e => { const t = e.target.closest('[data-otf]'); if (t && t.files[0]) { const i = +t.closest('[data-oi]').dataset.oi; tiengTuFile(S.o[i], t.files[0], () => { veO(); dongBoTieng(); veTL(); }); t.value = ''; } });
@@ -2197,6 +2211,7 @@ capST();
 /* ---------- Lồng tiếng: thu micro hoặc chọn file, gắn vào ô / đoạn ---------- */
 const REC = { mr: null, dich: null, t0: 0, hen: 0 };
 const nutTieng = (o, ma) => (REC.dich === o ? `<button class="nut nho do" data-${ma}thu data-dangthu>⏹ Dừng 0:00</button>` : `<button class="nut nho" data-${ma}thu title="Thu lồng tiếng bằng mic">🎙 ${o.tieng ? 'Thu lại' : 'Lồng tiếng'}</button>`)
+  + `<button class="nut nho nut-ai" data-${ma}ai title="Đọc lời của đoạn này bằng giọng AI (ElevenLabs)">🤖 ${o.tieng && o.tieng.ai ? 'Đọc lại' : 'Adam'}</button>`
   + (o.tieng ? `<button class="nut nho" data-${ma}nghe title="Nghe bản gốc">▶ Gốc ${o.tieng.giay ? o.tieng.giay.toFixed(1) + 's' : ''}</button><button class="nut nho" data-${ma}nloc title="Nghe sau khi lọc tạp âm">🎛 Đã lọc</button><button class="nut nho do" data-${ma}xt title="Xoá lồng tiếng">✕</button>` : `<label class="nut nho" title="Chọn file ghi âm có sẵn">📁 File<input type="file" accept="audio/*" hidden data-${ma}tf></label>`);
 async function batThu(dich, sau) {
   if (REC.mr) { const cu = REC.dich; REC.mr.stop(); if (cu === dich) return; await ngu(150); }
@@ -2407,6 +2422,7 @@ $('#tl-sua').addEventListener('input', e => { if (e.target.dataset.tl !== 'chu')
 $('#tl-sua').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const i = TL.chon, d = S.doan[i]; if (!d) return;
   const dich = d.oi != null && S.o[d.oi] ? S.o[d.oi] : d, sau = () => { dongBoTieng(); if (CFG.cheDoO) veO(); veDoan(); };
+  if (b.hasAttribute('data-tai')) return docAI(dich, sau);
   if (b.hasAttribute('data-tthu')) return batThu(dich, sau);
   if (b.hasAttribute('data-tnghe')) return ngheTieng(dich);
   if (b.hasAttribute('data-tnloc')) return ngheLoc(dich);
@@ -2580,7 +2596,7 @@ async function lamTieng(T, sr) {
       const tg = m.d.tieng; if (!tg || !tg.blob) continue;
       if (!tg.buf) { try { tg.buf = await giaiMa.decodeAudioData(await tg.blob.arrayBuffer()); } catch (e) { tg.buf = null; } }
       const bd = m.s + 0.2; if (!tg.buf || bd >= T - 0.2) continue;
-      const mL = mucLoc(); let bDung = tg.buf; if (mL) { if (!tg.loc || tg.loc.muc !== mL) tg.loc = { muc: mL, buf: bufLoc(giaiMa, tg.buf, mL) }; bDung = tg.loc.buf; }
+      const mL = tg.ai ? '' : mucLoc(); let bDung = tg.buf; if (mL) { if (!tg.loc || tg.loc.muc !== mL) tg.loc = { muc: mL, buf: bufLoc(giaiMa, tg.buf, mL) }; bDung = tg.loc.buf; }
       const src = oc.createBufferSource(); src.buffer = bDung; src.connect(loc); src.start(bd, 0, Math.max(0.1, T - bd - 0.05)); giong.push([bd, bd + Math.min(tg.buf.duration, T - bd)]);
     }
   }
@@ -3262,6 +3278,56 @@ $('#td-dung').onclick = () => { if (!S.clips.length) { diToi('#b2'); return bao(
 $('#td-xuat').onclick = () => { diToi('#b4'); $('#b-xuat').click(); };
 const capTD = () => { $('#td-xem').textContent = TG.chay ? '⏸ Dừng' : '▶ Xem'; }; setInterval(capTD, 400);
 capBuoc();
+/* ---------- giọng đọc AI (ElevenLabs, giọng Adam) — khoá của anh chỉ lưu trên máy này ---------- */
+const EL = { khoa: '', giong: 'pNInz6obpgDQGcFmaJgB', ma: '', dang: false, mau: ['eleven_v3', 'eleven_flash_v2_5', 'eleven_multilingual_v2'] };
+try { EL.khoa = localStorage.getItem('ddv-el-khoa') || ''; EL.giong = localStorage.getItem('ddv-el-giong') || EL.giong; EL.ma = localStorage.getItem('ddv-el-ma') || ''; const m = localStorage.getItem('ddv-el-mau'); if (m) EL.mau = [m, ...EL.mau.filter(x => x !== m)]; } catch (e) {}
+const elGiong = () => EL.giong === 'khac' ? (EL.ma || '').trim() : EL.giong;
+async function elDoc(chu) {   // trả về Blob mp3; thử lần lượt các mẫu giọng hỗ trợ tiếng Việt, nhớ mẫu chạy được
+  if (!EL.khoa) throw new Error('chua-khoa');
+  const id = elGiong(); if (!id) throw new Error('chua-giong');
+  let loiCuoi = null;
+  for (const mau of EL.mau) {
+    let r;
+    try { r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(id)}?output_format=mp3_44100_128`, { method: 'POST', headers: { 'xi-api-key': EL.khoa, 'Content-Type': 'application/json', Accept: 'audio/mpeg' }, body: JSON.stringify({ text: chu, model_id: mau, voice_settings: { stability: 0.5, similarity_boost: 0.75 } }) }); }
+    catch (e) { throw new Error('mang'); }
+    if (r.ok) { try { localStorage.setItem('ddv-el-mau', mau); } catch (e) {} return await r.blob(); }
+    let ct = ''; try { ct = await r.text(); } catch (e) {}
+    if (r.status === 401) throw new Error('khoa-sai');
+    if (r.status === 402 || /quota|credits|limit/i.test(ct) && r.status !== 400) throw new Error('het-luot');
+    if (r.status === 404 && /voice/i.test(ct)) throw new Error('giong-sai');
+    loiCuoi = new Error('loi-' + r.status + ' ' + ct.slice(0, 120));   // mẫu không hỗ trợ tiếng Việt / không có → thử mẫu sau
+  }
+  throw loiCuoi || new Error('loi');
+}
+const EL_LOI = { 'chua-khoa': 'Chưa có khoá ElevenLabs — dán ở bước 3 → 🎵 Âm thanh → Giọng đọc AI', 'chua-giong': 'Chưa có mã giọng', 'khoa-sai': 'Khoá ElevenLabs không đúng — kiểm tra lại', 'het-luot': 'Tài khoản ElevenLabs hết lượt ký tự tháng này', 'giong-sai': 'Không tìm thấy giọng này trên ElevenLabs', 'mang': 'Không gọi được ElevenLabs (mạng?)' };
+const elBaoLoi = e => bao('🤖 ' + (EL_LOI[e.message] || 'ElevenLabs báo lỗi: ' + e.message), 6000);
+async function docAI(dich, sau, laDoan) {
+  if (EL.dang) return; if (!EL.khoa) { bao(EL_LOI['chua-khoa'], 5000); const g = $('#ai-giong'); if (g) { const d = g.closest('details'); if (d) d.open = true; setTimeout(() => diToi(g, 'center'), 80); } return; }
+  let chu = nfc(String(dich.loiDoc != null && dich.loiDoc !== '' ? dich.loiDoc : (dich.loi || dich.chu || '')).trim());
+  const v = prompt('Lời giọng Adam đọc cho đoạn này (sửa nếu muốn):', chu); if (v === null) return; chu = nfc(v.trim()); if (!chu) return bao('Chưa có lời để đọc');
+  EL.dang = true; bao('🤖 Đang đọc bằng giọng AI…', 8000);
+  try {
+    const blob = await elDoc(chu), f = new File([blob], 'giong-ai.mp3', { type: 'audio/mpeg' });
+    dich.loiDoc = chu;
+    tiengTuFile(dich, f, () => { if (dich.tieng) dich.tieng.ai = 1; sau(); bao('🤖 Xong — đã gắn giọng AI + phụ đề cho đoạn này. Bấm ▶ Gốc để nghe', 4500); });
+  } catch (e) { elBaoLoi(e); }
+  EL.dang = false;
+}
+(() => {   // nối ô cài đặt
+  const k = $('#el-khoa'), g = $('#el-giong'), m = $('#el-ma'), mo = $('#el-ma-o'); if (!k) return;
+  k.value = EL.khoa; g.value = EL.giong === 'khac' || EL.giong === 'pNInz6obpgDQGcFmaJgB' ? EL.giong : 'khac'; m.value = EL.ma; mo.hidden = g.value !== 'khac';
+  const tt = () => { $('#el-tt').textContent = EL.khoa ? '✓ Đã có khoá trên máy này' : 'Chưa có khoá'; }; tt();
+  k.oninput = () => { EL.khoa = k.value.trim(); try { localStorage.setItem('ddv-el-khoa', EL.khoa); } catch (e) {} tt(); veO && CFG.cheDoO && veO(); };
+  g.onchange = () => { EL.giong = g.value; mo.hidden = g.value !== 'khac'; try { localStorage.setItem('ddv-el-giong', EL.giong); } catch (e) {} };
+  m.oninput = () => { EL.ma = m.value.trim(); try { localStorage.setItem('ddv-el-ma', EL.ma); } catch (e) {} };
+  $('#el-thu').onclick = async () => {
+    if (EL.dang) return; if (!EL.khoa) return bao(EL_LOI['chua-khoa'], 4000);
+    EL.dang = true; $('#el-tt').textContent = 'Đang đọc thử…';
+    try { const b = await elDoc('Xin chào, mình là Adam. Hôm nay mình cùng nhau dọn dẹp nhé.'); const a = new Audio(URL.createObjectURL(b)); a.play(); $('#el-tt').textContent = '✓ Giọng chạy tốt'; }
+    catch (e) { elBaoLoi(e); $('#el-tt').textContent = '✗ ' + (EL_LOI[e.message] || e.message); }
+    EL.dang = false;
+  };
+})();
 /* ---------- đi tới chỗ cần làm: cuộn tới + sáng lên + nút ↩ quay về chỗ cũ; thanh bước biết anh đang ở đâu ---------- */
 const DI = { cu: null, hen: 0 };
 const choKH = () => { const d = $('#kh-dip'); return d && !d.hidden ? '#kh-dip' : '#kh-kq'; };   // có hàng Dịp / Dạng thì dừng ở đó (không để thanh trên che mất)
